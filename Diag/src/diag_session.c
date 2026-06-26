@@ -3,8 +3,6 @@
 #include "diag_var.h"
 #include "diag_timer.h"
 #include "bl_diag_cfg.h"
-#include "bl_build.h"
-#include "bl_system.h"
 
 void diag_session_control(LIN_S_TL_PROCESSOR_STRU *psProcessor, uint8_t *pu8Data, uint32_t u32Length)
 {
@@ -27,18 +25,12 @@ void diag_session_control(LIN_S_TL_PROCESSOR_STRU *psProcessor, uint8_t *pu8Data
     case BL_DIAG_SUBFUNC_DEFAULT_SESSION:
       diag_var_set_session(DIAG_SESSION_DEFAULT);
       diag_send_session_positive(psProcessor, BL_DIAG_SUBFUNC_DEFAULT_SESSION);
-#if BL_DEBUG_UDS_TRACE
-      bl_dbg_print_str("UDS TX: 50 01 00 32 01 F4\r\n");
-#endif
       break;
 
     case BL_DIAG_SUBFUNC_PROG_SESSION:
       diag_var_set_session(DIAG_SESSION_PROGRAMMING);
       diag_timer_refresh_s3();
       diag_send_session_positive(psProcessor, BL_DIAG_SUBFUNC_PROG_SESSION);
-#if BL_DEBUG_UDS_TRACE
-      bl_dbg_print_str("UDS TX: 50 02 00 32 01 F4\r\n");
-#endif
       break;
 
     default:

@@ -7,5 +7,3 @@
 .\objects\diag_core.o: ..\Diag\inc\diag_tester.h
 .\objects\diag_core.o: ..\Diag\inc\diag_gen.h
 .\objects\diag_core.o: ..\Config\bl_diag_cfg.h
-.\objects\diag_core.o: ..\Config\bl_build.h
-.\objects\diag_core.o: ..\Platform\inc\bl_system.h

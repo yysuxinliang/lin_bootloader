@@ -52,27 +52,23 @@ ARM Macro Assembler    Page 1
                        úÂë¶Î(section)µÄµØÖ·£¬ÕâÀïµÄµØÖ·Ò»°ãÎªÆðÊ¼µØÖ·,
    35 00000000         
    36 00000000         
-   37 00000000 00000400 
+   37 00000000 00001000 
                        Stack_Size
-                               EQU              0x00000400  ;±íÊ¾ÏëÒª¶¨Òåstackµ
-                                                            Ä´óÐ¡Îª1024 byte £¨
-                                                            1KB£©£¬µ«±¾¾ä»°²¢²»
-                                                            Ö´ÐÐ·ÖÅä²Ù×÷£¬Ïàµ±Ó
-                                                            ÚCºê¡£// (R13)SP=0x
-                                                            20000000 + Stack_Si
-                                                            ze; ÏòÏÂÔö³¤µÄÕ»
+                               EQU              0x00001000  ; Bootloader ISR de
+                                                            fer: 4KB stack (was
+                                                             1KB)
    38 00000000         ; (R13)SP=0x20000800 + Stack_Size; ÏòÏÂÔö³¤µÄÕ»
    39 00000000                 AREA             STACK, NOINIT, READWRITE, ALIGN
+=3 
+                                                            ;¶¨Òå´úÂë¶ÎÊôÐÔ£¬¶Ô
+                                                            Æë·½Ê½
+   40 00000000         Stack_Mem
 
 
 
 ARM Macro Assembler    Page 2 
 
 
-=3 
-                                                            ;¶¨Òå´úÂë¶ÎÊôÐÔ£¬¶Ô
-                                                            Æë·½Ê½
-   40 00000000         Stack_Mem
                                SPACE            Stack_Size  ;space Ö¸ÁîÓÃÓÚ·ÖÅä
                                                             ¶àÉÙ×Ö½ÚµÄ¿Õ¼ä£¬²¢³
                                                             õÊ¼»¯Îª0£¨Á½¸ö×÷ÓÃ£
@@ -81,21 +77,21 @@ ARM Macro Assembler    Page 2
                                                             ·ÖÅäÁ¬ÐøµÄ´óÐ¡Îª1KB
                                                             ¿Õ¼ä±¸ÓÃ²¢³õÊ¼»¯Îª0
                                                             
-   41 00000400         __initial_sp                         ;Õ»¶¥Ö¸Õë
-   42 00000400         
-   43 00000400         
-   44 00000400         ; <h> Heap Configuration
-   45 00000400         ;   <o>  Heap Size (in Bytes) <0x0-0xFFFFFFFF:8>
-   46 00000400         ; </h>
-   47 00000400         
-   48 00000400 00000800 
+   41 00001000         __initial_sp                         ;Õ»¶¥Ö¸Õë
+   42 00001000         
+   43 00001000         
+   44 00001000         ; <h> Heap Configuration
+   45 00001000         ;   <o>  Heap Size (in Bytes) <0x0-0xFFFFFFFF:8>
+   46 00001000         ; </h>
+   47 00001000         
+   48 00001000 00000800 
                        Heap_Size
                                EQU              0x00000800  ;±íÊ¾ÏëÒª¶¨ÒåheapµÄ
                                                             ´óÐ¡Îª3072 byte£¨3K
                                                             B£©£¬µ«±¾¾ä»°²¢²»Ö´
                                                             ÐÐ·ÖÅä²Ù×÷¡£
-   49 00000400         
-   50 00000400                 AREA             HEAP, NOINIT, READWRITE, ALIGN=
+   49 00001000         
+   50 00001000                 AREA             HEAP, NOINIT, READWRITE, ALIGN=
 3 
                                                             ;Ö¸¶¨¸Ã´úÂë¶ÎµÄÊôÐÔ
                                                             ºÍ¶ÔÆë·½Ê½
@@ -128,16 +124,16 @@ ARM Macro Assembler    Page 2
    61 00000800         
    62 00000800         
    63 00000800         ; Vector Table Mapped to Address 0 at Reset
+   64 00000800         
+   65 00000800                 AREA             RESET, DATA, READONLY ;reset ÊÇ
+                                                            ¶ÎÃû×Ö£¬DATAÖ¸Ã÷±¾¶
+                                                            ÎÊÇÊý¾Ý£¬¶ø²»ÊýÖ¸Áî
 
 
 
 ARM Macro Assembler    Page 3 
 
 
-   64 00000800         
-   65 00000800                 AREA             RESET, DATA, READONLY ;reset ÊÇ
-                                                            ¶ÎÃû×Ö£¬DATAÖ¸Ã÷±¾¶
-                                                            ÎÊÇÊý¾Ý£¬¶ø²»ÊýÖ¸Áî
                                                             £¬readonlyÊÇ·ÃÎÊÈ¨Ï
                                                             Þ
    66 00000000                 EXPORT           __Vectors   ;µ¼³öÒ»¸öÍâ²¿±êºÅ£¬
@@ -193,16 +189,16 @@ ARM Macro Assembler    Page 3
                                                                          Handle
                                                             r
    94 00000058 00000000        DCD              EXTI2_3_Handler ; 06 : EXTI2_3 
+                                                                         Handle
+                                                            r
+   95 0000005C 00000000        DCD              EXTI4_15_Handler ; 07 : EXTI4_1
+                                                            5             Handl
 
 
 
 ARM Macro Assembler    Page 4 
 
 
-                                                                         Handle
-                                                            r
-   95 0000005C 00000000        DCD              EXTI4_15_Handler ; 07 : EXTI4_1
-                                                            5             Handl
                                                             er
    96 00000060 00000000        DCD              LCD_ACMP0_2_Handler ; 08 : LCD_
                                                             ACMP0_2          Ha
@@ -258,16 +254,16 @@ ARM Macro Assembler    Page 4
                                                                        Handler
   117 000000B4 00000000        DCD              UART3_Handler ; 29 : UART3     
                                                                        Handler
+  118 000000B8 00000000        DCD              CAN_Handler ; 30 : CAN         
+                                                                     Handler
+  119 000000BC 00000000        DCD              DIV_Handler ; 31 : DIV         
+                                                                     Handler
 
 
 
 ARM Macro Assembler    Page 5 
 
 
-  118 000000B8 00000000        DCD              CAN_Handler ; 30 : CAN         
-                                                                     Handler
-  119 000000BC 00000000        DCD              DIV_Handler ; 31 : DIV         
-                                                                     Handler
   120 000000C0         
   121 000000C0         __Vectors_End
   122 000000C0         
@@ -323,16 +319,16 @@ ARM Macro Assembler    Page 5
   138 00000006 4700            BX               R0          ;Ìø×ªÖ¸Áî£¬Ìø×ªµ½__
                                                             main º¯Êý£»£¨ÑÏ¸ñµØ
                                                             ½²ÕâÀïµÄ__mainÊÇÏÈ¸
+                                                            ´ÖÆromÀïµÄrw-dataµ½
+                                                            ramºó£¬ÔÙ½«PC¶¨Î»µ½
+                                                            cÖÐmainº¯ÊýÖ¸Õë£©
+  139 00000008                 ENDP                         ;¶¨ÒåÒ»¸öº¯ÊýµÄ½áÊø
 
 
 
 ARM Macro Assembler    Page 6 
 
 
-                                                            ´ÖÆromÀïµÄrw-dataµ½
-                                                            ramºó£¬ÔÙ½«PC¶¨Î»µ½
-                                                            cÖÐmainº¯ÊýÖ¸Õë£©
-  139 00000008                 ENDP                         ;¶¨ÒåÒ»¸öº¯ÊýµÄ½áÊø
                                                             £¬ºÍENDFUNC×÷ÓÃÏàÍ¬
                                                             
   140 00000008         
@@ -388,16 +384,16 @@ AK]
 ]
   171 00000012                 EXPORT           CHIPCTRL_Handler          [WEAK
 ]
+  172 00000012                 EXPORT           EXTI0_1_Handler           [WEAK
+]
+  173 00000012                 EXPORT           EXTI2_3_Handler           [WEAK
+]
 
 
 
 ARM Macro Assembler    Page 7 
 
 
-  172 00000012                 EXPORT           EXTI0_1_Handler           [WEAK
-]
-  173 00000012                 EXPORT           EXTI2_3_Handler           [WEAK
-]
   174 00000012                 EXPORT           EXTI4_15_Handler          [WEAK
 ]
   175 00000012                 EXPORT           LCD_ACMP0_2_Handler       [WEAK
@@ -453,16 +449,16 @@ ARM Macro Assembler    Page 7
   201 00000012         WWDG_Handler
   202 00000012         EXTI16_LVD_Handler
   203 00000012         WT_Handler
+  204 00000012         EFLS_Handler
+  205 00000012         CHIPCTRL_Handler
+  206 00000012         EXTI0_1_Handler
+  207 00000012         EXTI2_3_Handler
 
 
 
 ARM Macro Assembler    Page 8 
 
 
-  204 00000012         EFLS_Handler
-  205 00000012         CHIPCTRL_Handler
-  206 00000012         EXTI0_1_Handler
-  207 00000012         EXTI2_3_Handler
   208 00000012         EXTI4_15_Handler
   209 00000012         LCD_ACMP0_2_Handler
   210 00000012         DMAC_CH0_Handler
@@ -539,7 +535,7 @@ Symbol: Stack_Mem
    Uses
       None
 Comment: Stack_Mem unused
-__initial_sp 00000400
+__initial_sp 00001000
 
 Symbol: __initial_sp
    Definitions
@@ -1036,7 +1032,7 @@ Symbol: Heap_Size
    Uses
       At line 52 in file ..\Device\Source\ARM\lcm32f039_startup.s
 Comment: Heap_Size used once
-Stack_Size 00000400
+Stack_Size 00001000
 
 Symbol: Stack_Size
    Definitions

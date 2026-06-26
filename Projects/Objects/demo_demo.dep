@@ -58,7 +58,7 @@ I (..\Driver\inc\lcm32f039_uart.h)(0x6A3C8C87)
 I (..\Driver\inc\lcm32f039_gpio.h)(0x6A3C8C87)
 I (..\Driver\inc\lcm32f039_adc.h)(0x6A3C8C87)
 I (..\Diag\inc\diag_timer.h)(0x6A3E6437)
-F (..\Platform\src\bl_board.c)(0x6A3E6436)(--c99 --gnu -c --cpu Cortex-M0 -D__MICROLIB -g -O2 --apcs=interwork --split_sections -I ..\Device\Include -I ..\Driver\inc -I ..\Config -I ..\App\inc -I ..\Platform\inc -I ..\Lin\inc -I ..\Tp\inc -I ..\Diag\inc-ID:\Keil_MDK535\ARM\packs\Keil\LCM32F0xx_DFP\0.4.62\Device\Include-D__UVISION_VERSION="535" -DLCM32F039-o .\objects\bl_board.o --omf_browse .\objects\bl_board.crf --depend .\objects\bl_board.d)
+F (..\Platform\src\bl_board.c)(0x6A3E6DD1)(--c99 --gnu -c --cpu Cortex-M0 -D__MICROLIB -g -O2 --apcs=interwork --split_sections -I ..\Device\Include -I ..\Driver\inc -I ..\Config -I ..\App\inc -I ..\Platform\inc -I ..\Lin\inc -I ..\Tp\inc -I ..\Diag\inc-ID:\Keil_MDK535\ARM\packs\Keil\LCM32F0xx_DFP\0.4.62\Device\Include-D__UVISION_VERSION="535" -DLCM32F039-o .\objects\bl_board.o --omf_browse .\objects\bl_board.crf --depend .\objects\bl_board.d)
 I (..\Platform\inc\bl_board.h)(0x6A3E6436)
 I (D:\Keil_MDK535\ARM\ARMCC\include\stdint.h)(0x6025237E)
 I (..\Device\Include\lcm32f039.h)(0x6A3C8C85)
@@ -119,7 +119,7 @@ I (..\Driver\inc\lcm32f039_uart.h)(0x6A3C8C87)
 I (..\Driver\inc\lcm32f039_gpio.h)(0x6A3C8C87)
 I (..\Driver\inc\lcm32f039_adc.h)(0x6A3C8C87)
 I (..\Driver\inc\lcm32f039_dma.h)(0x6A3C8C87)
-F (..\Lin\src\lin_var.c)(0x6A3E6437)(--c99 --gnu -c --cpu Cortex-M0 -D__MICROLIB -g -O2 --apcs=interwork --split_sections -I ..\Device\Include -I ..\Driver\inc -I ..\Config -I ..\App\inc -I ..\Platform\inc -I ..\Lin\inc -I ..\Tp\inc -I ..\Diag\inc-ID:\Keil_MDK535\ARM\packs\Keil\LCM32F0xx_DFP\0.4.62\Device\Include-D__UVISION_VERSION="535" -DLCM32F039-o .\objects\lin_var.o --omf_browse .\objects\lin_var.crf --depend .\objects\lin_var.d)
+F (..\Lin\src\lin_var.c)(0x6A3E6DCE)(--c99 --gnu -c --cpu Cortex-M0 -D__MICROLIB -g -O2 --apcs=interwork --split_sections -I ..\Device\Include -I ..\Driver\inc -I ..\Config -I ..\App\inc -I ..\Platform\inc -I ..\Lin\inc -I ..\Tp\inc -I ..\Diag\inc-ID:\Keil_MDK535\ARM\packs\Keil\LCM32F0xx_DFP\0.4.62\Device\Include-D__UVISION_VERSION="535" -DLCM32F039-o .\objects\lin_var.o --omf_browse .\objects\lin_var.crf --depend .\objects\lin_var.d)
 I (..\Lin\inc\lin_var.h)(0x6A3E6436)
 I (..\Lin\inc\lin_driver.h)(0x6A3E6436)
 I (..\Lin\inc\lin_phy.h)(0x6A3E6436)
@@ -157,7 +157,7 @@ I (..\Tp\inc\tp_core.h)(0x6A3E6437)
 I (D:\Keil_MDK535\ARM\ARMCC\include\stdint.h)(0x6025237E)
 I (..\Lin\inc\lin_fifo.h)(0x6A3E6436)
 I (..\Config\bl_protocol.h)(0x6A3E6435)
-F (..\Diag\src\diag_core.c)(0x6A3E6438)(--c99 --gnu -c --cpu Cortex-M0 -D__MICROLIB -g -O2 --apcs=interwork --split_sections -I ..\Device\Include -I ..\Driver\inc -I ..\Config -I ..\App\inc -I ..\Platform\inc -I ..\Lin\inc -I ..\Tp\inc -I ..\Diag\inc-ID:\Keil_MDK535\ARM\packs\Keil\LCM32F0xx_DFP\0.4.62\Device\Include-D__UVISION_VERSION="535" -DLCM32F039-o .\objects\diag_core.o --omf_browse .\objects\diag_core.crf --depend .\objects\diag_core.d)
+F (..\Diag\src\diag_core.c)(0x6A3E6DD1)(--c99 --gnu -c --cpu Cortex-M0 -D__MICROLIB -g -O2 --apcs=interwork --split_sections -I ..\Device\Include -I ..\Driver\inc -I ..\Config -I ..\App\inc -I ..\Platform\inc -I ..\Lin\inc -I ..\Tp\inc -I ..\Diag\inc-ID:\Keil_MDK535\ARM\packs\Keil\LCM32F0xx_DFP\0.4.62\Device\Include-D__UVISION_VERSION="535" -DLCM32F039-o .\objects\diag_core.o --omf_browse .\objects\diag_core.crf --depend .\objects\diag_core.d)
 I (..\Diag\inc\diag_core.h)(0x6A3E6437)
 I (..\Tp\inc\tp_core.h)(0x6A3E6437)
 I (D:\Keil_MDK535\ARM\ARMCC\include\stdint.h)(0x6025237E)
@@ -166,9 +166,7 @@ I (..\Diag\inc\diag_session.h)(0x6A3E6437)
 I (..\Diag\inc\diag_tester.h)(0x6A3E6438)
 I (..\Diag\inc\diag_gen.h)(0x6A3E6437)
 I (..\Config\bl_diag_cfg.h)(0x6A3E6435)
-I (..\Config\bl_build.h)(0x6A3E64B7)
-I (..\Platform\inc\bl_system.h)(0x6A3E6436)
-F (..\Diag\src\diag_session.c)(0x6A3E6438)(--c99 --gnu -c --cpu Cortex-M0 -D__MICROLIB -g -O2 --apcs=interwork --split_sections -I ..\Device\Include -I ..\Driver\inc -I ..\Config -I ..\App\inc -I ..\Platform\inc -I ..\Lin\inc -I ..\Tp\inc -I ..\Diag\inc-ID:\Keil_MDK535\ARM\packs\Keil\LCM32F0xx_DFP\0.4.62\Device\Include-D__UVISION_VERSION="535" -DLCM32F039-o .\objects\diag_session.o --omf_browse .\objects\diag_session.crf --depend .\objects\diag_session.d)
+F (..\Diag\src\diag_session.c)(0x6A3E6DD0)(--c99 --gnu -c --cpu Cortex-M0 -D__MICROLIB -g -O2 --apcs=interwork --split_sections -I ..\Device\Include -I ..\Driver\inc -I ..\Config -I ..\App\inc -I ..\Platform\inc -I ..\Lin\inc -I ..\Tp\inc -I ..\Diag\inc-ID:\Keil_MDK535\ARM\packs\Keil\LCM32F0xx_DFP\0.4.62\Device\Include-D__UVISION_VERSION="535" -DLCM32F039-o .\objects\diag_session.o --omf_browse .\objects\diag_session.crf --depend .\objects\diag_session.d)
 I (..\Diag\inc\diag_session.h)(0x6A3E6437)
 I (..\Tp\inc\tp_core.h)(0x6A3E6437)
 I (D:\Keil_MDK535\ARM\ARMCC\include\stdint.h)(0x6025237E)
@@ -177,8 +175,6 @@ I (..\Diag\inc\diag_gen.h)(0x6A3E6437)
 I (..\Diag\inc\diag_var.h)(0x6A3E6437)
 I (..\Diag\inc\diag_timer.h)(0x6A3E6437)
 I (..\Config\bl_diag_cfg.h)(0x6A3E6435)
-I (..\Config\bl_build.h)(0x6A3E64B7)
-I (..\Platform\inc\bl_system.h)(0x6A3E6436)
 F (..\Diag\src\diag_var.c)(0x6A3E6438)(--c99 --gnu -c --cpu Cortex-M0 -D__MICROLIB -g -O2 --apcs=interwork --split_sections -I ..\Device\Include -I ..\Driver\inc -I ..\Config -I ..\App\inc -I ..\Platform\inc -I ..\Lin\inc -I ..\Tp\inc -I ..\Diag\inc-ID:\Keil_MDK535\ARM\packs\Keil\LCM32F0xx_DFP\0.4.62\Device\Include-D__UVISION_VERSION="535" -DLCM32F039-o .\objects\diag_var.o --omf_browse .\objects\diag_var.crf --depend .\objects\diag_var.d)
 I (..\Diag\inc\diag_var.h)(0x6A3E6437)
 I (D:\Keil_MDK535\ARM\ARMCC\include\stdint.h)(0x6025237E)
@@ -191,7 +187,7 @@ I (..\Lin\inc\lin_fifo.h)(0x6A3E6436)
 I (..\Diag\inc\diag_var.h)(0x6A3E6437)
 I (..\Diag\inc\diag_timer.h)(0x6A3E6437)
 I (..\Config\bl_diag_cfg.h)(0x6A3E6435)
-F (..\Diag\src\diag_tester.c)(0x6A3E6438)(--c99 --gnu -c --cpu Cortex-M0 -D__MICROLIB -g -O2 --apcs=interwork --split_sections -I ..\Device\Include -I ..\Driver\inc -I ..\Config -I ..\App\inc -I ..\Platform\inc -I ..\Lin\inc -I ..\Tp\inc -I ..\Diag\inc-ID:\Keil_MDK535\ARM\packs\Keil\LCM32F0xx_DFP\0.4.62\Device\Include-D__UVISION_VERSION="535" -DLCM32F039-o .\objects\diag_tester.o --omf_browse .\objects\diag_tester.crf --depend .\objects\diag_tester.d)
+F (..\Diag\src\diag_tester.c)(0x6A3E6DD1)(--c99 --gnu -c --cpu Cortex-M0 -D__MICROLIB -g -O2 --apcs=interwork --split_sections -I ..\Device\Include -I ..\Driver\inc -I ..\Config -I ..\App\inc -I ..\Platform\inc -I ..\Lin\inc -I ..\Tp\inc -I ..\Diag\inc-ID:\Keil_MDK535\ARM\packs\Keil\LCM32F0xx_DFP\0.4.62\Device\Include-D__UVISION_VERSION="535" -DLCM32F039-o .\objects\diag_tester.o --omf_browse .\objects\diag_tester.crf --depend .\objects\diag_tester.d)
 I (..\Diag\inc\diag_tester.h)(0x6A3E6438)
 I (..\Tp\inc\tp_core.h)(0x6A3E6437)
 I (D:\Keil_MDK535\ARM\ARMCC\include\stdint.h)(0x6025237E)
@@ -199,8 +195,6 @@ I (..\Lin\inc\lin_fifo.h)(0x6A3E6436)
 I (..\Diag\inc\diag_timer.h)(0x6A3E6437)
 I (..\Diag\inc\diag_gen.h)(0x6A3E6437)
 I (..\Config\bl_diag_cfg.h)(0x6A3E6435)
-I (..\Config\bl_build.h)(0x6A3E64B7)
-I (..\Platform\inc\bl_system.h)(0x6A3E6436)
 F (..\Diag\src\diag_timer.c)(0x6A3E6438)(--c99 --gnu -c --cpu Cortex-M0 -D__MICROLIB -g -O2 --apcs=interwork --split_sections -I ..\Device\Include -I ..\Driver\inc -I ..\Config -I ..\App\inc -I ..\Platform\inc -I ..\Lin\inc -I ..\Tp\inc -I ..\Diag\inc-ID:\Keil_MDK535\ARM\packs\Keil\LCM32F0xx_DFP\0.4.62\Device\Include-D__UVISION_VERSION="535" -DLCM32F039-o .\objects\diag_timer.o --omf_browse .\objects\diag_timer.crf --depend .\objects\diag_timer.d)
 I (..\Diag\inc\diag_timer.h)(0x6A3E6437)
 I (..\Diag\inc\diag_var.h)(0x6A3E6437)
@@ -499,4 +493,4 @@ I (..\Driver\inc\lcm32f039_gpio.h)(0x6A3C8C87)
 I (..\Driver\inc\lcm32f039_adc.h)(0x6A3C8C87)
 I (..\Driver\inc\lcm32f039_wt.h)(0x6A3C8C87)
 I (D:\Keil_MDK535\ARM\ARMCC\include\stdio.h)(0x60252374)
-F (..\Device\Source\ARM\lcm32f039_startup.s)(0x6A3C8C85)(--cpu Cortex-M0 -g --apcs=interwork --pd "__MICROLIB SETA 1"-ID:\Keil_MDK535\ARM\packs\Keil\LCM32F0xx_DFP\0.4.62\Device\Include--pd "__UVISION_VERSION SETA 535" --pd "LCM32F039 SETA 1"--list .\listings\lcm32f039_startup.lst --xref -o .\objects\lcm32f039_startup.o --depend .\objects\lcm32f039_startup.d)
+F (..\Device\Source\ARM\lcm32f039_startup.s)(0x6A3E6DD6)(--cpu Cortex-M0 -g --apcs=interwork --pd "__MICROLIB SETA 1"-ID:\Keil_MDK535\ARM\packs\Keil\LCM32F0xx_DFP\0.4.62\Device\Include--pd "__UVISION_VERSION SETA 535" --pd "LCM32F039 SETA 1"--list .\listings\lcm32f039_startup.lst --xref -o .\objects\lcm32f039_startup.o --depend .\objects\lcm32f039_startup.d)

@@ -34,7 +34,7 @@
 ;一般而言标签代表一个地址，变量的地址，函数的地址，或者代码段(section)的地址，这里的地址一般为起始地址,
 
 
-Stack_Size      EQU     0x00000400                        ;表示想要定义stack的大小为1024 byte （1KB），但本句话并不执行分配操作，相当于C宏。// (R13)SP=0x20000000 + Stack_Size; 向下增长的栈
+Stack_Size      EQU     0x00001000                        ; Bootloader ISR defer: 4KB stack (was 1KB)
                                                                                                                                              ; (R13)SP=0x20000800 + Stack_Size; 向下增长的栈
                 AREA    STACK, NOINIT, READWRITE, ALIGN=3 ;定义代码段属性，对齐方式
 Stack_Mem       SPACE   Stack_Size                        ;space 指令用于分配多少字节的空间，并初始化为0（两个作用）；本句话表示从stace_mem表示的起始地址分配连续的大小为1KB空间备用并初始化为0

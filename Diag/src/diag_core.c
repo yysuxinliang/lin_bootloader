@@ -3,8 +3,6 @@
 #include "diag_tester.h"
 #include "diag_gen.h"
 #include "bl_diag_cfg.h"
-#include "bl_build.h"
-#include "bl_system.h"
 
 void diag_core_sid_process(LIN_S_TL_PROCESSOR_STRU *psProcessor, uint8_t u8Sid, void *pvData, uint32_t u32Length)
 {
@@ -20,11 +18,6 @@ void diag_core_sid_process(LIN_S_TL_PROCESSOR_STRU *psProcessor, uint8_t u8Sid, 
 
     default:
       diag_send_nrc(psProcessor, u8Sid, BL_DIAG_NRC_SNS);
-#if BL_DEBUG_UDS_TRACE
-      bl_dbg_print_str("UDS TX: 7F ");
-      bl_dbg_print_hex(&u8Sid, 1u);
-      bl_dbg_print_str(" 11\r\n");
-#endif
       break;
   }
 }

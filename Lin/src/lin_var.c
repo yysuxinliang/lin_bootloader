@@ -13,9 +13,8 @@ extern volatile uint32_t g_u32LinRxCrcFail;
 static uint8_t s_u8RxFrameBuffer[LIN_MAX_DATA_LENGTH + 1];
 static uint8_t s_u8TxFrameBuffer[LIN_MAX_DATA_LENGTH + 1];
 
-static volatile uint8_t s_u8DbgPending;
-static uint8_t s_u8DbgFrame[LIN_MAX_DATA_LENGTH + 1];
-static volatile uint8_t s_u8DbgTpResult;
+static volatile uint8_t s_u8RxPending;
+static uint8_t s_u8RxPendingFrame[LIN_MAX_DATA_LENGTH + 1];
 
 static volatile uint32_t s_u32IsrRxCount;
 static volatile uint32_t s_u32IsrTxCount;
@@ -86,24 +85,66 @@ static void lin_var_xfer_start(LIN_S_FRAME_SLOT_STRU *psFrame, void *pvArgs)
 
 static void lin_var_xfer_complete(LIN_S_FRAME_SLOT_STRU *psFrame, void *pvArgs)
 {
-  LIN_S_TL_PROCESSOR_STRU *psTp;
-  uint8_t u8Result;
-
   (void)pvArgs;
 
   if ((psFrame == 0) || (psFrame->uPid.u8Byte != s_sLinRxFrame.uPid.u8Byte))
     return;
 
-  psTp = tp_var_get_processor();
   s_u32IsrRxCount++;
+  memcpy(s_u8RxPendingFrame, psFrame->pu8Data, LIN_MAX_DATA_LENGTH);
+  s_u8RxPending = 1u;
+}
 
-  tp_recv_rx_data(psTp, psFrame->pu8Data, psFrame->u8Length);
+static void lin_var_process_rx(void)
+{
+  uint8_t u8Frame[LIN_MAX_DATA_LENGTH + 1];
+  LIN_S_TL_PROCESSOR_STRU *psTp;
+  uint8_t u8Result;
+
+  if (s_u8RxPending == 0u)
+    return;
+
+  __disable_irq();
+  if (s_u8RxPending == 0u)
+  {
+    __enable_irq();
+    return;
+  }
+  memcpy(u8Frame, s_u8RxPendingFrame, LIN_MAX_DATA_LENGTH);
+  s_u8RxPending = 0u;
+  __enable_irq();
+
+  psTp = tp_var_get_processor();
+  tp_recv_rx_data(psTp, u8Frame, LIN_MAX_DATA_LENGTH);
   u8Result = tp_request_process(psTp);
 
 #if BL_DEBUG_UDS_TRACE
-  memcpy(s_u8DbgFrame, psFrame->pu8Data, LIN_MAX_DATA_LENGTH);
-  s_u8DbgTpResult = u8Result;
-  s_u8DbgPending  = 1u;
+  bl_dbg_print_str("RX3C: ");
+  bl_dbg_print_hex(u8Frame, LIN_MAX_DATA_LENGTH);
+  bl_dbg_print_str("\r\n");
+
+  if (u8Result == TP_REQ_ERR_NAD)
+  {
+    bl_dbg_print_str("TP ERR: NAD ");
+    bl_dbg_print_hex(u8Frame, LIN_MAX_DATA_LENGTH);
+    bl_dbg_print_str("\r\n");
+  }
+  else if (u8Result == TP_REQ_ERR_PCI)
+  {
+    bl_dbg_print_str("TP ERR: PCI ");
+    bl_dbg_print_hex(u8Frame, LIN_MAX_DATA_LENGTH);
+    bl_dbg_print_str("\r\n");
+  }
+  else if (u8Result == TP_REQ_ERR_LENGTH)
+  {
+    bl_dbg_print_str("TP ERR: LEN ");
+    bl_dbg_print_hex(u8Frame, LIN_MAX_DATA_LENGTH);
+    bl_dbg_print_str("\r\n");
+  }
+  else if (u8Result == TP_REQ_OK)
+  {
+    bl_dbg_print_str("UDS rsp queued\r\n");
+  }
 #else
   (void)u8Result;
 #endif
@@ -111,8 +152,6 @@ static void lin_var_xfer_complete(LIN_S_FRAME_SLOT_STRU *psFrame, void *pvArgs)
 
 void lin_var_poll(void)
 {
-  uint8_t u8Frame[LIN_MAX_DATA_LENGTH + 1];
-  uint8_t u8TpResult;
   static uint32_t s_u32LastTxEmpty;
   static uint32_t s_u32LastCrcFail;
 
@@ -122,48 +161,9 @@ void lin_var_poll(void)
     bl_dbg_print_str("LIN CRC fail\r\n");
   }
 
+  lin_var_process_rx();
+
 #if BL_DEBUG_UDS_TRACE
-  if (s_u8DbgPending == 0u)
-    return;
-
-  __disable_irq();
-  if (s_u8DbgPending == 0u)
-  {
-    __enable_irq();
-    return;
-  }
-  memcpy(u8Frame, s_u8DbgFrame, LIN_MAX_DATA_LENGTH);
-  u8TpResult = s_u8DbgTpResult;
-  s_u8DbgPending = 0u;
-  __enable_irq();
-
-  bl_dbg_print_str("RX3C: ");
-  bl_dbg_print_hex(u8Frame, LIN_MAX_DATA_LENGTH);
-  bl_dbg_print_str("\r\n");
-
-  if (u8TpResult == TP_REQ_ERR_NAD)
-  {
-    bl_dbg_print_str("TP ERR: NAD ");
-    bl_dbg_print_hex(u8Frame, LIN_MAX_DATA_LENGTH);
-    bl_dbg_print_str("\r\n");
-  }
-  else if (u8TpResult == TP_REQ_ERR_PCI)
-  {
-    bl_dbg_print_str("TP ERR: PCI ");
-    bl_dbg_print_hex(u8Frame, LIN_MAX_DATA_LENGTH);
-    bl_dbg_print_str("\r\n");
-  }
-  else if (u8TpResult == TP_REQ_ERR_LENGTH)
-  {
-    bl_dbg_print_str("TP ERR: LEN ");
-    bl_dbg_print_hex(u8Frame, LIN_MAX_DATA_LENGTH);
-    bl_dbg_print_str("\r\n");
-  }
-  else if (u8TpResult == TP_REQ_OK)
-  {
-    bl_dbg_print_str("UDS rsp queued\r\n");
-  }
-
   if (s_u32IsrTxEmptyCount != s_u32LastTxEmpty)
   {
     s_u32LastTxEmpty = s_u32IsrTxEmptyCount;

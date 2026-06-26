@@ -89,12 +89,12 @@ void bl_board_lin_nvic_init(void)
 {
   NVIC_InitTypeDef nvic;
 
-  nvic.NVIC_IRQChannel         = UART0_IRQn;
+  nvic.NVIC_IRQChannel         = DMAC_CH0_IRQn;
   nvic.NVIC_IRQChannelPriority = 0;
   nvic.NVIC_IRQChannelCmd      = ENABLE;
   NVIC_Init(&nvic);
 
-  nvic.NVIC_IRQChannel         = DMAC_CH0_IRQn;
+  nvic.NVIC_IRQChannel         = UART0_IRQn;
   nvic.NVIC_IRQChannelPriority = 1;
   nvic.NVIC_IRQChannelCmd      = ENABLE;
   NVIC_Init(&nvic);

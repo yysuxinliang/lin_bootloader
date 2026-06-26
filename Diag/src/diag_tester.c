@@ -1,10 +1,8 @@
 #include "diag_tester.h"
 #include "diag_timer.h"
-#include "diag_tester.h"
 #include "diag_gen.h"
 #include "bl_diag_cfg.h"
-#include "bl_build.h"
-#include "bl_system.h"
+#include "tp_core.h"
 
 void diag_tester_present(LIN_S_TL_PROCESSOR_STRU *psProcessor, uint8_t *pu8Data, uint32_t u32Length)
 {
@@ -33,8 +31,4 @@ void diag_tester_present(LIN_S_TL_PROCESSOR_STRU *psProcessor, uint8_t *pu8Data,
 
   u8Resp = 0x00u;
   tp_response_process(psProcessor, 0x7Eu, &u8Resp, 1u);
-
-#if BL_DEBUG_UDS_TRACE
-  bl_dbg_print_str("UDS TX: 7E 00\r\n");
-#endif
 }
