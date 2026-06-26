@@ -1,0 +1,17 @@
+.\objects\crc_hardware.o: ..\User\src\crc_hardware.c
+.\objects\crc_hardware.o: ..\User\inc\crc_hardware.h
+.\objects\crc_hardware.o: ..\Device\Include\lcm32f039.h
+.\objects\crc_hardware.o: ..\Device\Include\core_cm0.h
+.\objects\crc_hardware.o: D:\Keil_MDK535\ARM\ARMCC\Bin\..\include\stdint.h
+.\objects\crc_hardware.o: ..\Device\Include\core_cmInstr.h
+.\objects\crc_hardware.o: ..\Device\Include\cmsis_armcc.h
+.\objects\crc_hardware.o: ..\Device\Include\core_cmFunc.h
+.\objects\crc_hardware.o: ..\Device\Include\lcm32f039_conf.h
+.\objects\crc_hardware.o: ..\Driver\inc\lcm32f039_rcc.h
+.\objects\crc_hardware.o: ..\Device\Include\lcm32f039.h
+.\objects\crc_hardware.o: ..\Device\Include\lcm32f039_conf.h
+.\objects\crc_hardware.o: ..\Driver\inc\lcm32f039_uart.h
+.\objects\crc_hardware.o: ..\Driver\inc\lcm32f039_gpio.h
+.\objects\crc_hardware.o: ..\Driver\inc\lcm32f039_adc.h
+.\objects\crc_hardware.o: ..\Driver\inc\lcm32f039_crc.h
+.\objects\crc_hardware.o: ..\Device\Include\core_cm0.h

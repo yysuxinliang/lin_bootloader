@@ -1,0 +1,30 @@
+#include "tp_var.h"
+#include "bl_protocol.h"
+
+static uint8_t s_u8TpRxBuffer[LIN_TL_FRAME_DATA_LENGTH];
+static uint8_t s_u8TpTxFifoPool[512];
+static uint8_t s_u8TpPduBuffer[550];
+
+static RB_S_RING_BUFFER_STRU s_sTpTxFifo;
+
+static LIN_S_TL_BUFFER_STRU s_sTpBuffer = {
+  .u16TLFifoLength    = sizeof(s_u8TpTxFifoPool),
+  .psTLRxFifo         = 0,
+  .psTLTxFifo         = &s_sTpTxFifo,
+  .pu8TLRxFifoBuffer  = s_u8TpRxBuffer,
+  .pu8TLTxFifoBuffer  = s_u8TpTxFifoPool,
+  .u16PDUBufferLength = sizeof(s_u8TpPduBuffer),
+  .pu8PDUDataBuffer   = s_u8TpPduBuffer
+};
+
+static LIN_S_TL_PROCESSOR_STRU s_sTpProcessor;
+
+void tp_var_init(void)
+{
+  tp_init(&s_sTpProcessor, BL_NAD, &s_sTpBuffer);
+}
+
+LIN_S_TL_PROCESSOR_STRU *tp_var_get_processor(void)
+{
+  return &s_sTpProcessor;
+}

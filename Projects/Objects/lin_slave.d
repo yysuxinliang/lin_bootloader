@@ -1,0 +1,17 @@
+.\objects\lin_slave.o: ..\Lin\src\lin_slave.c
+.\objects\lin_slave.o: ..\Lin\inc\lin_slave.h
+.\objects\lin_slave.o: ..\Lin\inc\lin.h
+.\objects\lin_slave.o: D:\Keil_MDK535\ARM\ARMCC\Bin\..\include\stdint.h
+.\objects\lin_slave.o: ..\Device\Include\lcm32f039.h
+.\objects\lin_slave.o: ..\Device\Include\core_cm0.h
+.\objects\lin_slave.o: ..\Device\Include\core_cmInstr.h
+.\objects\lin_slave.o: ..\Device\Include\cmsis_armcc.h
+.\objects\lin_slave.o: ..\Device\Include\core_cmFunc.h
+.\objects\lin_slave.o: ..\Device\Include\lcm32f039_conf.h
+.\objects\lin_slave.o: ..\Driver\inc\lcm32f039_rcc.h
+.\objects\lin_slave.o: ..\Device\Include\lcm32f039.h
+.\objects\lin_slave.o: ..\Device\Include\lcm32f039_conf.h
+.\objects\lin_slave.o: ..\Driver\inc\lcm32f039_uart.h
+.\objects\lin_slave.o: ..\Driver\inc\lcm32f039_gpio.h
+.\objects\lin_slave.o: ..\Driver\inc\lcm32f039_adc.h
+.\objects\lin_slave.o: ..\Driver\inc\lcm32f039_dma.h

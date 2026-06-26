@@ -1,0 +1,15 @@
+.\objects\lcm32f039_iwdg.o: ..\Driver\src\lcm32f039_iwdg.c
+.\objects\lcm32f039_iwdg.o: ..\Driver\inc\lcm32f039_iwdg.h
+.\objects\lcm32f039_iwdg.o: ..\Device\Include\lcm32f039.h
+.\objects\lcm32f039_iwdg.o: ..\Device\Include\core_cm0.h
+.\objects\lcm32f039_iwdg.o: D:\Keil_MDK535\ARM\ARMCC\Bin\..\include\stdint.h
+.\objects\lcm32f039_iwdg.o: ..\Device\Include\core_cmInstr.h
+.\objects\lcm32f039_iwdg.o: ..\Device\Include\cmsis_armcc.h
+.\objects\lcm32f039_iwdg.o: ..\Device\Include\core_cmFunc.h
+.\objects\lcm32f039_iwdg.o: ..\Device\Include\lcm32f039_conf.h
+.\objects\lcm32f039_iwdg.o: ..\Driver\inc\lcm32f039_rcc.h
+.\objects\lcm32f039_iwdg.o: ..\Device\Include\lcm32f039.h
+.\objects\lcm32f039_iwdg.o: ..\Device\Include\lcm32f039_conf.h
+.\objects\lcm32f039_iwdg.o: ..\Driver\inc\lcm32f039_uart.h
+.\objects\lcm32f039_iwdg.o: ..\Driver\inc\lcm32f039_gpio.h
+.\objects\lcm32f039_iwdg.o: ..\Driver\inc\lcm32f039_adc.h

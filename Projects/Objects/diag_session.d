@@ -1,0 +1,11 @@
+.\objects\diag_session.o: ..\Diag\src\diag_session.c
+.\objects\diag_session.o: ..\Diag\inc\diag_session.h
+.\objects\diag_session.o: ..\Tp\inc\tp_core.h
+.\objects\diag_session.o: D:\Keil_MDK535\ARM\ARMCC\Bin\..\include\stdint.h
+.\objects\diag_session.o: ..\Lin\inc\lin_fifo.h
+.\objects\diag_session.o: ..\Diag\inc\diag_gen.h
+.\objects\diag_session.o: ..\Diag\inc\diag_var.h
+.\objects\diag_session.o: ..\Diag\inc\diag_timer.h
+.\objects\diag_session.o: ..\Config\bl_diag_cfg.h
+.\objects\diag_session.o: ..\Config\bl_build.h
+.\objects\diag_session.o: ..\Platform\inc\bl_system.h

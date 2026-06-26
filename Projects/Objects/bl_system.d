@@ -1,0 +1,15 @@
+.\objects\bl_system.o: ..\Platform\src\bl_system.c
+.\objects\bl_system.o: ..\Platform\inc\bl_system.h
+.\objects\bl_system.o: D:\Keil_MDK535\ARM\ARMCC\Bin\..\include\stdint.h
+.\objects\bl_system.o: ..\Device\Include\lcm32f039.h
+.\objects\bl_system.o: ..\Device\Include\core_cm0.h
+.\objects\bl_system.o: ..\Device\Include\core_cmInstr.h
+.\objects\bl_system.o: ..\Device\Include\cmsis_armcc.h
+.\objects\bl_system.o: ..\Device\Include\core_cmFunc.h
+.\objects\bl_system.o: ..\Device\Include\lcm32f039_conf.h
+.\objects\bl_system.o: ..\Driver\inc\lcm32f039_rcc.h
+.\objects\bl_system.o: ..\Device\Include\lcm32f039.h
+.\objects\bl_system.o: ..\Device\Include\lcm32f039_conf.h
+.\objects\bl_system.o: ..\Driver\inc\lcm32f039_uart.h
+.\objects\bl_system.o: ..\Driver\inc\lcm32f039_gpio.h
+.\objects\bl_system.o: ..\Driver\inc\lcm32f039_adc.h
