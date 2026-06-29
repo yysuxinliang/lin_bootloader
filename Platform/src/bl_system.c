@@ -1,4 +1,5 @@
 #include "bl_system.h"
+#include "bl_build.h"
 #include "lcm32f039.h"
 #include "lcm32f039_gpio.h"
 #include "lcm32f039_rcc.h"
@@ -35,10 +36,14 @@ void bl_dbg_uart_init(void)
 
 void bl_dbg_putc(char c)
 {
+#if BL_DEBUG_PRINT
   while ((UART1->FR & UARTFR_TXFF) != 0u)
   {
   }
   UART1->DR = (uint32_t)(uint8_t)c;
+#else
+  (void)c;
+#endif
 }
 
 void bl_dbg_print_str(const char *str)

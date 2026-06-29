@@ -19,8 +19,67 @@
 #define TP_REQ_ERR_NAD      1u
 #define TP_REQ_ERR_PCI      2u
 #define TP_REQ_ERR_LENGTH   3u
+#define TP_REQ_PENDING      4u
 
-#define TP_PCI_SF           0u
+typedef enum LIN_E_TL_PCI_TYPE_ENUM_
+{
+  LIN_TL_PCI_SF = 0,
+  LIN_TL_PCI_FF = 1,
+  LIN_TL_PCI_CF = 2
+} LIN_E_TL_PCI_TYPE_ENUM;
+
+typedef union LIN_U_TL_PCI_UNION_
+{
+  uint8_t u8Byte;
+  struct
+  {
+    uint8_t                u8Additional : 4;
+    LIN_E_TL_PCI_TYPE_ENUM ePciType     : 4;
+  } sBit;
+} LIN_U_TL_PCI_UNION;
+
+typedef struct
+{
+  uint8_t            u8Nad;
+  LIN_U_TL_PCI_UNION uPci;
+  uint8_t            u8Sid;
+  uint8_t            u8Data[5];
+} LIN_S_TL_SF_REQUEST;
+
+typedef struct
+{
+  uint8_t            u8Nad;
+  LIN_U_TL_PCI_UNION uPci;
+  uint8_t            u8Length;
+  uint8_t            u8Sid;
+  uint8_t            u8Data[4];
+} LIN_S_TL_FF_REQUEST;
+
+typedef struct
+{
+  uint8_t            u8Nad;
+  LIN_U_TL_PCI_UNION uPci;
+  uint8_t            u8Data[6];
+} LIN_S_TL_CF_REQUEST;
+
+typedef struct
+{
+  uint8_t            u8Nad;
+  LIN_U_TL_PCI_UNION uPci;
+  uint8_t            u8RSid;
+  uint8_t            u8Data[5];
+} LIN_S_TL_SF_RESPONSE;
+
+typedef struct
+{
+  uint8_t            u8Nad;
+  LIN_U_TL_PCI_UNION uPci;
+  uint8_t            u8Length;
+  uint8_t            u8RSid;
+  uint8_t            u8Data[4];
+} LIN_S_TL_FF_RESPONSE;
+
+typedef LIN_S_TL_CF_REQUEST LIN_S_TL_CF_RESPONSE;
 
 typedef struct LIN_S_TL_BUFFER_STRU_
 {

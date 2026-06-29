@@ -1,7 +1,6 @@
 #include "bl_startup.h"
 #include "bl_scheduler.h"
 #include "bl_system.h"
-#include "bl_timer.h"
 #include "lin_var.h"
 #include "lin_driver.h"
 #include "lcm32f039_dma.h"
@@ -24,7 +23,6 @@ int main(void)
 {
   bl_dbg_uart_init();
   bl_startup_init();
-  bl_clock_print_info();
   bl_dbg_print_str("BOOT UDS Phase3\r\n");
   bl_run_forever();
 }

@@ -145,6 +145,10 @@ static void lin_var_process_rx(void)
   {
     bl_dbg_print_str("UDS rsp queued\r\n");
   }
+  else if (u8Result == TP_REQ_PENDING)
+  {
+    bl_dbg_print_str("TP MF pending\r\n");
+  }
 #else
   (void)u8Result;
 #endif
