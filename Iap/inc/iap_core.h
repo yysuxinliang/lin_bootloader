@@ -1,9 +1,25 @@
-/**
- * @file iap_core.h
- * @brief IAP erase/write/CRC (ME_NOS_TestAppl equivalent)
- */
-
 #ifndef IAP_CORE_H
 #define IAP_CORE_H
+
+#include <stdint.h>
+#include "tp_core.h"
+
+typedef enum IAP_E_PENDING_ENUM_
+{
+  IAP_PENDING_NONE = 0,
+  IAP_PENDING_ERASE,
+  IAP_PENDING_PROGRAM
+} IAP_E_PENDING_ENUM;
+
+void     iap_init(void);
+void     iap_task(void);
+uint8_t  iap_is_busy(void);
+
+uint8_t  iap_erase_app_begin(LIN_S_TL_PROCESSOR_STRU *psProcessor);
+uint8_t  iap_program_block_begin(LIN_S_TL_PROCESSOR_STRU *psProcessor,
+                                 uint32_t u32Addr,
+                                 const uint8_t *pu8Data,
+                                 uint32_t u32Len,
+                                 uint8_t u8BlockSeq);
 
 #endif /* IAP_CORE_H */

@@ -21,6 +21,11 @@ void diag_send_nrc(LIN_S_TL_PROCESSOR_STRU *psProcessor, uint8_t u8Sid, uint8_t 
   tp_response_process(psProcessor, 0x7Fu, u8NrcBuf, 2u);
 }
 
+void diag_send_pending(LIN_S_TL_PROCESSOR_STRU *psProcessor, uint8_t u8Sid)
+{
+  diag_send_nrc(psProcessor, u8Sid, BL_DIAG_NRC_RCRRP);
+}
+
 void diag_send_session_positive(LIN_S_TL_PROCESSOR_STRU *psProcessor, uint8_t u8SubFunc)
 {
   uint8_t u8Resp[5];

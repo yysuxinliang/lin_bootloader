@@ -1,0 +1,9 @@
+.\objects\iap_core.o: ..\Iap\src\iap_core.c
+.\objects\iap_core.o: ..\Iap\inc\iap_core.h
+.\objects\iap_core.o: D:\Keil_MDK535\ARM\ARMCC\Bin\..\include\stdint.h
+.\objects\iap_core.o: ..\Tp\inc\tp_core.h
+.\objects\iap_core.o: ..\Lin\inc\lin_fifo.h
+.\objects\iap_core.o: ..\Platform\inc\bl_flash.h
+.\objects\iap_core.o: ..\Config\bl_diag_cfg.h
+.\objects\iap_core.o: ..\Diag\inc\diag_gen.h
+.\objects\iap_core.o: ..\Tp\inc\tp_var.h

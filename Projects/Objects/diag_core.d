@@ -5,5 +5,9 @@
 .\objects\diag_core.o: ..\Lin\inc\lin_fifo.h
 .\objects\diag_core.o: ..\Diag\inc\diag_session.h
 .\objects\diag_core.o: ..\Diag\inc\diag_tester.h
+.\objects\diag_core.o: ..\Diag\inc\diag_routine.h
+.\objects\diag_core.o: ..\Diag\inc\diag_download.h
+.\objects\diag_core.o: ..\Diag\inc\diag_reset.h
 .\objects\diag_core.o: ..\Diag\inc\diag_gen.h
+.\objects\diag_core.o: ..\Diag\inc\diag_var.h
 .\objects\diag_core.o: ..\Config\bl_diag_cfg.h

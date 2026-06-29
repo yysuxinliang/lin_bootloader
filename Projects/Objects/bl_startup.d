@@ -3,9 +3,11 @@
 .\objects\bl_startup.o: ..\Platform\inc\bl_board.h
 .\objects\bl_startup.o: D:\Keil_MDK535\ARM\ARMCC\Bin\..\include\stdint.h
 .\objects\bl_startup.o: ..\Platform\inc\bl_timer.h
-.\objects\bl_startup.o: ..\Diag\inc\diag_gen.h
+.\objects\bl_startup.o: ..\Platform\inc\bl_flash.h
+.\objects\bl_startup.o: ..\Iap\inc\iap_core.h
 .\objects\bl_startup.o: ..\Tp\inc\tp_core.h
 .\objects\bl_startup.o: ..\Lin\inc\lin_fifo.h
+.\objects\bl_startup.o: ..\Diag\inc\diag_gen.h
 .\objects\bl_startup.o: ..\Lin\inc\lin_var.h
 .\objects\bl_startup.o: ..\Lin\inc\lin_driver.h
 .\objects\bl_startup.o: ..\Lin\inc\lin_phy.h

@@ -1,9 +1,8 @@
-/**
- * @file diag_reset.h
- * @brief UDS 0x11 ECU reset (ME_NOS_ECUReset equivalent)
- */
-
 #ifndef DIAG_RESET_H
 #define DIAG_RESET_H
+
+#include "tp_core.h"
+
+void diag_ecu_reset(LIN_S_TL_PROCESSOR_STRU *psProcessor, uint8_t *pu8Data, uint32_t u32Length);
 
 #endif /* DIAG_RESET_H */

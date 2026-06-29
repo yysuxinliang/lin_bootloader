@@ -1,0 +1,9 @@
+.\objects\diag_routine.o: ..\Diag\src\diag_routine.c
+.\objects\diag_routine.o: ..\Diag\inc\diag_routine.h
+.\objects\diag_routine.o: ..\Tp\inc\tp_core.h
+.\objects\diag_routine.o: D:\Keil_MDK535\ARM\ARMCC\Bin\..\include\stdint.h
+.\objects\diag_routine.o: ..\Lin\inc\lin_fifo.h
+.\objects\diag_routine.o: ..\Diag\inc\diag_gen.h
+.\objects\diag_routine.o: ..\Diag\inc\diag_timer.h
+.\objects\diag_routine.o: ..\Iap\inc\iap_core.h
+.\objects\diag_routine.o: ..\Config\bl_diag_cfg.h

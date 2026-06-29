@@ -1,0 +1,9 @@
+.\objects\diag_reset.o: ..\Diag\src\diag_reset.c
+.\objects\diag_reset.o: ..\Diag\inc\diag_reset.h
+.\objects\diag_reset.o: ..\Tp\inc\tp_core.h
+.\objects\diag_reset.o: D:\Keil_MDK535\ARM\ARMCC\Bin\..\include\stdint.h
+.\objects\diag_reset.o: ..\Lin\inc\lin_fifo.h
+.\objects\diag_reset.o: ..\Diag\inc\diag_gen.h
+.\objects\diag_reset.o: ..\Diag\inc\diag_timer.h
+.\objects\diag_reset.o: ..\Config\bl_diag_cfg.h
+.\objects\diag_reset.o: ..\Config\bl_build.h
