@@ -6,7 +6,7 @@ static uint8_t s_u8TpTxFifoPool[512];
 static uint8_t s_u8TpPduBuffer[550];
 
 static RB_S_RING_BUFFER_STRU s_sTpTxFifo;
-
+//111
 static LIN_S_TL_BUFFER_STRU s_sTpBuffer = {
   .u16TLFifoLength    = sizeof(s_u8TpTxFifoPool),
   .psTLRxFifo         = 0,
