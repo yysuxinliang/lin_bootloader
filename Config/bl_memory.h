@@ -16,4 +16,13 @@
 
 #define BL_APP_VALID_MAGIC      0xAC32DA98u
 
+#define BL_RAM_BASE             0x20000000u
+#define BL_RAM_SIZE             0x2000u
+#define BL_RAM_END              (BL_RAM_BASE + BL_RAM_SIZE)
+
+#define BL_DFU_MODE_REG_ADDR    (BL_RAM_END - 4u)
+#define BL_DFU_MODE_MAGIC         0xFE32CABEu
+
+#define BL_RESET_DELAY_LOOPS      500000u
+
 #endif /* BL_MEMORY_H */

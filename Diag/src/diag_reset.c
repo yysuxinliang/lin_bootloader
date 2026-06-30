@@ -3,6 +3,8 @@
 #include "diag_timer.h"
 #include "bl_diag_cfg.h"
 #include "bl_build.h"
+#include "bl_boot.h"
+#include "bl_system.h"
 
 void diag_ecu_reset(LIN_S_TL_PROCESSOR_STRU *psProcessor, uint8_t *pu8Data, uint32_t u32Length)
 {
@@ -29,7 +31,12 @@ void diag_ecu_reset(LIN_S_TL_PROCESSOR_STRU *psProcessor, uint8_t *pu8Data, uint
   u8Resp = BL_DIAG_SUBFUNC_HARD_RESET;
   tp_response_process(psProcessor, 0x51u, &u8Resp, 1u);
 
+#if BL_DEBUG_PRINT
+  bl_dbg_print_str("UDS: ECU reset\r\n");
+#endif
+
 #if !BL_STAY_IN_BOOT
-  /* bl_boot_reset_system(); */
+  bl_boot_reset_system();
 #endif
 }
+

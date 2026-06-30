@@ -7,3 +7,5 @@
 .\objects\diag_reset.o: ..\Diag\inc\diag_timer.h
 .\objects\diag_reset.o: ..\Config\bl_diag_cfg.h
 .\objects\diag_reset.o: ..\Config\bl_build.h
+.\objects\diag_reset.o: ..\Platform\inc\bl_boot.h
+.\objects\diag_reset.o: ..\Platform\inc\bl_system.h

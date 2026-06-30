@@ -177,10 +177,61 @@ uint8_t bl_flash_is_busy(void)
   return 0u;
 }
 
+static uint8_t bl_flash_erase_valid_page(void)
+{
+  FLASH_Status eStatus;
+
+  __disable_irq();
+  bl_flash_unlock();
+  eStatus = FLASH_ErasePage(BL_APP_VALID_ADDR);
+  bl_flash_lock();
+  __enable_irq();
+
+  return bl_flash_map_error(eStatus);
+}
+
+uint8_t bl_flash_set_app_valid(uint8_t u8Valid)
+{
+  FLASH_Status eStatus;
+  volatile uint32_t u32Current;
+
+  if (u8Valid == 0u)
+    return bl_flash_erase_valid_page();
+
+  u32Current = *(volatile uint32_t *)BL_APP_VALID_ADDR;
+  if (u32Current != 0xFFFFFFFFu)
+  {
+    uint8_t u8Err = bl_flash_erase_valid_page();
+    if (u8Err != 0u)
+      return u8Err;
+  }
+
+  __disable_irq();
+  bl_flash_unlock();
+  eStatus = FLASH_ProgramHalfWord(BL_APP_VALID_ADDR, (uint16_t)(BL_APP_VALID_MAGIC & 0xFFFFu));
+  if (eStatus == FLASH_COMPLETE)
+    eStatus = FLASH_ProgramHalfWord(BL_APP_VALID_ADDR + 2u, (uint16_t)((BL_APP_VALID_MAGIC >> 16) & 0xFFFFu));
+  bl_flash_lock();
+  __enable_irq();
+
+  return bl_flash_map_error(eStatus);
+}
+
+uint8_t bl_flash_is_app_valid(void)
+{
+  return (*(volatile uint32_t *)BL_APP_VALID_ADDR == BL_APP_VALID_MAGIC) ? 1u : 0u;
+}
+
 uint8_t bl_flash_erase_app_start(void)
 {
+  uint8_t u8Err;
+
   if (s_eFlashState != BL_FLASH_IDLE)
     return 9u;
+
+  u8Err = bl_flash_set_app_valid(0u);
+  if (u8Err != 0u)
+    return u8Err;
 
   s_u8ErasePageIdx = (uint8_t)BL_ERASE_START_PAGE;
   s_u8FlashError   = 0u;

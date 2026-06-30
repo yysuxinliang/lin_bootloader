@@ -3,13 +3,17 @@
 #include "diag_timer.h"
 #include "iap_core.h"
 #include "bl_flash.h"
+#include "bl_crc.h"
 #include "bl_memory.h"
+#include "bl_build.h"
+#include "bl_system.h"
 #include "bl_diag_cfg.h"
 #include <string.h>
 
 typedef struct DIAG_S_DOWNLOAD_CTX_STRU_
 {
   uint8_t  u8Active;
+  uint8_t  u8XferComplete;
   uint8_t  u8ExpectedBlock;
   uint32_t u32Address;
   uint32_t u32Size;
@@ -19,18 +23,72 @@ typedef struct DIAG_S_DOWNLOAD_CTX_STRU_
 static DIAG_S_DOWNLOAD_CTX_STRU s_sDownloadCtx;
 static uint8_t                  s_u8XferBuffer[BL_DIAG_DOWNLOAD_BLOCK_STRIDE];
 
-static void diag_download_reset(void)
+static void diag_download_reset_all(void)
 {
   s_sDownloadCtx.u8Active        = 0u;
+  s_sDownloadCtx.u8XferComplete  = 0u;
   s_sDownloadCtx.u8ExpectedBlock = 1u;
   s_sDownloadCtx.u32Address      = 0u;
   s_sDownloadCtx.u32Size         = 0u;
   s_sDownloadCtx.u32BytesWritten = 0u;
+  bl_crc32_reset();
 }
 
 uint8_t diag_download_is_active(void)
 {
   return s_sDownloadCtx.u8Active;
+}
+
+uint8_t diag_download_is_xfer_complete(void)
+{
+  return s_sDownloadCtx.u8XferComplete;
+}
+
+uint32_t diag_download_get_bytes_written(void)
+{
+  return s_sDownloadCtx.u32BytesWritten;
+}
+
+void diag_download_crc_feed(uint32_t u32Addr, uint32_t u32Len)
+{
+  if (u32Len == 0u)
+    return;
+
+  bl_crc32_feed_flash(u32Addr, u32Len);
+}
+
+uint8_t diag_download_crc_verify(uint32_t u32Expected)
+{
+  if (s_sDownloadCtx.u8XferComplete == 0u)
+    return 0u;
+  if (s_sDownloadCtx.u32BytesWritten == 0u)
+    return 0u;
+
+  if (bl_crc32_get() != u32Expected)
+  {
+#if BL_DEBUG_PRINT
+    bl_dbg_print_str("CRC: FAIL expect=0x");
+    bl_dbg_print_hex32(u32Expected);
+    bl_dbg_print_str(" calc=0x");
+    bl_dbg_print_hex32(bl_crc32_get());
+    bl_dbg_print_str("\r\n");
+#endif
+    return 0u;
+  }
+
+  if (bl_flash_set_app_valid(1u) != 0u)
+    return 0u;
+
+#if BL_DEBUG_PRINT
+  bl_dbg_print_str("CRC: PASS valid=0x");
+  bl_dbg_print_hex32(BL_APP_VALID_MAGIC);
+  bl_dbg_print_str(" @0x");
+  bl_dbg_print_hex32(BL_APP_VALID_ADDR);
+  bl_dbg_print_str("\r\n");
+#endif
+
+  diag_download_reset_all();
+  return 1u;
 }
 
 void diag_request_download(LIN_S_TL_PROCESSOR_STRU *psProcessor, uint8_t *pu8Data, uint32_t u32Length)
@@ -76,11 +134,19 @@ void diag_request_download(LIN_S_TL_PROCESSOR_STRU *psProcessor, uint8_t *pu8Dat
   }
 
   diag_timer_refresh_s3();
-  diag_download_reset();
+  diag_download_reset_all();
 
   s_sDownloadCtx.u8Active   = 1u;
   s_sDownloadCtx.u32Address = u32Addr;
   s_sDownloadCtx.u32Size    = u32Size;
+
+#if BL_DEBUG_PRINT
+  bl_dbg_print_str("DL: start addr=0x");
+  bl_dbg_print_hex32(u32Addr);
+  bl_dbg_print_str(" size=0x");
+  bl_dbg_print_hex32(u32Size);
+  bl_dbg_print_str("\r\n");
+#endif
 
   u8Resp[0] = 0x20u;
   u8Resp[1] = (uint8_t)((BL_DIAG_DOWNLOAD_MAX_BLOCK_LEN >> 8) & 0xFFu);
@@ -102,6 +168,12 @@ void diag_transfer_data(LIN_S_TL_PROCESSOR_STRU *psProcessor, uint8_t *pu8Data, 
   }
 
   if (s_sDownloadCtx.u8Active == 0u)
+  {
+    diag_send_nrc(psProcessor, BL_DIAG_SID_TRANSFER_DATA, BL_DIAG_NRC_RSE);
+    return;
+  }
+
+  if (s_sDownloadCtx.u8XferComplete != 0u)
   {
     diag_send_nrc(psProcessor, BL_DIAG_SID_TRANSFER_DATA, BL_DIAG_NRC_RSE);
     return;
@@ -176,6 +248,14 @@ void diag_transfer_exit(LIN_S_TL_PROCESSOR_STRU *psProcessor, uint8_t *pu8Data, 
   }
 
   diag_timer_refresh_s3();
-  diag_download_reset();
+  s_sDownloadCtx.u8Active       = 0u;
+  s_sDownloadCtx.u8XferComplete = 1u;
+
+#if BL_DEBUG_PRINT
+  bl_dbg_print_str("DL: exit bytes=0x");
+  bl_dbg_print_hex32(s_sDownloadCtx.u32BytesWritten);
+  bl_dbg_print_str("\r\n");
+#endif
+
   tp_response_process(psProcessor, 0x77u, 0, 0u);
 }

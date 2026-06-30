@@ -78,6 +78,17 @@ void bl_dbg_print_hex(const uint8_t *data, uint8_t len)
   }
 }
 
+void bl_dbg_print_hex32(uint32_t val)
+{
+  uint8_t u8Buf[4];
+
+  u8Buf[0] = (uint8_t)((val >> 24) & 0xFFu);
+  u8Buf[1] = (uint8_t)((val >> 16) & 0xFFu);
+  u8Buf[2] = (uint8_t)((val >> 8) & 0xFFu);
+  u8Buf[3] = (uint8_t)(val & 0xFFu);
+  bl_dbg_print_hex(u8Buf, 4u);
+}
+
 void bl_dbg_print_u32(uint32_t val)
 {
   char buf[11];

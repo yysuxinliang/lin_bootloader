@@ -31,26 +31,26 @@
 ; <h> Stack Configuration
 ;   <o> Stack Size (in Bytes) <0x0-0xFFFFFFFF:8>
 ; </h>
-;Ò»°ã¶øÑÔ±êÇ©´ú±íÒ»¸öµØÖ·£¬±äÁ¿µÄµØÖ·£¬º¯ÊýµÄµØÖ·£¬»òÕß´úÂë¶Î(section)µÄµØÖ·£¬ÕâÀïµÄµØÖ·Ò»°ãÎªÆðÊ¼µØÖ·,
+;Ò»ï¿½ï¿½ï¿½ï¿½Ô±ï¿½Ç©ï¿½ï¿½ï¿½ï¿½Ò»ï¿½ï¿½ï¿½ï¿½Ö·ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Äµï¿½Ö·ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Äµï¿½Ö·ï¿½ï¿½ï¿½ï¿½ï¿½ß´ï¿½ï¿½ï¿½ï¿½(section)ï¿½Äµï¿½Ö·ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Äµï¿½Ö·Ò»ï¿½ï¿½Îªï¿½ï¿½Ê¼ï¿½ï¿½Ö·,
 
 
 Stack_Size      EQU     0x00001000                        ; Bootloader ISR defer: 4KB stack (was 1KB)
-                                                                                                                                             ; (R13)SP=0x20000800 + Stack_Size; ÏòÏÂÔö³¤µÄÕ»
-                AREA    STACK, NOINIT, READWRITE, ALIGN=3 ;¶¨Òå´úÂë¶ÎÊôÐÔ£¬¶ÔÆë·½Ê½
-Stack_Mem       SPACE   Stack_Size                        ;space Ö¸ÁîÓÃÓÚ·ÖÅä¶àÉÙ×Ö½ÚµÄ¿Õ¼ä£¬²¢³õÊ¼»¯Îª0£¨Á½¸ö×÷ÓÃ£©£»±¾¾ä»°±íÊ¾´Óstace_mem±íÊ¾µÄÆðÊ¼µØÖ··ÖÅäÁ¬ÐøµÄ´óÐ¡Îª1KB¿Õ¼ä±¸ÓÃ²¢³õÊ¼»¯Îª0
-__initial_sp                                              ;Õ»¶¥Ö¸Õë
+                                                                                                                                             ; (R13)SP=0x20000800 + Stack_Size; ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Õ»
+                AREA    STACK, NOINIT, READWRITE, ALIGN=3 ;ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ô£ï¿½ï¿½ï¿½ï¿½ë·½Ê½
+Stack_Mem       SPACE   Stack_Size                        ;space Ö¸ï¿½ï¿½ï¿½ï¿½ï¿½Ú·ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ö½ÚµÄ¿Õ¼ä£¬ï¿½ï¿½ï¿½ï¿½Ê¼ï¿½ï¿½Îª0ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ã£ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ä»°ï¿½ï¿½Ê¾ï¿½ï¿½stace_memï¿½ï¿½Ê¾ï¿½ï¿½ï¿½ï¿½Ê¼ï¿½ï¿½Ö·ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ä´ï¿½Ð¡Îª1KBï¿½Õ¼ä±¸ï¿½Ã²ï¿½ï¿½ï¿½Ê¼ï¿½ï¿½Îª0
+__initial_sp                                              ;Õ»ï¿½ï¿½Ö¸ï¿½ï¿½
 
 
 ; <h> Heap Configuration
 ;   <o>  Heap Size (in Bytes) <0x0-0xFFFFFFFF:8>
 ; </h>
 
-Heap_Size       EQU     0x00000800                       ;±íÊ¾ÏëÒª¶¨ÒåheapµÄ´óÐ¡Îª3072 byte£¨3KB£©£¬µ«±¾¾ä»°²¢²»Ö´ÐÐ·ÖÅä²Ù×÷¡£
+Heap_Size       EQU     0x00000800                       ;ï¿½ï¿½Ê¾ï¿½ï¿½Òªï¿½ï¿½ï¿½ï¿½heapï¿½Ä´ï¿½Ð¡Îª3072 byteï¿½ï¿½3KBï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ä»°ï¿½ï¿½ï¿½ï¿½Ö´ï¿½Ð·ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
 
-                AREA    HEAP, NOINIT, READWRITE, ALIGN=3 ;Ö¸¶¨¸Ã´úÂë¶ÎµÄÊôÐÔºÍ¶ÔÆë·½Ê½
-__heap_base                                              ;¶ÑµÄÆðÊ¼µØÖ·
-Heap_Mem        SPACE   Heap_Size                        ;Ö´ÐÐ¿Õ¼ä·ÖÅäÈÎÎñ£¨±¸ÓÃ£©£¬²¢³õÊ¼»¯Îª0£¬ÆðÊ¼µØÖ·ÎªHeap_Mem¶¨ÒåµÄµØÖ·
-__heap_limit                                             ;¶ÑµÄ±ß½ç
+                AREA    HEAP, NOINIT, READWRITE, ALIGN=3 ;Ö¸ï¿½ï¿½ï¿½Ã´ï¿½ï¿½ï¿½Îµï¿½ï¿½ï¿½ï¿½ÔºÍ¶ï¿½ï¿½ë·½Ê½
+__heap_base                                              ;ï¿½Ñµï¿½ï¿½ï¿½Ê¼ï¿½ï¿½Ö·
+Heap_Mem        SPACE   Heap_Size                        ;Ö´ï¿½Ð¿Õ¼ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ñ£¨±ï¿½ï¿½Ã£ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ê¼ï¿½ï¿½Îª0ï¿½ï¿½ï¿½ï¿½Ê¼ï¿½ï¿½Ö·ÎªHeap_Memï¿½ï¿½ï¿½ï¿½Äµï¿½Ö·
+__heap_limit                                             ;ï¿½ÑµÄ±ß½ï¿½
 
 
                 PRESERVE8                               ;The PRESERVE8 directive specifies that the current file preserves eight-byte alignment of the stack.
@@ -62,14 +62,14 @@ __heap_limit                                             ;¶ÑµÄ±ß½ç
 
 ; Vector Table Mapped to Address 0 at Reset
 
-                AREA    RESET, DATA, READONLY          ;reset ÊÇ¶ÎÃû×Ö£¬DATAÖ¸Ã÷±¾¶ÎÊÇÊý¾Ý£¬¶ø²»ÊýÖ¸Áî£¬readonlyÊÇ·ÃÎÊÈ¨ÏÞ
-                EXPORT  __Vectors                      ;µ¼³öÒ»¸öÍâ²¿±êºÅ£¬ÓÃÓÚÔÚCÓïÑÔÖÐµ÷ÓÃ
-                EXPORT  __Vectors_End                  ;µ¼³ö±êºÅ __Vector_End
-                EXPORT  __Vectors_Size                 ;µ¼³ö±êºÅ __Vector_Size
+                AREA    RESET, DATA, READONLY          ;reset ï¿½Ç¶ï¿½ï¿½ï¿½ï¿½Ö£ï¿½DATAÖ¸ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ý£ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ö¸ï¿½î£¬readonlyï¿½Ç·ï¿½ï¿½ï¿½È¨ï¿½ï¿½
+                EXPORT  __Vectors                      ;ï¿½ï¿½ï¿½ï¿½Ò»ï¿½ï¿½ï¿½â²¿ï¿½ï¿½Å£ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Cï¿½ï¿½ï¿½ï¿½ï¿½Ðµï¿½ï¿½ï¿½
+                EXPORT  __Vectors_End                  ;ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ __Vector_End
+                EXPORT  __Vectors_Size                 ;ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ __Vector_Size
 
-__Vectors       DCD     __initial_sp                ; Top of Stack     ;DCDÊÇÒ»¸öÎ±Ö¸Áî£¬¸æËß±àÒëÆ÷ÔõÃ´×ö£¬µ«±¾Éí²¢²»±àÒë³É»úÆ÷Âë£¬DCD·ÖÅäword´æ´¢¿Õ¼ä  //MSP
-                DCD     Reset_Handler               ; Reset Handler    ;¸´Î»ÏòÁ¿
-                DCD     NMI_Handler                 ; NMI Handler      ;ÆäËûÖÐ¶ÏÏòÁ¿±í
+__Vectors       DCD     __initial_sp                ; Top of Stack     ;DCDï¿½ï¿½Ò»ï¿½ï¿½Î±Ö¸ï¿½î£¬ï¿½ï¿½ï¿½ß±ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ã´ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½É»ï¿½ï¿½ï¿½ï¿½ë£¬DCDï¿½ï¿½ï¿½ï¿½wordï¿½æ´¢ï¿½Õ¼ï¿½  //MSP
+                DCD     Reset_Handler               ; Reset Handler    ;ï¿½ï¿½Î»ï¿½ï¿½ï¿½ï¿½
+                DCD     NMI_Handler                 ; NMI Handler      ;ï¿½ï¿½ï¿½ï¿½ï¿½Ð¶ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
                 DCD     HardFault_Handler           ; Hard Fault Handler
                 DCD     0                           ; Reserved
                 DCD     0                           ; Reserved
@@ -84,7 +84,7 @@ __Vectors       DCD     __initial_sp                ; Top of Stack     ;DCDÊÇÒ»¸
                 DCD     PendSV_Handler              ; PendSV Handler
                 DCD     SysTick_Handler             ; SysTick Handler
 
-                ; External Interrupts               ;ÍâÉèÖÐ¶Ï
+                ; External Interrupts               ;ï¿½ï¿½ï¿½ï¿½ï¿½Ð¶ï¿½
                 DCD     WWDG_Handler                ; 00 : WWDG                 Handler
 				DCD     EXTI16_LVD_Handler          ; 01 : LVD                  Handler
                 DCD     WT_Handler                  ; 02 : WT                   Handler
@@ -120,30 +120,30 @@ __Vectors       DCD     __initial_sp                ; Top of Stack     ;DCDÊÇÒ»¸
 
 __Vectors_End
 
-__Vectors_Size  EQU     __Vectors_End - __Vectors   ;¼ÆËãÖÐ¶ÏÏòÁ¿±í¿Õ¼ä´óÐ¡
+__Vectors_Size  EQU     __Vectors_End - __Vectors   ;ï¿½ï¿½ï¿½ï¿½ï¿½Ð¶ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Õ¼ï¿½ï¿½Ð¡
 
-                AREA    |.text|, CODE, READONLY     ;¹æ¶¨¶ÎÃûÎª*.textµÄ¶Î¿Õ¼äÎª´úÂë¶Î£¬ÓÃË«|°üÆðÀ´ÊÇÎªÁË·ÀÖ¹ÃüÃûÒÔÊý×Ö¿ªÍ·£¬·ÃÎÊÈ¨ÏÞÎªRO
+                AREA    |.text|, CODE, READONLY     ;ï¿½æ¶¨ï¿½ï¿½ï¿½ï¿½Îª*.textï¿½Ä¶Î¿Õ¼ï¿½Îªï¿½ï¿½ï¿½ï¿½Î£ï¿½ï¿½ï¿½Ë«|ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Îªï¿½Ë·ï¿½Ö¹ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ö¿ï¿½Í·ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½È¨ï¿½ï¿½ÎªRO
 
 
 ; Reset Handler
 
-Reset_Handler   PROC                                ;PROCµÈÍ¬ÓÚFUNCTION£¬ÓÃÀ´Ö¸Ã÷Ò»¸öº¯ÊýµÄ¿ªÊ¼
-				EXPORT  Reset_Handler      [WEAK]   ;weak±íÃ÷Èç¹ûÍâ²¿º¯ÊýÏëÒª¸²Ð´Õâ¸öº¯Êý£¬ÕâÀï±íÊ¾Í¬Òâ¸²Ð´£»Õâ¾ä»°µÄº¬ÒåÊÇËµÃ÷Reset_HandlerµÄº¯ÊýÊôÐÔÎªÔÊÐí±»ÖØÐ´µÄÈ«¾Öº¯Êý£»
-                IMPORT  SystemInit                      ;IMPORT±íÊ¾.½«Òª.ÒýÓÃÒ»¸öÍâ²¿º¯Êý£¬Ò»°ãÀ´ËµÊÇÔÚÍâ²¿CÎÄ¼þÖÐ¶¨ÒåÁËµÄº¯Êý
-                IMPORT  __main                          ;ÒýÈë__main º¯Êý£¨ÕÒ²»µ½µÄ£¬ÒòÎªÕâÊÇ±àÒë¹¤¾ßÁ´×Ô¼º²úÉúµÄ£©£¬¸Ãº¯Êý²»ÊÇCÓïÑÔÖÐµÄmain()º¯Êý£¬µ«¸Ãº¯Êý»áÔÚÖ´ÐÐ¹ý³ÌÖÐÌøµ½mian();
+Reset_Handler   PROC                                ;PROCï¿½ï¿½Í¬ï¿½ï¿½FUNCTIONï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ö¸ï¿½ï¿½Ò»ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ä¿ï¿½Ê¼
+				EXPORT  Reset_Handler      [WEAK]   ;weakï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½â²¿ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Òªï¿½ï¿½Ð´ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ê¾Í¬ï¿½â¸²Ð´ï¿½ï¿½ï¿½ï¿½ä»°ï¿½Äºï¿½ï¿½ï¿½ï¿½ï¿½Ëµï¿½ï¿½Reset_Handlerï¿½Äºï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Îªï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ð´ï¿½ï¿½È«ï¿½Öºï¿½ï¿½ï¿½ï¿½ï¿½
+                IMPORT  SystemInit                      ;IMPORTï¿½ï¿½Ê¾.ï¿½ï¿½Òª.ï¿½ï¿½ï¿½ï¿½Ò»ï¿½ï¿½ï¿½â²¿ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ò»ï¿½ï¿½ï¿½ï¿½Ëµï¿½ï¿½ï¿½ï¿½ï¿½â²¿Cï¿½Ä¼ï¿½ï¿½Ð¶ï¿½ï¿½ï¿½ï¿½ËµÄºï¿½ï¿½ï¿½
+                IMPORT  __main                          ;ï¿½ï¿½ï¿½ï¿½__main ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ò²ï¿½ï¿½ï¿½ï¿½Ä£ï¿½ï¿½ï¿½Îªï¿½ï¿½ï¿½Ç±ï¿½ï¿½ë¹¤ï¿½ï¿½ï¿½ï¿½ï¿½Ô¼ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ä£ï¿½ï¿½ï¿½ï¿½Ãºï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Cï¿½ï¿½ï¿½ï¿½ï¿½Ðµï¿½main()ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ãºï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ö´ï¿½Ð¹ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½mian();
                 LDR     R0, =SystemInit                 
-                                                        ;LDRÎ±Ö¸Áî£¬½«systeminitº¯ÊýµØÖ·µÄµØÖ·±¾Éí¼ÓÔØµ½R0¼Ä´æÆ÷¡£»á±»Ìæ»»³ÉMOV R0, #SystemInit
-                BLX     R0                              ;Ìø×ªÖ¸Áî£¬ÔÚÌø×ªÇ°ÏÈ±£´æÌø×ªÇ°ÏÂÒ»ÌõÒªÖ´ÐÐµÄÖ¸Áîµ½LR£¬È»ºóÌø×ªµ½ systeminit º¯Êý
-                LDR     R0, =__main                     ;LDRÎ±Ö¸Áî£¬½«__main º¯ÊýµØÖ·¼ÓÔØµ½R0¼Ä´æÆ÷
-                BX      R0                              ;Ìø×ªÖ¸Áî£¬Ìø×ªµ½__main º¯Êý£»£¨ÑÏ¸ñµØ½²ÕâÀïµÄ__mainÊÇÏÈ¸´ÖÆromÀïµÄrw-dataµ½ramºó£¬ÔÙ½«PC¶¨Î»µ½cÖÐmainº¯ÊýÖ¸Õë£©
-                ENDP                                    ;¶¨ÒåÒ»¸öº¯ÊýµÄ½áÊø£¬ºÍENDFUNC×÷ÓÃÏàÍ¬
+                                                        ;LDRÎ±Ö¸ï¿½î£¬ï¿½ï¿½systeminitï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ö·ï¿½Äµï¿½Ö·ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Øµï¿½R0ï¿½Ä´ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½á±»ï¿½æ»»ï¿½ï¿½MOV R0, #SystemInit
+                BLX     R0                              ;ï¿½ï¿½×ªÖ¸ï¿½î£¬ï¿½ï¿½ï¿½ï¿½×ªÇ°ï¿½È±ï¿½ï¿½ï¿½ï¿½ï¿½×ªÇ°ï¿½ï¿½Ò»ï¿½ï¿½ÒªÖ´ï¿½Ðµï¿½Ö¸ï¿½îµ½LRï¿½ï¿½È»ï¿½ï¿½ï¿½ï¿½×ªï¿½ï¿½ systeminit ï¿½ï¿½ï¿½ï¿½
+                LDR     R0, =__main                     ;LDRÎ±Ö¸ï¿½î£¬ï¿½ï¿½__main ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ö·ï¿½ï¿½ï¿½Øµï¿½R0ï¿½Ä´ï¿½ï¿½ï¿½
+                BX      R0                              ;ï¿½ï¿½×ªÖ¸ï¿½î£¬ï¿½ï¿½×ªï¿½ï¿½__main ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ï¸ï¿½Ø½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½__mainï¿½ï¿½ï¿½È¸ï¿½ï¿½ï¿½romï¿½ï¿½ï¿½rw-dataï¿½ï¿½ramï¿½ï¿½ï¿½Ù½ï¿½PCï¿½ï¿½Î»ï¿½ï¿½cï¿½ï¿½mainï¿½ï¿½ï¿½ï¿½Ö¸ï¿½ë£©
+                ENDP                                    ;ï¿½ï¿½ï¿½ï¿½Ò»ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ä½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ENDFUNCï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Í¬
 
 
 ; Dummy Exception Handlers (infinite loops which can be modified)
 
-NMI_Handler     PROC                                ;¶¨Òåº¯ÊýµÄ¿ªÊ¼
-                EXPORT  NMI_Handler                 [WEAK];EXPORTµ¼³ö¸øCÓïÑÔµ÷ÓÃ
-                B       .                           ;B. ±íÊ¾Ìõ×ªµ½µ±Ç°Ö¸Áî£¬¼ÈÊ²Ã´Ò²²»Ö´ÐÐ
+NMI_Handler     PROC                                ;ï¿½ï¿½ï¿½åº¯ï¿½ï¿½ï¿½Ä¿ï¿½Ê¼
+                EXPORT  NMI_Handler                 [WEAK];EXPORTï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Cï¿½ï¿½ï¿½Ôµï¿½ï¿½ï¿½
+                B       .                           ;B. ï¿½ï¿½Ê¾ï¿½ï¿½×ªï¿½ï¿½ï¿½ï¿½Ç°Ö¸ï¿½î£¬ï¿½ï¿½Ê²Ã´Ò²ï¿½ï¿½Ö´ï¿½ï¿½
                 ENDP
 HardFault_Handler  PROC
                 EXPORT  HardFault_Handler           [WEAK]

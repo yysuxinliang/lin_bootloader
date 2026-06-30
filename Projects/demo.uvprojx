@@ -419,6 +419,16 @@
               <FilePath>..\Platform\src\bl_flash.c</FilePath>
             </File>
             <File>
+              <FileName>bl_crc.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\Platform\src\bl_crc.c</FilePath>
+            </File>
+            <File>
+              <FileName>bl_boot.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\Platform\src\bl_boot.c</FilePath>
+            </File>
+            <File>
               <FileName>lin_phy.c</FileName>
               <FileType>1</FileType>
               <FilePath>..\Lin\src\lin_phy.c</FilePath>

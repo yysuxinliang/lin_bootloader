@@ -1,7 +1,7 @@
 #ifndef BL_BUILD_H
 #define BL_BUILD_H
 
-#define BL_STAY_IN_BOOT         1
+#define BL_STAY_IN_BOOT         0
 #define BL_DEBUG_LIN_RX_ONLY    0
 #define BL_DEBUG_UDS_TRACE      1
 

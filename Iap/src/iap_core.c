@@ -1,11 +1,16 @@
 #include "iap_core.h"
 #include "bl_flash.h"
 #include "bl_diag_cfg.h"
+#include "bl_build.h"
+#include "bl_system.h"
 #include "diag_gen.h"
+#include "diag_download.h"
 #include "tp_var.h"
 
 static IAP_E_PENDING_ENUM s_eIapPending;
 static uint8_t            s_u8XferBlockSeq;
+static uint32_t           s_u32ProgBlockAddr;
+static uint32_t           s_u32ProgBlockLen;
 
 void iap_init(void)
 {
@@ -37,6 +42,10 @@ uint8_t iap_erase_app_begin(LIN_S_TL_PROCESSOR_STRU *psProcessor)
   if (iap_is_busy())
     return 1u;
 
+#if BL_DEBUG_PRINT
+  bl_dbg_print_str("IAP: erase start\r\n");
+#endif
+
   diag_send_pending(psProcessor, BL_DIAG_SID_ROUTINE_CONTROL);
   u8Err = bl_flash_erase_app_start();
   if (u8Err != 0u)
@@ -63,6 +72,8 @@ uint8_t iap_program_block_begin(LIN_S_TL_PROCESSOR_STRU *psProcessor,
     return u8Err;
 
   s_u8XferBlockSeq = u8BlockSeq;
+  s_u32ProgBlockAddr = u32Addr;
+  s_u32ProgBlockLen  = u32Len;
   s_eIapPending    = IAP_PENDING_PROGRAM;
   return 0u;
 }
@@ -87,6 +98,9 @@ void iap_task(void)
   {
     if (eState == BL_FLASH_DONE)
     {
+#if BL_DEBUG_PRINT
+      bl_dbg_print_str("IAP: erase done\r\n");
+#endif
       u8Resp[0] = 0x01u;
       u8Resp[1] = 0xFFu;
       u8Resp[2] = 0x00u;
@@ -95,6 +109,9 @@ void iap_task(void)
     }
     else
     {
+#if BL_DEBUG_PRINT
+      bl_dbg_print_str("IAP: erase fail\r\n");
+#endif
       u8Resp[0] = 0x01u;
       u8Resp[1] = 0xFFu;
       u8Resp[2] = 0x00u;
@@ -107,6 +124,14 @@ void iap_task(void)
   {
     if (eState == BL_FLASH_DONE)
     {
+      diag_download_crc_feed(s_u32ProgBlockAddr, s_u32ProgBlockLen);
+#if BL_DEBUG_UDS_TRACE
+      bl_dbg_print_str("DL: blk=");
+      bl_dbg_print_u32((uint32_t)s_u8XferBlockSeq);
+      bl_dbg_print_str(" addr=0x");
+      bl_dbg_print_hex32(s_u32ProgBlockAddr);
+      bl_dbg_print_str("\r\n");
+#endif
       u8Block = s_u8XferBlockSeq;
       tp_response_process(psProcessor, 0x76u, &u8Block, 1u);
     }

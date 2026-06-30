@@ -1,12 +1,15 @@
 .\objects\diag_download.o: ..\Diag\src\diag_download.c
 .\objects\diag_download.o: ..\Diag\inc\diag_download.h
-.\objects\diag_download.o: ..\Tp\inc\tp_core.h
 .\objects\diag_download.o: D:\Keil_MDK535\ARM\ARMCC\Bin\..\include\stdint.h
+.\objects\diag_download.o: ..\Tp\inc\tp_core.h
 .\objects\diag_download.o: ..\Lin\inc\lin_fifo.h
 .\objects\diag_download.o: ..\Diag\inc\diag_gen.h
 .\objects\diag_download.o: ..\Diag\inc\diag_timer.h
 .\objects\diag_download.o: ..\Iap\inc\iap_core.h
 .\objects\diag_download.o: ..\Platform\inc\bl_flash.h
+.\objects\diag_download.o: ..\Platform\inc\bl_crc.h
 .\objects\diag_download.o: ..\Config\bl_memory.h
+.\objects\diag_download.o: ..\Config\bl_build.h
+.\objects\diag_download.o: ..\Platform\inc\bl_system.h
 .\objects\diag_download.o: ..\Config\bl_diag_cfg.h
 .\objects\diag_download.o: D:\Keil_MDK535\ARM\ARMCC\Bin\..\include\string.h
