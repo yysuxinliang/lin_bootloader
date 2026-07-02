@@ -9,3 +9,5 @@
 .\objects\diag_reset.o: ..\Config\bl_build.h
 .\objects\diag_reset.o: ..\Platform\inc\bl_boot.h
 .\objects\diag_reset.o: ..\Platform\inc\bl_system.h
+.\objects\diag_reset.o: ..\Platform\inc\bl_timer.h
+.\objects\diag_reset.o: ..\Tp\inc\tp_var.h

@@ -1,6 +1,7 @@
 #include "bl_scheduler.h"
 #include "lin_var.h"
 #include "diag_timer.h"
+#include "diag_reset.h"
 #include "bl_flash.h"
 #include "iap_core.h"
 
@@ -12,5 +13,6 @@ void bl_run_forever(void)
     bl_flash_poll();
     iap_task();
     diag_timer_task();
+    diag_reset_task();
   }
 }

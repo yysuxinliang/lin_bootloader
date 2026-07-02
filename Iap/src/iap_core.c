@@ -3,6 +3,7 @@
 #include "bl_diag_cfg.h"
 #include "bl_build.h"
 #include "bl_system.h"
+#include "bl_timer.h"
 #include "diag_gen.h"
 #include "diag_download.h"
 #include "tp_var.h"
@@ -42,16 +43,33 @@ uint8_t iap_erase_app_begin(LIN_S_TL_PROCESSOR_STRU *psProcessor)
   if (iap_is_busy())
     return 1u;
 
-#if BL_DEBUG_PRINT
-  bl_dbg_print_str("IAP: erase start\r\n");
+#if BL_DEBUG_IAP_ERASE && BL_DEBUG_PRINT
+  bl_dbg_print_str("IAP: 78 queued t=");
+  bl_dbg_print_u32(bl_timer_get_ms());
+  bl_dbg_print_str("\r\n");
 #endif
 
   diag_send_pending(psProcessor, BL_DIAG_SID_ROUTINE_CONTROL);
   u8Err = bl_flash_erase_app_start();
   if (u8Err != 0u)
+  {
+#if BL_DEBUG_IAP_ERASE && BL_DEBUG_PRINT
+    bl_dbg_print_str("IAP: erase start fail err=");
+    bl_dbg_print_u32((uint32_t)u8Err);
+    bl_dbg_print_str(" t=");
+    bl_dbg_print_u32(bl_timer_get_ms());
+    bl_dbg_print_str("\r\n");
+#endif
     return u8Err;
+  }
 
   s_eIapPending = IAP_PENDING_ERASE;
+
+#if BL_DEBUG_IAP_ERASE && BL_DEBUG_PRINT
+  bl_dbg_print_str("IAP: async erase t=");
+  bl_dbg_print_u32(bl_timer_get_ms());
+  bl_dbg_print_str("\r\n");
+#endif
   return 0u;
 }
 
@@ -98,7 +116,11 @@ void iap_task(void)
   {
     if (eState == BL_FLASH_DONE)
     {
-#if BL_DEBUG_PRINT
+#if BL_DEBUG_IAP_ERASE && BL_DEBUG_PRINT
+      bl_dbg_print_str("IAP: erase done 71 queued t=");
+      bl_dbg_print_u32(bl_timer_get_ms());
+      bl_dbg_print_str("\r\n");
+#elif BL_DEBUG_PRINT
       bl_dbg_print_str("IAP: erase done\r\n");
 #endif
       u8Resp[0] = 0x01u;
@@ -109,7 +131,13 @@ void iap_task(void)
     }
     else
     {
-#if BL_DEBUG_PRINT
+#if BL_DEBUG_IAP_ERASE && BL_DEBUG_PRINT
+      bl_dbg_print_str("IAP: erase fail 71 NACK t=");
+      bl_dbg_print_u32(bl_timer_get_ms());
+      bl_dbg_print_str(" flash_err=");
+      bl_dbg_print_u32((uint32_t)bl_flash_get_last_error());
+      bl_dbg_print_str("\r\n");
+#elif BL_DEBUG_PRINT
       bl_dbg_print_str("IAP: erase fail\r\n");
 #endif
       u8Resp[0] = 0x01u;

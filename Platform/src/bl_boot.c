@@ -57,13 +57,12 @@ static void bl_boot_redirect_vector(void)
 void bl_boot_jump_app(void)
 {
   volatile uint32_t const *pu32AppVector = (volatile uint32_t const *)BL_APP_START;
-  uint32_t u32Sp;
-  uint32_t u32Pc;
   void (*pfnResetHandler)(void);
 
 #if BL_DEBUG_PRINT
-  u32Sp = pu32AppVector[0];
-  u32Pc = pu32AppVector[1];
+  uint32_t u32Sp = pu32AppVector[0];
+  uint32_t u32Pc = pu32AppVector[1];
+
   bl_dbg_print_str("BOOT: jump APP SP=0x");
   bl_dbg_print_hex32(u32Sp);
   bl_dbg_print_str(" PC=0x");

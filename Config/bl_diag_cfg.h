@@ -10,6 +10,12 @@
 #define BL_DIAG_SID_TRANSFER_DATA     0x36u
 #define BL_DIAG_SID_TRANSFER_EXIT     0x37u
 #define BL_DIAG_SID_TESTER_PRESENT    0x3Eu
+#define BL_DIAG_SID_SECURITY_ACCESS   0x27u
+
+#define BL_DIAG_SEC_SUBFUNC_REQ_SEED  0x01u
+#define BL_DIAG_SEC_SUBFUNC_SEND_KEY  0x02u
+#define BL_DIAG_SEC_SEED_LEN          16u
+#define BL_DIAG_SEC_KEY_LEN           16u
 
 #define BL_DIAG_SUBFUNC_DEFAULT_SESSION  0x01u
 #define BL_DIAG_SUBFUNC_PROG_SESSION     0x02u
@@ -39,6 +45,8 @@
 #define BL_DIAG_NRC_IMLOIF            0x13u
 #define BL_DIAG_NRC_CNC               0x22u
 #define BL_DIAG_NRC_RSE               0x24u
+#define BL_DIAG_NRC_IK                0x35u
+#define BL_DIAG_NRC_SAD                0x33u
 #define BL_DIAG_NRC_ROOR              0x31u
 #define BL_DIAG_NRC_RCRRP             0x78u
 #define BL_DIAG_NRC_WBSC              0x73u

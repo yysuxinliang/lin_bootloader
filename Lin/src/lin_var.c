@@ -3,6 +3,7 @@
 #include "bl_build.h"
 #include "bl_protocol.h"
 #include "bl_system.h"
+#include "bl_timer.h"
 #include "lin_phy.h"
 #include "tp_var.h"
 #include "tp_core.h"
@@ -62,6 +63,31 @@ static LIN_S_FRAME_SLOT_STRU s_sLinTxFrame = {
 
 static LIN_S_SLAVE_HANDLE_STRU s_sLinSlave;
 
+static void lin_var_process_rx(void);
+
+static void lin_var_dbg_log_tx3d(const uint8_t *pu8Data, uint8_t u8Empty)
+{
+#if BL_DEBUG_IAP_ERASE && BL_DEBUG_PRINT
+  if (u8Empty != 0u)
+  {
+    bl_dbg_print_str("TX3D: empty t=");
+    bl_dbg_print_u32(bl_timer_get_ms());
+    bl_dbg_print_str("\r\n");
+  }
+  else if (pu8Data != 0)
+  {
+    bl_dbg_print_str("TX3D: t=");
+    bl_dbg_print_u32(bl_timer_get_ms());
+    bl_dbg_print_str(" ");
+    bl_dbg_print_hex(pu8Data, LIN_MAX_DATA_LENGTH);
+    bl_dbg_print_str("\r\n");
+  }
+#else
+  (void)pu8Data;
+  (void)u8Empty;
+#endif
+}
+
 static void lin_var_xfer_start(LIN_S_FRAME_SLOT_STRU *psFrame, void *pvArgs)
 {
   LIN_S_TL_PROCESSOR_STRU *psTp;
@@ -71,14 +97,27 @@ static void lin_var_xfer_start(LIN_S_FRAME_SLOT_STRU *psFrame, void *pvArgs)
 
   if ((psFrame != 0) && (psFrame->uPid.u8Byte == s_sLinTxFrame.uPid.u8Byte))
   {
+    lin_var_process_rx();
+
     if (tp_xmit_tx_data(psTp, psFrame->pu8Data, psFrame->u8Length) != 8u)
     {
-      memset(psFrame->pu8Data, 0xFF, LIN_MAX_DATA_LENGTH);
-      s_u32IsrTxEmptyCount++;
+      lin_var_process_rx();
+      if (tp_xmit_tx_data(psTp, psFrame->pu8Data, psFrame->u8Length) != 8u)
+      {
+        memset(psFrame->pu8Data, 0xFF, LIN_MAX_DATA_LENGTH);
+        s_u32IsrTxEmptyCount++;
+        lin_var_dbg_log_tx3d(0, 1u);
+      }
+      else
+      {
+        s_u32IsrTxCount++;
+        lin_var_dbg_log_tx3d(psFrame->pu8Data, 0u);
+      }
     }
     else
     {
       s_u32IsrTxCount++;
+      lin_var_dbg_log_tx3d(psFrame->pu8Data, 0u);
     }
   }
 }
@@ -93,6 +132,8 @@ static void lin_var_xfer_complete(LIN_S_FRAME_SLOT_STRU *psFrame, void *pvArgs)
   s_u32IsrRxCount++;
   memcpy(s_u8RxPendingFrame, psFrame->pu8Data, LIN_MAX_DATA_LENGTH);
   s_u8RxPending = 1u;
+
+  lin_var_process_rx();
 }
 
 static void lin_var_process_rx(void)
@@ -156,7 +197,9 @@ static void lin_var_process_rx(void)
 
 void lin_var_poll(void)
 {
+#if BL_DEBUG_UDS_TRACE
   static uint32_t s_u32LastTxEmpty;
+#endif
   static uint32_t s_u32LastCrcFail;
 
   if (g_u32LinRxCrcFail != s_u32LastCrcFail)

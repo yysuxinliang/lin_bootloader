@@ -1,12 +1,14 @@
 #include "diag_gen.h"
 #include "diag_var.h"
 #include "diag_timer.h"
+#include "diag_security.h"
 #include "bl_diag_cfg.h"
 
 void diag_init(void)
 {
   diag_var_init();
   diag_timer_init();
+  diag_security_init();
 }
 
 void diag_send_nrc(LIN_S_TL_PROCESSOR_STRU *psProcessor, uint8_t u8Sid, uint8_t u8Nrc)

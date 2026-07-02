@@ -339,7 +339,7 @@
               <MiscControls></MiscControls>
               <Define></Define>
               <Undefine></Undefine>
-              <IncludePath>..\Device\Include;..\Driver\inc;..\Config;..\App\inc;..\Platform\inc;..\Lin\inc;..\Tp\inc;..\Diag\inc;..\Iap\inc</IncludePath>
+              <IncludePath>..\Device\Include;..\Driver\inc;..\Config;..\App\inc;..\Platform\inc;..\Lin\inc;..\Tp\inc;..\Diag\inc;..\Iap\inc;..\Sec\inc</IncludePath>
             </VariousControls>
           </Cads>
           <Aads>
@@ -502,6 +502,21 @@
               <FileName>diag_reset.c</FileName>
               <FileType>1</FileType>
               <FilePath>..\Diag\src\diag_reset.c</FilePath>
+            </File>
+            <File>
+              <FileName>diag_security.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\Diag\src\diag_security.c</FilePath>
+            </File>
+            <File>
+              <FileName>sec_algo.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\Sec\src\sec_algo.c</FilePath>
+            </File>
+            <File>
+              <FileName>aes.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\Sec\src\aes.c</FilePath>
             </File>
             <File>
               <FileName>iap_core.c</FileName>

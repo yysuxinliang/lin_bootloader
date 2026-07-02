@@ -7,6 +7,7 @@
 #include "bl_crc.h"
 #include "bl_build.h"
 #include "bl_system.h"
+#include "bl_timer.h"
 #include "bl_diag_cfg.h"
 
 static uint16_t diag_routine_get_id(const uint8_t *pu8Data)
@@ -39,6 +40,11 @@ void diag_routine_control(LIN_S_TL_PROCESSOR_STRU *psProcessor, uint8_t *pu8Data
   switch (u16RoutineId)
   {
     case BL_DIAG_ROUTINE_ERASE:
+#if BL_DEBUG_IAP_ERASE && BL_DEBUG_PRINT
+      bl_dbg_print_str("UDS: 31 FF00 t=");
+      bl_dbg_print_u32(bl_timer_get_ms());
+      bl_dbg_print_str("\r\n");
+#endif
       if (iap_is_busy())
       {
         diag_send_nrc(psProcessor, BL_DIAG_SID_ROUTINE_CONTROL, BL_DIAG_NRC_CNC);

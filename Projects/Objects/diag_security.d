@@ -1,0 +1,12 @@
+.\objects\diag_security.o: ..\Diag\src\diag_security.c
+.\objects\diag_security.o: ..\Diag\inc\diag_security.h
+.\objects\diag_security.o: ..\Tp\inc\tp_core.h
+.\objects\diag_security.o: D:\Keil_MDK535\ARM\ARMCC\Bin\..\include\stdint.h
+.\objects\diag_security.o: ..\Lin\inc\lin_fifo.h
+.\objects\diag_security.o: ..\Diag\inc\diag_gen.h
+.\objects\diag_security.o: ..\Diag\inc\diag_timer.h
+.\objects\diag_security.o: ..\Sec\inc\sec_algo.h
+.\objects\diag_security.o: ..\Config\bl_diag_cfg.h
+.\objects\diag_security.o: ..\Config\bl_build.h
+.\objects\diag_security.o: ..\Platform\inc\bl_system.h
+.\objects\diag_security.o: ..\Platform\inc\bl_timer.h

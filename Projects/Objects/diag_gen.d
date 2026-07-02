@@ -5,4 +5,5 @@
 .\objects\diag_gen.o: ..\Lin\inc\lin_fifo.h
 .\objects\diag_gen.o: ..\Diag\inc\diag_var.h
 .\objects\diag_gen.o: ..\Diag\inc\diag_timer.h
+.\objects\diag_gen.o: ..\Diag\inc\diag_security.h
 .\objects\diag_gen.o: ..\Config\bl_diag_cfg.h

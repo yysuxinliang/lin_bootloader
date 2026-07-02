@@ -1,5 +1,6 @@
 #include "diag_timer.h"
 #include "diag_var.h"
+#include "diag_security.h"
 #include "bl_diag_cfg.h"
 #include "bl_timer.h"
 #include "bl_build.h"
@@ -32,6 +33,7 @@ void diag_timer_task(void)
   {
     s_u8S3Active = 0u;
     diag_var_set_session(DIAG_SESSION_DEFAULT);
+    diag_security_lock();
 
 #if BL_DEBUG_UDS_TRACE
     bl_dbg_print_str("S3 timeout -> default session\r\n");

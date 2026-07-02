@@ -1,0 +1,22 @@
+#ifndef AES_H
+#define AES_H
+
+#include <stdint.h>
+#include <stddef.h>
+
+#define AES128 1
+#define AES_BLOCKLEN 16
+#define AES_KEYLEN 16
+#define AES_keyExpSize 176
+
+#define ECB 1
+
+struct AES_ctx
+{
+  uint8_t RoundKey[AES_keyExpSize];
+};
+
+void AES_init_ctx(struct AES_ctx *ctx, const uint8_t *key);
+void AES_ECB_encrypt(const struct AES_ctx *ctx, uint8_t *buf);
+
+#endif /* AES_H */

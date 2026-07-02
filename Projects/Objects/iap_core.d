@@ -7,6 +7,7 @@
 .\objects\iap_core.o: ..\Config\bl_diag_cfg.h
 .\objects\iap_core.o: ..\Config\bl_build.h
 .\objects\iap_core.o: ..\Platform\inc\bl_system.h
+.\objects\iap_core.o: ..\Platform\inc\bl_timer.h
 .\objects\iap_core.o: ..\Diag\inc\diag_gen.h
 .\objects\iap_core.o: ..\Diag\inc\diag_download.h
 .\objects\iap_core.o: ..\Tp\inc\tp_var.h

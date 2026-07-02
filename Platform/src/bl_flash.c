@@ -1,5 +1,8 @@
 #include "bl_flash.h"
 #include "bl_memory.h"
+#include "bl_build.h"
+#include "bl_system.h"
+#include "bl_timer.h"
 #include "lcm32f039_flash.h"
 #include <string.h>
 
@@ -84,11 +87,10 @@ uint8_t bl_flash_erase_page(uint32_t u32PageAddr)
   if (!bl_flash_is_app_addr(u32PageAddr, 1u))
     return 6u;
 
-  __disable_irq();
+  /* Keep IRQ enabled during FLASH_WaitForLastOperation so LIN 3D can respond. */
   bl_flash_unlock();
   eStatus = FLASH_ErasePage(u32PageAddr);
   bl_flash_lock();
-  __enable_irq();
 
   return bl_flash_map_error(eStatus);
 }
@@ -120,7 +122,6 @@ uint8_t bl_flash_program(uint32_t u32Addr, const uint8_t *pu8Data, uint32_t u32L
   if ((u32Addr & 0x01u) != 0u)
     return 8u;
 
-  __disable_irq();
   bl_flash_unlock();
 
   for (u32Idx = 0u; u32Idx < u32Len; u32Idx += 2u)
@@ -139,7 +140,6 @@ uint8_t bl_flash_program(uint32_t u32Addr, const uint8_t *pu8Data, uint32_t u32L
   }
 
   bl_flash_lock();
-  __enable_irq();
 
   return bl_flash_map_error(eStatus);
 }
@@ -181,11 +181,9 @@ static uint8_t bl_flash_erase_valid_page(void)
 {
   FLASH_Status eStatus;
 
-  __disable_irq();
   bl_flash_unlock();
   eStatus = FLASH_ErasePage(BL_APP_VALID_ADDR);
   bl_flash_lock();
-  __enable_irq();
 
   return bl_flash_map_error(eStatus);
 }
@@ -206,13 +204,11 @@ uint8_t bl_flash_set_app_valid(uint8_t u8Valid)
       return u8Err;
   }
 
-  __disable_irq();
   bl_flash_unlock();
   eStatus = FLASH_ProgramHalfWord(BL_APP_VALID_ADDR, (uint16_t)(BL_APP_VALID_MAGIC & 0xFFFFu));
   if (eStatus == FLASH_COMPLETE)
     eStatus = FLASH_ProgramHalfWord(BL_APP_VALID_ADDR + 2u, (uint16_t)((BL_APP_VALID_MAGIC >> 16) & 0xFFFFu));
   bl_flash_lock();
-  __enable_irq();
 
   return bl_flash_map_error(eStatus);
 }
@@ -229,13 +225,39 @@ uint8_t bl_flash_erase_app_start(void)
   if (s_eFlashState != BL_FLASH_IDLE)
     return 9u;
 
+#if BL_DEBUG_IAP_ERASE && BL_DEBUG_PRINT
+  bl_dbg_print_str("FLASH: valid clr start t=");
+  bl_dbg_print_u32(bl_timer_get_ms());
+  bl_dbg_print_str("\r\n");
+#endif
+
   u8Err = bl_flash_set_app_valid(0u);
   if (u8Err != 0u)
+  {
+#if BL_DEBUG_IAP_ERASE && BL_DEBUG_PRINT
+    bl_dbg_print_str("FLASH: valid clr fail err=");
+    bl_dbg_print_u32((uint32_t)u8Err);
+    bl_dbg_print_str(" t=");
+    bl_dbg_print_u32(bl_timer_get_ms());
+    bl_dbg_print_str("\r\n");
+#endif
     return u8Err;
+  }
 
   s_u8ErasePageIdx = (uint8_t)BL_ERASE_START_PAGE;
   s_u8FlashError   = 0u;
   s_eFlashState    = BL_FLASH_BUSY_ERASE;
+
+#if BL_DEBUG_IAP_ERASE && BL_DEBUG_PRINT
+  bl_dbg_print_str("FLASH: busy erase pg=");
+  bl_dbg_print_u32((uint32_t)s_u8ErasePageIdx);
+  bl_dbg_print_str("..");
+  bl_dbg_print_u32((uint32_t)BL_ERASE_END_PAGE);
+  bl_dbg_print_str(" t=");
+  bl_dbg_print_u32(bl_timer_get_ms());
+  bl_dbg_print_str("\r\n");
+#endif
+
   return 0u;
 }
 
@@ -263,16 +285,44 @@ void bl_flash_poll(void)
 
   if (s_eFlashState == BL_FLASH_BUSY_ERASE)
   {
-    u8Err = bl_flash_erase_page(BL_FLASH_BASE + ((uint32_t)s_u8ErasePageIdx * BL_FLASH_PAGE_SIZE));
+    uint32_t u32PageAddr;
+
+    u32PageAddr = BL_FLASH_BASE + ((uint32_t)s_u8ErasePageIdx * BL_FLASH_PAGE_SIZE);
+
+#if BL_DEBUG_IAP_ERASE && BL_DEBUG_PRINT
+    bl_dbg_print_str("FLASH: pg=");
+    bl_dbg_print_u32((uint32_t)s_u8ErasePageIdx);
+    bl_dbg_print_str(" addr=0x");
+    bl_dbg_print_hex32(u32PageAddr);
+    bl_dbg_print_str(" t=");
+    bl_dbg_print_u32(bl_timer_get_ms());
+    bl_dbg_print_str("\r\n");
+#endif
+
+    u8Err = bl_flash_erase_page(u32PageAddr);
     if (u8Err != 0u)
     {
       s_u8FlashError = u8Err;
       s_eFlashState  = BL_FLASH_ERROR;
+#if BL_DEBUG_IAP_ERASE && BL_DEBUG_PRINT
+      bl_dbg_print_str("FLASH: pg err=");
+      bl_dbg_print_u32((uint32_t)u8Err);
+      bl_dbg_print_str(" t=");
+      bl_dbg_print_u32(bl_timer_get_ms());
+      bl_dbg_print_str("\r\n");
+#endif
       return;
     }
 
     if (s_u8ErasePageIdx >= (uint8_t)BL_ERASE_END_PAGE)
+    {
       s_eFlashState = BL_FLASH_DONE;
+#if BL_DEBUG_IAP_ERASE && BL_DEBUG_PRINT
+      bl_dbg_print_str("FLASH: all pages done t=");
+      bl_dbg_print_u32(bl_timer_get_ms());
+      bl_dbg_print_str("\r\n");
+#endif
+    }
     else
       s_u8ErasePageIdx++;
   }

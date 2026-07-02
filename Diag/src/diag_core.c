@@ -4,6 +4,7 @@
 #include "diag_routine.h"
 #include "diag_download.h"
 #include "diag_reset.h"
+#include "diag_security.h"
 #include "diag_gen.h"
 #include "diag_var.h"
 #include "bl_diag_cfg.h"
@@ -13,6 +14,16 @@ static uint8_t diag_core_require_programming(LIN_S_TL_PROCESSOR_STRU *psProcesso
   if (!diag_var_is_programming_session())
   {
     diag_send_nrc(psProcessor, u8Sid, BL_DIAG_NRC_SNSIAS);
+    return 0u;
+  }
+  return 1u;
+}
+
+static uint8_t diag_core_require_security(LIN_S_TL_PROCESSOR_STRU *psProcessor, uint8_t u8Sid)
+{
+  if (!diag_security_is_unlocked())
+  {
+    diag_send_nrc(psProcessor, u8Sid, BL_DIAG_NRC_SAD);
     return 0u;
   }
   return 1u;
@@ -30,23 +41,32 @@ void diag_core_sid_process(LIN_S_TL_PROCESSOR_STRU *psProcessor, uint8_t u8Sid, 
       diag_tester_present(psProcessor, (uint8_t *)pvData, u32Length);
       break;
 
-    case BL_DIAG_SID_ROUTINE_CONTROL:
+    case BL_DIAG_SID_SECURITY_ACCESS:
       if (diag_core_require_programming(psProcessor, u8Sid))
+        diag_security_access(psProcessor, (uint8_t *)pvData, u32Length);
+      break;
+
+    case BL_DIAG_SID_ROUTINE_CONTROL:
+      if (diag_core_require_programming(psProcessor, u8Sid) &&
+          diag_core_require_security(psProcessor, u8Sid))
         diag_routine_control(psProcessor, (uint8_t *)pvData, u32Length);
       break;
 
     case BL_DIAG_SID_REQUEST_DOWNLOAD:
-      if (diag_core_require_programming(psProcessor, u8Sid))
+      if (diag_core_require_programming(psProcessor, u8Sid) &&
+          diag_core_require_security(psProcessor, u8Sid))
         diag_request_download(psProcessor, (uint8_t *)pvData, u32Length);
       break;
 
     case BL_DIAG_SID_TRANSFER_DATA:
-      if (diag_core_require_programming(psProcessor, u8Sid))
+      if (diag_core_require_programming(psProcessor, u8Sid) &&
+          diag_core_require_security(psProcessor, u8Sid))
         diag_transfer_data(psProcessor, (uint8_t *)pvData, u32Length);
       break;
 
     case BL_DIAG_SID_TRANSFER_EXIT:
-      if (diag_core_require_programming(psProcessor, u8Sid))
+      if (diag_core_require_programming(psProcessor, u8Sid) &&
+          diag_core_require_security(psProcessor, u8Sid))
         diag_transfer_exit(psProcessor, (uint8_t *)pvData, u32Length);
       break;
 

@@ -17,7 +17,8 @@
 .\objects\bl_scheduler.o: ..\Driver\inc\lcm32f039_gpio.h
 .\objects\bl_scheduler.o: ..\Driver\inc\lcm32f039_adc.h
 .\objects\bl_scheduler.o: ..\Diag\inc\diag_timer.h
-.\objects\bl_scheduler.o: ..\Platform\inc\bl_flash.h
-.\objects\bl_scheduler.o: ..\Iap\inc\iap_core.h
+.\objects\bl_scheduler.o: ..\Diag\inc\diag_reset.h
 .\objects\bl_scheduler.o: ..\Tp\inc\tp_core.h
 .\objects\bl_scheduler.o: ..\Lin\inc\lin_fifo.h
+.\objects\bl_scheduler.o: ..\Platform\inc\bl_flash.h
+.\objects\bl_scheduler.o: ..\Iap\inc\iap_core.h

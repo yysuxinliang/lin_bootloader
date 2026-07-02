@@ -2,6 +2,9 @@
 .\objects\diag_timer.o: ..\Diag\inc\diag_timer.h
 .\objects\diag_timer.o: ..\Diag\inc\diag_var.h
 .\objects\diag_timer.o: D:\Keil_MDK535\ARM\ARMCC\Bin\..\include\stdint.h
+.\objects\diag_timer.o: ..\Diag\inc\diag_security.h
+.\objects\diag_timer.o: ..\Tp\inc\tp_core.h
+.\objects\diag_timer.o: ..\Lin\inc\lin_fifo.h
 .\objects\diag_timer.o: ..\Config\bl_diag_cfg.h
 .\objects\diag_timer.o: ..\Platform\inc\bl_timer.h
 .\objects\diag_timer.o: ..\Config\bl_build.h
