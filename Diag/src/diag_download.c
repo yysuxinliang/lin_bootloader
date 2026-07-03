@@ -66,7 +66,7 @@ uint8_t diag_download_crc_verify(uint32_t u32Expected)
 
   if (bl_crc32_get() != u32Expected)
   {
-#if BL_DEBUG_PRINT
+#if BL_DEBUG_VERBOSE && BL_DEBUG_PRINT
     bl_dbg_print_str("CRC: FAIL expect=0x");
     bl_dbg_print_hex32(u32Expected);
     bl_dbg_print_str(" calc=0x");
@@ -79,7 +79,7 @@ uint8_t diag_download_crc_verify(uint32_t u32Expected)
   if (bl_flash_set_app_valid(1u) != 0u)
     return 0u;
 
-#if BL_DEBUG_PRINT
+#if BL_DEBUG_VERBOSE && BL_DEBUG_PRINT
   bl_dbg_print_str("CRC: PASS valid=0x");
   bl_dbg_print_hex32(BL_APP_VALID_MAGIC);
   bl_dbg_print_str(" @0x");
@@ -140,7 +140,7 @@ void diag_request_download(LIN_S_TL_PROCESSOR_STRU *psProcessor, uint8_t *pu8Dat
   s_sDownloadCtx.u32Address = u32Addr;
   s_sDownloadCtx.u32Size    = u32Size;
 
-#if BL_DEBUG_PRINT
+#if BL_DEBUG_VERBOSE && BL_DEBUG_PRINT
   bl_dbg_print_str("DL: start addr=0x");
   bl_dbg_print_hex32(u32Addr);
   bl_dbg_print_str(" size=0x");
@@ -251,7 +251,7 @@ void diag_transfer_exit(LIN_S_TL_PROCESSOR_STRU *psProcessor, uint8_t *pu8Data, 
   s_sDownloadCtx.u8Active       = 0u;
   s_sDownloadCtx.u8XferComplete = 1u;
 
-#if BL_DEBUG_PRINT
+#if BL_DEBUG_VERBOSE && BL_DEBUG_PRINT
   bl_dbg_print_str("DL: exit bytes=0x");
   bl_dbg_print_hex32(s_sDownloadCtx.u32BytesWritten);
   bl_dbg_print_str("\r\n");

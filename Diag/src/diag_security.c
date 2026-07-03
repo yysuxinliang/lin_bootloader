@@ -30,7 +30,7 @@ void diag_security_lock(void)
   s_u8SeedValid       = 0u;
   s_u8Unlocked        = 0u;
 
-#if BL_DEBUG_PRINT
+#if BL_DEBUG_VERBOSE && BL_DEBUG_PRINT
   bl_dbg_print_str("SEC: locked\r\n");
 #endif
 }
@@ -84,7 +84,7 @@ static void diag_security_handle_req_seed(LIN_S_TL_PROCESSOR_STRU *psProcessor, 
   for (u8I = 0u; u8I < BL_DIAG_SEC_SEED_LEN; u8I++)
     au8Resp[1u + u8I] = s_au8LastSeed[u8I];
 
-#if BL_DEBUG_PRINT
+#if BL_DEBUG_VERBOSE && BL_DEBUG_PRINT
   bl_dbg_print_str("SEC: req seed\r\n");
 #endif
 
@@ -123,7 +123,7 @@ static void diag_security_handle_send_key(LIN_S_TL_PROCESSOR_STRU *psProcessor,
 
   if (diag_security_keys_match(pu8Key, au8Expected) == 0u)
   {
-#if BL_DEBUG_PRINT
+#if BL_DEBUG_VERBOSE && BL_DEBUG_PRINT
     bl_dbg_print_str("SEC: invalid key\r\n");
 #endif
     diag_security_lock();
@@ -138,7 +138,7 @@ static void diag_security_handle_send_key(LIN_S_TL_PROCESSOR_STRU *psProcessor,
   au8Resp[0] = u8SubFunc;
   tp_response_process(psProcessor, 0x67u, au8Resp, 1u);
 
-#if BL_DEBUG_PRINT
+#if BL_DEBUG_VERBOSE && BL_DEBUG_PRINT
   bl_dbg_print_str("SEC: unlock OK\r\n");
 #endif
 }

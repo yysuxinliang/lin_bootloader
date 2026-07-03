@@ -3,6 +3,7 @@
 .\objects\bl_flash.o: D:\Keil_MDK535\ARM\ARMCC\Bin\..\include\stdint.h
 .\objects\bl_flash.o: ..\Config\bl_memory.h
 .\objects\bl_flash.o: ..\Config\bl_build.h
+.\objects\bl_flash.o: ..\Config\bl_dbg_lite.h
 .\objects\bl_flash.o: ..\Platform\inc\bl_system.h
 .\objects\bl_flash.o: ..\Platform\inc\bl_timer.h
 .\objects\bl_flash.o: ..\Driver\inc\lcm32f039_flash.h

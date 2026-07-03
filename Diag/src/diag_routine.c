@@ -6,6 +6,7 @@
 #include "bl_flash.h"
 #include "bl_crc.h"
 #include "bl_build.h"
+#include "bl_dbg_lite.h"
 #include "bl_system.h"
 #include "bl_timer.h"
 #include "bl_diag_cfg.h"
@@ -40,7 +41,11 @@ void diag_routine_control(LIN_S_TL_PROCESSOR_STRU *psProcessor, uint8_t *pu8Data
   switch (u16RoutineId)
   {
     case BL_DIAG_ROUTINE_ERASE:
-#if BL_DEBUG_IAP_ERASE && BL_DEBUG_PRINT
+#if BL_DEBUG_IAP_LITE
+      BL_DBG_LITE_STR("ER:31 t=");
+      BL_DBG_LITE_U32(BL_DBG_LITE_MS());
+      BL_DBG_LITE_STR("\r\n");
+#elif BL_DEBUG_IAP_ERASE && BL_DEBUG_PRINT
       bl_dbg_print_str("UDS: 31 FF00 t=");
       bl_dbg_print_u32(bl_timer_get_ms());
       bl_dbg_print_str("\r\n");
@@ -84,7 +89,7 @@ void diag_routine_control(LIN_S_TL_PROCESSOR_STRU *psProcessor, uint8_t *pu8Data
                        ((uint32_t)pu8Data[5] << 8) |
                        (uint32_t)pu8Data[6];
 
-#if BL_DEBUG_PRINT
+#if BL_DEBUG_VERBOSE && BL_DEBUG_PRINT
       bl_dbg_print_str("CRC: check expect=0x");
       bl_dbg_print_hex32(u32ExpectedCrc);
       bl_dbg_print_str(" calc=0x");

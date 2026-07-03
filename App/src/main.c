@@ -23,16 +23,18 @@ void DMAC_CH0_Handler(void)
 
 int main(void)
 {
+#if BL_DEBUG_PRINT
   bl_dbg_uart_init();
+#endif
   bl_startup_init();
 
-#if BL_DEBUG_PRINT
+#if BL_DEBUG_VERBOSE && BL_DEBUG_PRINT
   bl_dbg_print_str("BOOT: start\r\n");
 #endif
 
   if (bl_boot_try_run_app() == 0u)
   {
-#if BL_DEBUG_PRINT
+#if BL_DEBUG_VERBOSE && BL_DEBUG_PRINT
     bl_dbg_print_str("BOOT: stay in bootloader\r\n");
 #endif
     bl_run_forever();

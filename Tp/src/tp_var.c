@@ -6,7 +6,7 @@ static uint8_t s_u8TpTxFifoPool[512];
 static uint8_t s_u8TpPduBuffer[550];
 
 static RB_S_RING_BUFFER_STRU s_sTpTxFifo;
-//111
+
 static LIN_S_TL_BUFFER_STRU s_sTpBuffer = {
   .u16TLFifoLength    = sizeof(s_u8TpTxFifoPool),
   .psTLRxFifo         = 0,
@@ -27,4 +27,9 @@ void tp_var_init(void)
 LIN_S_TL_PROCESSOR_STRU *tp_var_get_processor(void)
 {
   return &s_sTpProcessor;
+}
+
+uint8_t tp_var_tx_fifo_empty(void)
+{
+  return (s_sTpTxFifo.u32Read == s_sTpTxFifo.u32Write) ? 1u : 0u;
 }

@@ -10,6 +10,7 @@
 .\objects\diag_routine.o: ..\Platform\inc\bl_flash.h
 .\objects\diag_routine.o: ..\Platform\inc\bl_crc.h
 .\objects\diag_routine.o: ..\Config\bl_build.h
+.\objects\diag_routine.o: ..\Config\bl_dbg_lite.h
 .\objects\diag_routine.o: ..\Platform\inc\bl_system.h
 .\objects\diag_routine.o: ..\Platform\inc\bl_timer.h
 .\objects\diag_routine.o: ..\Config\bl_diag_cfg.h

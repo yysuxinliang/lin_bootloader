@@ -59,7 +59,7 @@ void bl_boot_jump_app(void)
   volatile uint32_t const *pu32AppVector = (volatile uint32_t const *)BL_APP_START;
   void (*pfnResetHandler)(void);
 
-#if BL_DEBUG_PRINT
+#if BL_DEBUG_VERBOSE && BL_DEBUG_PRINT
   uint32_t u32Sp = pu32AppVector[0];
   uint32_t u32Pc = pu32AppVector[1];
 
@@ -101,7 +101,7 @@ void bl_boot_reset_system(void)
 {
   volatile uint32_t u32Delay;
 
-#if BL_DEBUG_PRINT
+#if BL_DEBUG_VERBOSE && BL_DEBUG_PRINT
   bl_dbg_print_str("BOOT: system reset\r\n");
 #endif
 

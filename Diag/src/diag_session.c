@@ -35,7 +35,7 @@ void diag_session_control(LIN_S_TL_PROCESSOR_STRU *psProcessor, uint8_t *pu8Data
       diag_var_set_session(DIAG_SESSION_PROGRAMMING);
       diag_security_lock();
       diag_timer_refresh_s3();
-#if BL_DEBUG_PRINT
+#if BL_DEBUG_VERBOSE && BL_DEBUG_PRINT
       bl_dbg_print_str("UDS: prog session\r\n");
 #endif
       diag_send_session_positive(psProcessor, BL_DIAG_SUBFUNC_PROG_SESSION);

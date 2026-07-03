@@ -1,6 +1,7 @@
 #include "lin_var.h"
 #include "bl_board.h"
 #include "bl_build.h"
+#include "bl_dbg_lite.h"
 #include "bl_protocol.h"
 #include "bl_system.h"
 #include "bl_timer.h"
@@ -20,6 +21,14 @@ static uint8_t s_u8RxPendingFrame[LIN_MAX_DATA_LENGTH + 1];
 static volatile uint32_t s_u32IsrRxCount;
 static volatile uint32_t s_u32IsrTxCount;
 static volatile uint32_t s_u32IsrTxEmptyCount;
+
+#if BL_DEBUG_IAP_LITE
+static volatile uint8_t  s_u8LiteLog78;
+static volatile uint8_t  s_u8LiteLog78Sid;
+static volatile uint8_t  s_u8LiteLog71;
+static volatile uint8_t  s_u8LiteLog51;
+static volatile uint32_t s_u32LiteTx3dEmpty;
+#endif
 
 static LIN_S_SLAVE_CONFIG_STRU s_sLinConfig = {
   .psUart      = UART0,
@@ -65,9 +74,76 @@ static LIN_S_SLAVE_HANDLE_STRU s_sLinSlave;
 
 static void lin_var_process_rx(void);
 
+#if BL_DEBUG_IAP_LITE
+uint32_t lin_var_lite_tx3d_empty_count(void)
+{
+  return s_u32LiteTx3dEmpty;
+}
+
+void lin_var_lite_reset_erase_stats(void)
+{
+  s_u8LiteLog78     = 0u;
+  s_u8LiteLog71     = 0u;
+  s_u32LiteTx3dEmpty = 0u;
+}
+
+static void lin_var_lite_note_tx3d(const uint8_t *pu8Data, uint8_t u8Empty)
+{
+  if (u8Empty != 0u)
+  {
+    s_u32LiteTx3dEmpty++;
+    return;
+  }
+
+  if (pu8Data == 0)
+    return;
+
+  if ((pu8Data[2] == 0x7Fu) && (pu8Data[4] == 0x78u))
+  {
+    s_u8LiteLog78    = 1u;
+    s_u8LiteLog78Sid = pu8Data[3];
+  }
+  else if (pu8Data[2] == 0x71u)
+    s_u8LiteLog71 = 1u;
+  else if (pu8Data[2] == 0x51u)
+    s_u8LiteLog51 = 1u;
+}
+
+static void lin_var_lite_poll(void)
+{
+  if (s_u8LiteLog78 != 0u)
+  {
+    s_u8LiteLog78 = 0u;
+    BL_DBG_LITE_STR("3D:78 sid=");
+    BL_DBG_LITE_U32((uint32_t)s_u8LiteLog78Sid);
+    BL_DBG_LITE_STR(" t=");
+    BL_DBG_LITE_U32(BL_DBG_LITE_MS());
+    BL_DBG_LITE_STR("\r\n");
+  }
+
+  if (s_u8LiteLog71 != 0u)
+  {
+    s_u8LiteLog71 = 0u;
+    BL_DBG_LITE_STR("3D:71 t=");
+    BL_DBG_LITE_U32(BL_DBG_LITE_MS());
+    BL_DBG_LITE_STR(" emp=");
+    BL_DBG_LITE_U32(s_u32LiteTx3dEmpty);
+    BL_DBG_LITE_STR("\r\n");
+  }
+
+  if (s_u8LiteLog51 != 0u)
+  {
+    s_u8LiteLog51 = 0u;
+    BL_DBG_LITE_STR("3D:51 t=");
+    BL_DBG_LITE_U32(BL_DBG_LITE_MS());
+    BL_DBG_LITE_STR("\r\n");
+  }
+}
+#endif
+
+#if BL_DEBUG_IAP_ERASE && BL_DEBUG_PRINT
 static void lin_var_dbg_log_tx3d(const uint8_t *pu8Data, uint8_t u8Empty)
 {
-#if BL_DEBUG_IAP_ERASE && BL_DEBUG_PRINT
   if (u8Empty != 0u)
   {
     bl_dbg_print_str("TX3D: empty t=");
@@ -82,11 +158,8 @@ static void lin_var_dbg_log_tx3d(const uint8_t *pu8Data, uint8_t u8Empty)
     bl_dbg_print_hex(pu8Data, LIN_MAX_DATA_LENGTH);
     bl_dbg_print_str("\r\n");
   }
-#else
-  (void)pu8Data;
-  (void)u8Empty;
-#endif
 }
+#endif
 
 static void lin_var_xfer_start(LIN_S_FRAME_SLOT_STRU *psFrame, void *pvArgs)
 {
@@ -106,18 +179,30 @@ static void lin_var_xfer_start(LIN_S_FRAME_SLOT_STRU *psFrame, void *pvArgs)
       {
         memset(psFrame->pu8Data, 0xFF, LIN_MAX_DATA_LENGTH);
         s_u32IsrTxEmptyCount++;
+#if BL_DEBUG_IAP_LITE
+        lin_var_lite_note_tx3d(0, 1u);
+#elif BL_DEBUG_IAP_ERASE && BL_DEBUG_PRINT
         lin_var_dbg_log_tx3d(0, 1u);
+#endif
       }
       else
       {
         s_u32IsrTxCount++;
+#if BL_DEBUG_IAP_LITE
+        lin_var_lite_note_tx3d(psFrame->pu8Data, 0u);
+#elif BL_DEBUG_IAP_ERASE && BL_DEBUG_PRINT
         lin_var_dbg_log_tx3d(psFrame->pu8Data, 0u);
+#endif
       }
     }
     else
     {
       s_u32IsrTxCount++;
+#if BL_DEBUG_IAP_LITE
+      lin_var_lite_note_tx3d(psFrame->pu8Data, 0u);
+#elif BL_DEBUG_IAP_ERASE && BL_DEBUG_PRINT
       lin_var_dbg_log_tx3d(psFrame->pu8Data, 0u);
+#endif
     }
   }
 }
@@ -205,10 +290,16 @@ void lin_var_poll(void)
   if (g_u32LinRxCrcFail != s_u32LastCrcFail)
   {
     s_u32LastCrcFail = g_u32LinRxCrcFail;
+#if BL_DEBUG_VERBOSE && BL_DEBUG_PRINT
     bl_dbg_print_str("LIN CRC fail\r\n");
+#endif
   }
 
   lin_var_process_rx();
+
+#if BL_DEBUG_IAP_LITE
+  lin_var_lite_poll();
+#endif
 
 #if BL_DEBUG_UDS_TRACE
   if (s_u32IsrTxEmptyCount != s_u32LastTxEmpty)
