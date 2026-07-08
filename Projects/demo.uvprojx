@@ -509,6 +509,21 @@
               <FilePath>..\Diag\src\diag_security.c</FilePath>
             </File>
             <File>
+              <FileName>diag_rdbi.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\Diag\src\diag_rdbi.c</FilePath>
+            </File>
+            <File>
+              <FileName>diag_wdbi.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\Diag\src\diag_wdbi.c</FilePath>
+            </File>
+            <File>
+              <FileName>diag_did_data.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\Diag\src\diag_did_data.c</FilePath>
+            </File>
+            <File>
               <FileName>sec_algo.c</FileName>
               <FileType>1</FileType>
               <FilePath>..\Sec\src\sec_algo.c</FilePath>

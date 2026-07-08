@@ -9,4 +9,5 @@
 .\objects\diag_session.o: ..\Diag\inc\diag_security.h
 .\objects\diag_session.o: ..\Config\bl_diag_cfg.h
 .\objects\diag_session.o: ..\Config\bl_build.h
+.\objects\diag_session.o: ..\Config\bl_role.h
 .\objects\diag_session.o: ..\Platform\inc\bl_system.h

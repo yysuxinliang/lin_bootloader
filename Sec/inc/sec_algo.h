@@ -1,15 +1,15 @@
 /**
  * @file sec_algo.h
- * @brief AES-128 CMAC security algorithm (shared with host tester)
+ * @brief AES-128 CMAC security algorithm (EFM level1, 27 01/02)
  *
- * Placeholder secret (16 bytes):
- *   00 11 22 33 44 55 66 77 88 99 AA BB CC DD EE FF
+ * Secret (16 bytes):
+ *   EC 8E 26 14 98 D2 C6 35 77 B1 F5 84 34 BA 56 2B
  *
  * Key = AES-128-CMAC(Secret, Seed)
  *
- * Test vectors:
- *   Seed(all 0) -> Key 53 E1 07 B3 6E F2 C5 38 1B 62 D8 3D 46 BB 21 49
- *   Seed(01..10) -> Key 41 75 F2 1A 57 DB 98 63 64 25 A6 42 4C 60 21 C3
+ * Manufacturer test vector:
+ *   Seed: 01 02 03 04 05 06 07 08 09 00 01 02 03 04 05 06
+ *   Key:  B5 83 EF B0 BA B8 F7 D6 74 7E 69 A2 05 32 17 81
  */
 
 #ifndef SEC_ALGO_H

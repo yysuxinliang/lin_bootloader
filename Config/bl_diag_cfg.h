@@ -4,13 +4,22 @@
 #include <stdint.h>
 
 #define BL_DIAG_SID_SESSION_CONTROL   0x10u
+#define BL_DIAG_SID_CLEAR_DTC         0x14u
+#define BL_DIAG_SID_COMM_CONTROL      0x28u
 #define BL_DIAG_SID_ECU_RESET         0x11u
+#define BL_DIAG_SID_CONTROL_DTC       0x85u
 #define BL_DIAG_SID_ROUTINE_CONTROL   0x31u
 #define BL_DIAG_SID_REQUEST_DOWNLOAD  0x34u
 #define BL_DIAG_SID_TRANSFER_DATA     0x36u
 #define BL_DIAG_SID_TRANSFER_EXIT     0x37u
 #define BL_DIAG_SID_TESTER_PRESENT    0x3Eu
 #define BL_DIAG_SID_SECURITY_ACCESS   0x27u
+#define BL_DIAG_SID_READ_DATA_BY_ID   0x22u
+#define BL_DIAG_SID_WRITE_DATA_BY_ID  0x2Eu
+
+/* Host prepends control byte before DID: 0x00=respond, 0x80=suppress positive */
+#define BL_DIAG_DID_CTRL_RESPOND      0x00u
+#define BL_DIAG_DID_CTRL_SUPPRESS     0x80u
 
 #define BL_DIAG_SEC_SUBFUNC_REQ_SEED  0x01u
 #define BL_DIAG_SEC_SUBFUNC_SEND_KEY  0x02u
@@ -19,6 +28,12 @@
 
 #define BL_DIAG_SUBFUNC_DEFAULT_SESSION  0x01u
 #define BL_DIAG_SUBFUNC_PROG_SESSION     0x02u
+#define BL_DIAG_SUBFUNC_EXT_SESSION      0x03u
+
+#define BL_DIAG_RSID_SESSION_CONTROL     0x50u
+#define BL_DIAG_RSID_CLEAR_DTC           0x54u
+#define BL_DIAG_RSID_COMM_CONTROL        0x68u
+#define BL_DIAG_RSID_CONTROL_DTC         0xC5u
 #define BL_DIAG_SUBFUNC_HARD_RESET       0x01u
 
 #define BL_DIAG_ROUTINE_ERASE            0xFF00u

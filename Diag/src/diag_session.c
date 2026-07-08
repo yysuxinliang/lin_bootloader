@@ -20,15 +20,13 @@ void diag_session_control(LIN_S_TL_PROCESSOR_STRU *psProcessor, uint8_t *pu8Data
 
   u8SubFunc = pu8Data[0];
 
-  if ((u8SubFunc & 0x80u) != 0u)
-    return;
-
   switch (u8SubFunc & 0x7Fu)
   {
     case BL_DIAG_SUBFUNC_DEFAULT_SESSION:
       diag_var_set_session(DIAG_SESSION_DEFAULT);
       diag_security_lock();
-      diag_send_session_positive(psProcessor, BL_DIAG_SUBFUNC_DEFAULT_SESSION);
+      if ((u8SubFunc & 0x80u) == 0u)
+        diag_send_session_positive(psProcessor, BL_DIAG_SUBFUNC_DEFAULT_SESSION);
       break;
 
     case BL_DIAG_SUBFUNC_PROG_SESSION:
@@ -38,7 +36,19 @@ void diag_session_control(LIN_S_TL_PROCESSOR_STRU *psProcessor, uint8_t *pu8Data
 #if BL_DEBUG_VERBOSE && BL_DEBUG_PRINT
       bl_dbg_print_str("UDS: prog session\r\n");
 #endif
-      diag_send_session_positive(psProcessor, BL_DIAG_SUBFUNC_PROG_SESSION);
+      if ((u8SubFunc & 0x80u) == 0u)
+        diag_send_session_positive(psProcessor, BL_DIAG_SUBFUNC_PROG_SESSION);
+      break;
+
+    case BL_DIAG_SUBFUNC_EXT_SESSION:
+      diag_var_set_session(DIAG_SESSION_EXTENDED);
+      diag_security_lock();
+      diag_timer_refresh_s3();
+#if BL_DEBUG_VERBOSE && BL_DEBUG_PRINT
+      bl_dbg_print_str("UDS: ext session\r\n");
+#endif
+      if ((u8SubFunc & 0x80u) == 0u)
+        diag_send_session_positive(psProcessor, BL_DIAG_SUBFUNC_EXT_SESSION);
       break;
 
     default:

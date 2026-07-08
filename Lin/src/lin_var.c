@@ -5,6 +5,9 @@
 #include "bl_protocol.h"
 #include "bl_system.h"
 #include "bl_timer.h"
+#if BL_IS_BOOT()
+#include "iap_core.h"
+#endif
 #include "lin_phy.h"
 #include "tp_var.h"
 #include "tp_core.h"
@@ -21,6 +24,11 @@ static uint8_t s_u8RxPendingFrame[LIN_MAX_DATA_LENGTH + 1];
 static volatile uint32_t s_u32IsrRxCount;
 static volatile uint32_t s_u32IsrTxCount;
 static volatile uint32_t s_u32IsrTxEmptyCount;
+static volatile uint32_t s_u32IsrTxReplayCount;
+
+/* Last valid 3D UDS frame: replay when TX FIFO empty during IAP (avoid all-0xFF PDU error). */
+static uint8_t s_au8Tx3dLast[LIN_MAX_DATA_LENGTH];
+static uint8_t s_u8Tx3dLastValid;
 
 #if BL_DEBUG_IAP_LITE
 static volatile uint8_t  s_u8LiteLog78;
@@ -73,6 +81,62 @@ static LIN_S_FRAME_SLOT_STRU s_sLinTxFrame = {
 static LIN_S_SLAVE_HANDLE_STRU s_sLinSlave;
 
 static void lin_var_process_rx(void);
+
+static void lin_var_tx3d_cache(const uint8_t *pu8Data)
+{
+  if (pu8Data == 0)
+    return;
+
+  memcpy(s_au8Tx3dLast, pu8Data, LIN_MAX_DATA_LENGTH);
+  s_u8Tx3dLastValid = 1u;
+}
+
+static uint8_t lin_var_tx3d_try_replay(uint8_t *pu8Data)
+{
+#if BL_IS_BOOT()
+  if ((pu8Data == 0) || (s_u8Tx3dLastValid == 0u) || (iap_is_busy() == 0u))
+    return 0u;
+
+  memcpy(pu8Data, s_au8Tx3dLast, LIN_MAX_DATA_LENGTH);
+  s_u32IsrTxReplayCount++;
+  return 1u;
+#else
+  (void)pu8Data;
+  return 0u;
+#endif
+}
+
+static void lin_var_tx3d_on_xmit_ok(const uint8_t *pu8Data)
+{
+  lin_var_tx3d_cache(pu8Data);
+  s_u32IsrTxCount++;
+#if BL_DEBUG_IAP_LITE
+  lin_var_lite_note_tx3d(pu8Data, 0u);
+#elif BL_DEBUG_IAP_ERASE && BL_DEBUG_PRINT
+  lin_var_dbg_log_tx3d(pu8Data, 0u);
+#endif
+}
+
+static void lin_var_tx3d_on_fifo_empty(uint8_t *pu8Data)
+{
+  if (lin_var_tx3d_try_replay(pu8Data) != 0u)
+  {
+#if BL_DEBUG_IAP_LITE
+    lin_var_lite_note_tx3d(pu8Data, 0u);
+#elif BL_DEBUG_IAP_ERASE && BL_DEBUG_PRINT
+    lin_var_dbg_log_tx3d(pu8Data, 0u);
+#endif
+    return;
+  }
+
+  memset(pu8Data, 0xFF, LIN_MAX_DATA_LENGTH);
+  s_u32IsrTxEmptyCount++;
+#if BL_DEBUG_IAP_LITE
+  lin_var_lite_note_tx3d(0, 1u);
+#elif BL_DEBUG_IAP_ERASE && BL_DEBUG_PRINT
+  lin_var_dbg_log_tx3d(0, 1u);
+#endif
+}
 
 #if BL_DEBUG_IAP_LITE
 uint32_t lin_var_lite_tx3d_empty_count(void)
@@ -176,34 +240,12 @@ static void lin_var_xfer_start(LIN_S_FRAME_SLOT_STRU *psFrame, void *pvArgs)
     {
       lin_var_process_rx();
       if (tp_xmit_tx_data(psTp, psFrame->pu8Data, psFrame->u8Length) != 8u)
-      {
-        memset(psFrame->pu8Data, 0xFF, LIN_MAX_DATA_LENGTH);
-        s_u32IsrTxEmptyCount++;
-#if BL_DEBUG_IAP_LITE
-        lin_var_lite_note_tx3d(0, 1u);
-#elif BL_DEBUG_IAP_ERASE && BL_DEBUG_PRINT
-        lin_var_dbg_log_tx3d(0, 1u);
-#endif
-      }
+        lin_var_tx3d_on_fifo_empty(psFrame->pu8Data);
       else
-      {
-        s_u32IsrTxCount++;
-#if BL_DEBUG_IAP_LITE
-        lin_var_lite_note_tx3d(psFrame->pu8Data, 0u);
-#elif BL_DEBUG_IAP_ERASE && BL_DEBUG_PRINT
-        lin_var_dbg_log_tx3d(psFrame->pu8Data, 0u);
-#endif
-      }
+        lin_var_tx3d_on_xmit_ok(psFrame->pu8Data);
     }
     else
-    {
-      s_u32IsrTxCount++;
-#if BL_DEBUG_IAP_LITE
-      lin_var_lite_note_tx3d(psFrame->pu8Data, 0u);
-#elif BL_DEBUG_IAP_ERASE && BL_DEBUG_PRINT
-      lin_var_dbg_log_tx3d(psFrame->pu8Data, 0u);
-#endif
-    }
+      lin_var_tx3d_on_xmit_ok(psFrame->pu8Data);
   }
 }
 
@@ -312,6 +354,9 @@ void lin_var_poll(void)
 
 void lin_var_init(void)
 {
+  s_u8Tx3dLastValid = 0u;
+  s_u32IsrTxReplayCount = 0u;
+
   tp_var_init();
 
   s_sLinRxFrame.uPid = LIN_uFramePidCalc(LIN_DIAGNOSTIC_REQUEST_ID);

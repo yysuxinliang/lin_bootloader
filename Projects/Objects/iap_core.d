@@ -6,6 +6,7 @@
 .\objects\iap_core.o: ..\Platform\inc\bl_flash.h
 .\objects\iap_core.o: ..\Config\bl_diag_cfg.h
 .\objects\iap_core.o: ..\Config\bl_build.h
+.\objects\iap_core.o: ..\Config\bl_role.h
 .\objects\iap_core.o: ..\Config\bl_dbg_lite.h
 .\objects\iap_core.o: ..\Platform\inc\bl_system.h
 .\objects\iap_core.o: ..\Platform\inc\bl_timer.h

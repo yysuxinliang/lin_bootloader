@@ -40,7 +40,9 @@ void bl_timer_init(void)
   SysTick->CTRL = SysTick_CTRL_CLKSOURCE_Msk | SysTick_CTRL_TICKINT_Msk | SysTick_CTRL_ENABLE_Msk;
 }
 
+#ifndef BL_TIMER_NO_SYSTICK_HANDLER
 void SysTick_Handler(void)
 {
   bl_timer_1ms_isr();
 }
+#endif /* BL_TIMER_NO_SYSTICK_HANDLER */

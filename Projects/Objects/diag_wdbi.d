@@ -1,0 +1,12 @@
+.\objects\diag_wdbi.o: ..\Diag\src\diag_wdbi.c
+.\objects\diag_wdbi.o: ..\Diag\inc\diag_wdbi.h
+.\objects\diag_wdbi.o: ..\Tp\inc\tp_core.h
+.\objects\diag_wdbi.o: D:\Keil_MDK535\ARM\ARMCC\Bin\..\include\stdint.h
+.\objects\diag_wdbi.o: ..\Lin\inc\lin_fifo.h
+.\objects\diag_wdbi.o: ..\Diag\inc\diag_gen.h
+.\objects\diag_wdbi.o: ..\Diag\inc\diag_did_data.h
+.\objects\diag_wdbi.o: ..\Diag\inc\diag_timer.h
+.\objects\diag_wdbi.o: ..\Config\bl_diag_cfg.h
+.\objects\diag_wdbi.o: ..\Config\bl_build.h
+.\objects\diag_wdbi.o: ..\Config\bl_role.h
+.\objects\diag_wdbi.o: ..\Platform\inc\bl_system.h

@@ -27,3 +27,8 @@ uint8_t diag_var_is_default_session(void)
 {
   return (s_u8DiagSession == DIAG_SESSION_DEFAULT) ? 1u : 0u;
 }
+
+uint8_t diag_var_is_extended_session(void)
+{
+  return (s_u8DiagSession == DIAG_SESSION_EXTENDED) ? 1u : 0u;
+}

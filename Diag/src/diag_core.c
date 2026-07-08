@@ -1,10 +1,14 @@
 #include "diag_core.h"
+#include "diag_profile_app.h"
 #include "diag_session.h"
+#include "bl_role.h"
 #include "diag_tester.h"
 #include "diag_routine.h"
 #include "diag_download.h"
 #include "diag_reset.h"
 #include "diag_security.h"
+#include "diag_rdbi.h"
+#include "diag_wdbi.h"
 #include "diag_gen.h"
 #include "diag_var.h"
 #include "bl_diag_cfg.h"
@@ -75,6 +79,16 @@ void diag_core_sid_process(LIN_S_TL_PROCESSOR_STRU *psProcessor, uint8_t u8Sid, 
         diag_ecu_reset(psProcessor, (uint8_t *)pvData, u32Length);
       break;
 
+    case BL_DIAG_SID_READ_DATA_BY_ID:
+      diag_read_data_by_id(psProcessor, (uint8_t *)pvData, u32Length);
+      break;
+
+    case BL_DIAG_SID_WRITE_DATA_BY_ID:
+      if (diag_core_require_programming(psProcessor, u8Sid) &&
+          diag_core_require_security(psProcessor, u8Sid))
+        diag_write_data_by_id(psProcessor, (uint8_t *)pvData, u32Length);
+      break;
+
     default:
       diag_send_nrc(psProcessor, u8Sid, BL_DIAG_NRC_SNS);
       break;
@@ -83,5 +97,9 @@ void diag_core_sid_process(LIN_S_TL_PROCESSOR_STRU *psProcessor, uint8_t u8Sid, 
 
 void tp_service_id_process(LIN_S_TL_PROCESSOR_STRU *psProcessor, uint8_t u8Sid, void *pvData, uint32_t u32Length)
 {
+#if BL_IS_APP()
+  diag_profile_app_process(psProcessor, u8Sid, pvData, u32Length);
+#else
   diag_core_sid_process(psProcessor, u8Sid, pvData, u32Length);
+#endif
 }

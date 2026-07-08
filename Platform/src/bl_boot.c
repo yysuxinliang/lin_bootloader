@@ -3,14 +3,24 @@
 #include "bl_flash.h"
 #include "bl_build.h"
 #include "bl_system.h"
+#include "diag_var.h"
+#include "diag_timer.h"
+#include "diag_security.h"
 #include "lcm32f039.h"
 #include <string.h>
 
 #define BL_BOOT_VECTOR_COPY_SIZE  0xC0u
 
+static uint8_t s_u8DfuEntryFromApp;
+
 static volatile uint32_t *bl_boot_dfu_reg(void)
 {
   return (volatile uint32_t *)BL_DFU_MODE_REG_ADDR;
+}
+
+static void bl_boot_clear_dfu_magic(void)
+{
+  *bl_boot_dfu_reg() = 0u;
 }
 
 uint8_t bl_boot_check_app_valid(void)
@@ -39,7 +49,7 @@ static uint8_t bl_boot_should_jump(void)
 
   if (*bl_boot_dfu_reg() == BL_DFU_MODE_MAGIC)
   {
-    *bl_boot_dfu_reg() = 0u;
+    s_u8DfuEntryFromApp = 1u;
     return 0u;
   }
 
@@ -95,6 +105,21 @@ uint8_t bl_boot_try_run_app(void)
 
   bl_boot_jump_app();
   return 1u;
+}
+
+void bl_boot_on_stay(void)
+{
+  if (s_u8DfuEntryFromApp == 0u)
+    return;
+
+  diag_var_set_session(DIAG_SESSION_PROGRAMMING);
+  diag_security_lock();
+  diag_timer_refresh_s3();
+  bl_boot_clear_dfu_magic();
+
+#if BL_DEBUG_VERBOSE && BL_DEBUG_PRINT
+  bl_dbg_print_str("BOOT: DFU entry, prog session\r\n");
+#endif
 }
 
 void bl_boot_reset_system(void)

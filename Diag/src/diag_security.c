@@ -84,10 +84,6 @@ static void diag_security_handle_req_seed(LIN_S_TL_PROCESSOR_STRU *psProcessor, 
   for (u8I = 0u; u8I < BL_DIAG_SEC_SEED_LEN; u8I++)
     au8Resp[1u + u8I] = s_au8LastSeed[u8I];
 
-#if BL_DEBUG_VERBOSE && BL_DEBUG_PRINT
-  bl_dbg_print_str("SEC: req seed\r\n");
-#endif
-
   tp_response_process(psProcessor, 0x67u, au8Resp, (uint32_t)sizeof(au8Resp));
 }
 

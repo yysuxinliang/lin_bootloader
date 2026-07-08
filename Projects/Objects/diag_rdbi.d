@@ -1,0 +1,12 @@
+.\objects\diag_rdbi.o: ..\Diag\src\diag_rdbi.c
+.\objects\diag_rdbi.o: ..\Diag\inc\diag_rdbi.h
+.\objects\diag_rdbi.o: ..\Tp\inc\tp_core.h
+.\objects\diag_rdbi.o: D:\Keil_MDK535\ARM\ARMCC\Bin\..\include\stdint.h
+.\objects\diag_rdbi.o: ..\Lin\inc\lin_fifo.h
+.\objects\diag_rdbi.o: ..\Diag\inc\diag_gen.h
+.\objects\diag_rdbi.o: ..\Diag\inc\diag_did_data.h
+.\objects\diag_rdbi.o: ..\Diag\inc\diag_timer.h
+.\objects\diag_rdbi.o: ..\Config\bl_diag_cfg.h
+.\objects\diag_rdbi.o: ..\Config\bl_build.h
+.\objects\diag_rdbi.o: ..\Config\bl_role.h
+.\objects\diag_rdbi.o: ..\Platform\inc\bl_system.h

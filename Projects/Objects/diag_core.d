@@ -3,12 +3,16 @@
 .\objects\diag_core.o: ..\Tp\inc\tp_core.h
 .\objects\diag_core.o: D:\Keil_MDK535\ARM\ARMCC\Bin\..\include\stdint.h
 .\objects\diag_core.o: ..\Lin\inc\lin_fifo.h
+.\objects\diag_core.o: ..\Diag\inc\diag_profile_app.h
 .\objects\diag_core.o: ..\Diag\inc\diag_session.h
+.\objects\diag_core.o: ..\Config\bl_role.h
 .\objects\diag_core.o: ..\Diag\inc\diag_tester.h
 .\objects\diag_core.o: ..\Diag\inc\diag_routine.h
 .\objects\diag_core.o: ..\Diag\inc\diag_download.h
 .\objects\diag_core.o: ..\Diag\inc\diag_reset.h
 .\objects\diag_core.o: ..\Diag\inc\diag_security.h
+.\objects\diag_core.o: ..\Diag\inc\diag_rdbi.h
+.\objects\diag_core.o: ..\Diag\inc\diag_wdbi.h
 .\objects\diag_core.o: ..\Diag\inc\diag_gen.h
 .\objects\diag_core.o: ..\Diag\inc\diag_var.h
 .\objects\diag_core.o: ..\Config\bl_diag_cfg.h

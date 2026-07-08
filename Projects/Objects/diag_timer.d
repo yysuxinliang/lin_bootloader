@@ -8,4 +8,5 @@
 .\objects\diag_timer.o: ..\Config\bl_diag_cfg.h
 .\objects\diag_timer.o: ..\Platform\inc\bl_timer.h
 .\objects\diag_timer.o: ..\Config\bl_build.h
+.\objects\diag_timer.o: ..\Config\bl_role.h
 .\objects\diag_timer.o: ..\Platform\inc\bl_system.h

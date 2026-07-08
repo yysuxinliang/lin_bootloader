@@ -2,6 +2,7 @@
 .\objects\bl_system.o: ..\Platform\inc\bl_system.h
 .\objects\bl_system.o: D:\Keil_MDK535\ARM\ARMCC\Bin\..\include\stdint.h
 .\objects\bl_system.o: ..\Config\bl_build.h
+.\objects\bl_system.o: ..\Config\bl_role.h
 .\objects\bl_system.o: ..\Device\Include\lcm32f039.h
 .\objects\bl_system.o: ..\Device\Include\core_cm0.h
 .\objects\bl_system.o: ..\Device\Include\core_cmInstr.h
