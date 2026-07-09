@@ -5,8 +5,6 @@
 #include "bl_flash.h"
 #include "bl_crc.h"
 #include "bl_memory.h"
-#include "bl_build.h"
-#include "bl_system.h"
 #include "bl_diag_cfg.h"
 #include <string.h>
 
@@ -65,27 +63,10 @@ uint8_t diag_download_crc_verify(uint32_t u32Expected)
     return 0u;
 
   if (bl_crc32_get() != u32Expected)
-  {
-#if BL_DEBUG_VERBOSE && BL_DEBUG_PRINT
-    bl_dbg_print_str("CRC: FAIL expect=0x");
-    bl_dbg_print_hex32(u32Expected);
-    bl_dbg_print_str(" calc=0x");
-    bl_dbg_print_hex32(bl_crc32_get());
-    bl_dbg_print_str("\r\n");
-#endif
     return 0u;
-  }
 
   if (bl_flash_set_app_valid(1u) != 0u)
     return 0u;
-
-#if BL_DEBUG_VERBOSE && BL_DEBUG_PRINT
-  bl_dbg_print_str("CRC: PASS valid=0x");
-  bl_dbg_print_hex32(BL_APP_VALID_MAGIC);
-  bl_dbg_print_str(" @0x");
-  bl_dbg_print_hex32(BL_APP_VALID_ADDR);
-  bl_dbg_print_str("\r\n");
-#endif
 
   diag_download_reset_all();
   return 1u;
@@ -139,14 +120,6 @@ void diag_request_download(LIN_S_TL_PROCESSOR_STRU *psProcessor, uint8_t *pu8Dat
   s_sDownloadCtx.u8Active   = 1u;
   s_sDownloadCtx.u32Address = u32Addr;
   s_sDownloadCtx.u32Size    = u32Size;
-
-#if BL_DEBUG_VERBOSE && BL_DEBUG_PRINT
-  bl_dbg_print_str("DL: start addr=0x");
-  bl_dbg_print_hex32(u32Addr);
-  bl_dbg_print_str(" size=0x");
-  bl_dbg_print_hex32(u32Size);
-  bl_dbg_print_str("\r\n");
-#endif
 
   u8Resp[0] = 0x20u;
   u8Resp[1] = (uint8_t)((BL_DIAG_DOWNLOAD_MAX_BLOCK_LEN >> 8) & 0xFFu);
@@ -250,12 +223,6 @@ void diag_transfer_exit(LIN_S_TL_PROCESSOR_STRU *psProcessor, uint8_t *pu8Data, 
   diag_timer_refresh_s3();
   s_sDownloadCtx.u8Active       = 0u;
   s_sDownloadCtx.u8XferComplete = 1u;
-
-#if BL_DEBUG_VERBOSE && BL_DEBUG_PRINT
-  bl_dbg_print_str("DL: exit bytes=0x");
-  bl_dbg_print_hex32(s_sDownloadCtx.u32BytesWritten);
-  bl_dbg_print_str("\r\n");
-#endif
 
   tp_response_process(psProcessor, 0x77u, 0, 0u);
 }

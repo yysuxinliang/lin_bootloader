@@ -5,8 +5,6 @@
 
 #include "diag_did_data.h"
 #include "diag_var.h"
-#include "bl_build.h"
-#include "bl_system.h"
 #include <string.h>
 
 typedef struct DIAG_S_DID_RAM_STRU_
@@ -150,15 +148,6 @@ uint8_t diag_did_read(uint16_t u16Did, uint8_t *pu8Buf, uint8_t *pu8Len)
   return 0u;
 }
 
-#if BL_DEBUG_PRINT && BL_DEBUG_DID
-static void diag_did_dbg_print(const char *prefix, const uint8_t *pu8Data, uint8_t u8Len)
-{
-  bl_dbg_print_str(prefix);
-  bl_dbg_print_hex(pu8Data, u8Len);
-  bl_dbg_print_str("\r\n");
-}
-#endif
-
 uint8_t diag_did_write(uint16_t u16Did, const uint8_t *pu8Buf, uint8_t u8Len)
 {
   const DIAG_S_DID_DESC_STRU *psDesc;
@@ -175,11 +164,6 @@ uint8_t diag_did_write(uint16_t u16Did, const uint8_t *pu8Buf, uint8_t u8Len)
     return 3u;
 
   memcpy(psDesc->pu8Data, pu8Buf, psDesc->u8Len);
-
-#if BL_DEBUG_PRINT && BL_DEBUG_DID
-  if (u16Did == DIAG_DID_ID_F184)
-    diag_did_dbg_print("DID: wr F184 ", psDesc->pu8Data, psDesc->u8Len);
-#endif
 
   return 0u;
 }

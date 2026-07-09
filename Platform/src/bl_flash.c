@@ -1,9 +1,5 @@
 #include "bl_flash.h"
 #include "bl_memory.h"
-#include "bl_build.h"
-#include "bl_dbg_lite.h"
-#include "bl_system.h"
-#include "bl_timer.h"
 #include "lcm32f039_flash.h"
 #include <string.h>
 
@@ -226,52 +222,13 @@ uint8_t bl_flash_erase_app_start(void)
   if (s_eFlashState != BL_FLASH_IDLE)
     return 9u;
 
-#if BL_DEBUG_IAP_ERASE && BL_DEBUG_PRINT
-  bl_dbg_print_str("FLASH: valid clr start t=");
-  bl_dbg_print_u32(bl_timer_get_ms());
-  bl_dbg_print_str("\r\n");
-#endif
-
   u8Err = bl_flash_set_app_valid(0u);
   if (u8Err != 0u)
-  {
-#if BL_DEBUG_IAP_LITE
-    BL_DBG_LITE_STR("ER:valid err=");
-    BL_DBG_LITE_U32((uint32_t)u8Err);
-    BL_DBG_LITE_STR(" t=");
-    BL_DBG_LITE_U32(BL_DBG_LITE_MS());
-    BL_DBG_LITE_STR("\r\n");
-#elif BL_DEBUG_IAP_ERASE && BL_DEBUG_PRINT
-    bl_dbg_print_str("FLASH: valid clr fail err=");
-    bl_dbg_print_u32((uint32_t)u8Err);
-    bl_dbg_print_str(" t=");
-    bl_dbg_print_u32(bl_timer_get_ms());
-    bl_dbg_print_str("\r\n");
-#endif
     return u8Err;
-  }
 
   s_u8ErasePageIdx = (uint8_t)BL_ERASE_START_PAGE;
   s_u8FlashError   = 0u;
   s_eFlashState    = BL_FLASH_BUSY_ERASE;
-
-#if BL_DEBUG_IAP_LITE
-  BL_DBG_LITE_STR("ER:beg pg=");
-  BL_DBG_LITE_U32((uint32_t)s_u8ErasePageIdx);
-  BL_DBG_LITE_STR("-");
-  BL_DBG_LITE_U32((uint32_t)BL_ERASE_END_PAGE);
-  BL_DBG_LITE_STR(" t=");
-  BL_DBG_LITE_U32(BL_DBG_LITE_MS());
-  BL_DBG_LITE_STR("\r\n");
-#elif BL_DEBUG_IAP_ERASE && BL_DEBUG_PRINT
-  bl_dbg_print_str("FLASH: busy erase pg=");
-  bl_dbg_print_u32((uint32_t)s_u8ErasePageIdx);
-  bl_dbg_print_str("..");
-  bl_dbg_print_u32((uint32_t)BL_ERASE_END_PAGE);
-  bl_dbg_print_str(" t=");
-  bl_dbg_print_u32(bl_timer_get_ms());
-  bl_dbg_print_str("\r\n");
-#endif
 
   return 0u;
 }
@@ -304,51 +261,16 @@ void bl_flash_poll(void)
 
     u32PageAddr = BL_FLASH_BASE + ((uint32_t)s_u8ErasePageIdx * BL_FLASH_PAGE_SIZE);
 
-#if BL_DEBUG_IAP_LITE
-    if (s_u8ErasePageIdx == (uint8_t)BL_ERASE_START_PAGE)
-    {
-      BL_DBG_LITE_STR("ER:pg0 t=");
-      BL_DBG_LITE_U32(BL_DBG_LITE_MS());
-      BL_DBG_LITE_STR("\r\n");
-    }
-#elif BL_DEBUG_IAP_ERASE && BL_DEBUG_PRINT
-    bl_dbg_print_str("FLASH: pg=");
-    bl_dbg_print_u32((uint32_t)s_u8ErasePageIdx);
-    bl_dbg_print_str(" addr=0x");
-    bl_dbg_print_hex32(u32PageAddr);
-    bl_dbg_print_str(" t=");
-    bl_dbg_print_u32(bl_timer_get_ms());
-    bl_dbg_print_str("\r\n");
-#endif
-
     u8Err = bl_flash_erase_page(u32PageAddr);
     if (u8Err != 0u)
     {
       s_u8FlashError = u8Err;
       s_eFlashState  = BL_FLASH_ERROR;
-#if BL_DEBUG_IAP_ERASE && BL_DEBUG_PRINT
-      bl_dbg_print_str("FLASH: pg err=");
-      bl_dbg_print_u32((uint32_t)u8Err);
-      bl_dbg_print_str(" t=");
-      bl_dbg_print_u32(bl_timer_get_ms());
-      bl_dbg_print_str("\r\n");
-#endif
       return;
     }
 
     if (s_u8ErasePageIdx >= (uint8_t)BL_ERASE_END_PAGE)
-    {
       s_eFlashState = BL_FLASH_DONE;
-#if BL_DEBUG_IAP_LITE
-      BL_DBG_LITE_STR("ER:pgL t=");
-      BL_DBG_LITE_U32(BL_DBG_LITE_MS());
-      BL_DBG_LITE_STR("\r\n");
-#elif BL_DEBUG_IAP_ERASE && BL_DEBUG_PRINT
-      bl_dbg_print_str("FLASH: all pages done t=");
-      bl_dbg_print_u32(bl_timer_get_ms());
-      bl_dbg_print_str("\r\n");
-#endif
-    }
     else
       s_u8ErasePageIdx++;
   }

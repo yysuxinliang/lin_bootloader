@@ -5,8 +5,13 @@
 .\objects\diag_timer.o: ..\Diag\inc\diag_security.h
 .\objects\diag_timer.o: ..\Tp\inc\tp_core.h
 .\objects\diag_timer.o: ..\Lin\inc\lin_fifo.h
+.\objects\diag_timer.o: ..\Diag\inc\diag_download.h
 .\objects\diag_timer.o: ..\Config\bl_diag_cfg.h
 .\objects\diag_timer.o: ..\Platform\inc\bl_timer.h
 .\objects\diag_timer.o: ..\Config\bl_build.h
 .\objects\diag_timer.o: ..\Config\bl_role.h
+.\objects\diag_timer.o: ..\Config\bl_dbg_3d.h
 .\objects\diag_timer.o: ..\Platform\inc\bl_system.h
+.\objects\diag_timer.o: ..\Iap\inc\iap_core.h
+.\objects\diag_timer.o: ..\Platform\inc\bl_flash.h
+.\objects\diag_timer.o: ..\Tp\inc\tp_var.h

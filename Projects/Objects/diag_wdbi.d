@@ -7,6 +7,3 @@
 .\objects\diag_wdbi.o: ..\Diag\inc\diag_did_data.h
 .\objects\diag_wdbi.o: ..\Diag\inc\diag_timer.h
 .\objects\diag_wdbi.o: ..\Config\bl_diag_cfg.h
-.\objects\diag_wdbi.o: ..\Config\bl_build.h
-.\objects\diag_wdbi.o: ..\Config\bl_role.h
-.\objects\diag_wdbi.o: ..\Platform\inc\bl_system.h

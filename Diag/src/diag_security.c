@@ -8,8 +8,6 @@
 #include "diag_timer.h"
 #include "sec_algo.h"
 #include "bl_diag_cfg.h"
-#include "bl_build.h"
-#include "bl_system.h"
 #include "bl_timer.h"
 
 static uint8_t s_u8ExpectedSubFunc;
@@ -29,10 +27,6 @@ void diag_security_lock(void)
   s_u8ExpectedSubFunc = BL_DIAG_SEC_SUBFUNC_REQ_SEED;
   s_u8SeedValid       = 0u;
   s_u8Unlocked        = 0u;
-
-#if BL_DEBUG_VERBOSE && BL_DEBUG_PRINT
-  bl_dbg_print_str("SEC: locked\r\n");
-#endif
 }
 
 uint8_t diag_security_is_unlocked(void)
@@ -119,9 +113,6 @@ static void diag_security_handle_send_key(LIN_S_TL_PROCESSOR_STRU *psProcessor,
 
   if (diag_security_keys_match(pu8Key, au8Expected) == 0u)
   {
-#if BL_DEBUG_VERBOSE && BL_DEBUG_PRINT
-    bl_dbg_print_str("SEC: invalid key\r\n");
-#endif
     diag_security_lock();
     diag_send_nrc(psProcessor, BL_DIAG_SID_SECURITY_ACCESS, BL_DIAG_NRC_IK);
     return;
@@ -133,10 +124,6 @@ static void diag_security_handle_send_key(LIN_S_TL_PROCESSOR_STRU *psProcessor,
 
   au8Resp[0] = u8SubFunc;
   tp_response_process(psProcessor, 0x67u, au8Resp, 1u);
-
-#if BL_DEBUG_VERBOSE && BL_DEBUG_PRINT
-  bl_dbg_print_str("SEC: unlock OK\r\n");
-#endif
 }
 
 void diag_security_access(LIN_S_TL_PROCESSOR_STRU *psProcessor, uint8_t *pu8Data, uint32_t u32Length)

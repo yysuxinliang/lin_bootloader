@@ -1,8 +1,6 @@
 #include "bl_boot.h"
 #include "bl_memory.h"
 #include "bl_flash.h"
-#include "bl_build.h"
-#include "bl_system.h"
 #include "diag_var.h"
 #include "diag_timer.h"
 #include "diag_security.h"
@@ -69,17 +67,6 @@ void bl_boot_jump_app(void)
   volatile uint32_t const *pu32AppVector = (volatile uint32_t const *)BL_APP_START;
   void (*pfnResetHandler)(void);
 
-#if BL_DEBUG_VERBOSE && BL_DEBUG_PRINT
-  uint32_t u32Sp = pu32AppVector[0];
-  uint32_t u32Pc = pu32AppVector[1];
-
-  bl_dbg_print_str("BOOT: jump APP SP=0x");
-  bl_dbg_print_hex32(u32Sp);
-  bl_dbg_print_str(" PC=0x");
-  bl_dbg_print_hex32(u32Pc);
-  bl_dbg_print_str("\r\n");
-#endif
-
   __disable_irq();
   SysTick->CTRL = 0u;
   SysTick->VAL  = 0u;
@@ -116,19 +103,11 @@ void bl_boot_on_stay(void)
   diag_security_lock();
   diag_timer_refresh_s3();
   bl_boot_clear_dfu_magic();
-
-#if BL_DEBUG_VERBOSE && BL_DEBUG_PRINT
-  bl_dbg_print_str("BOOT: DFU entry, prog session\r\n");
-#endif
 }
 
 void bl_boot_reset_system(void)
 {
   volatile uint32_t u32Delay;
-
-#if BL_DEBUG_VERBOSE && BL_DEBUG_PRINT
-  bl_dbg_print_str("BOOT: system reset\r\n");
-#endif
 
   for (u32Delay = 0u; u32Delay < BL_RESET_DELAY_LOOPS; u32Delay++)
   {

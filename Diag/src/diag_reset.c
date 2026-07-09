@@ -3,9 +3,7 @@
 #include "diag_timer.h"
 #include "bl_diag_cfg.h"
 #include "bl_build.h"
-#include "bl_dbg_lite.h"
 #include "bl_boot.h"
-#include "bl_system.h"
 #include "bl_timer.h"
 #include "tp_var.h"
 #include "lin_fifo.h"
@@ -60,14 +58,6 @@ void diag_ecu_reset(LIN_S_TL_PROCESSOR_STRU *psProcessor, uint8_t *pu8Data, uint
   u8Resp = BL_DIAG_SUBFUNC_HARD_RESET;
   tp_response_process(psProcessor, 0x51u, &u8Resp, 1u);
 
-#if BL_DEBUG_IAP_LITE
-  BL_DBG_LITE_STR("RST:51q t=");
-  BL_DBG_LITE_U32(BL_DBG_LITE_MS());
-  BL_DBG_LITE_STR("\r\n");
-#elif BL_DEBUG_VERBOSE && BL_DEBUG_PRINT
-  bl_dbg_print_str("UDS: reset rsp queued\r\n");
-#endif
-
 #if !BL_STAY_IN_BOOT
   s_u8ResetPending  = 1u;
   s_u32ResetStartMs = bl_timer_get_ms();
@@ -92,27 +82,12 @@ void diag_reset_task(void)
 
   if (u32Elapsed >= DIAG_RESET_MAX_WAIT_MS)
   {
-#if BL_DEBUG_IAP_LITE
-    BL_DBG_LITE_STR("RST:go timeout t=");
-    BL_DBG_LITE_U32(BL_DBG_LITE_MS());
-    BL_DBG_LITE_STR("\r\n");
-#elif BL_DEBUG_VERBOSE && BL_DEBUG_PRINT
-    bl_dbg_print_str("UDS: reset timeout\r\n");
-#endif
     bl_boot_reset_system();
     return;
   }
 
   if (diag_reset_tx_fifo_empty() == 0u)
     return;
-
-#if BL_DEBUG_IAP_LITE
-  BL_DBG_LITE_STR("RST:go t=");
-  BL_DBG_LITE_U32(BL_DBG_LITE_MS());
-  BL_DBG_LITE_STR("\r\n");
-#elif BL_DEBUG_VERBOSE && BL_DEBUG_PRINT
-  bl_dbg_print_str("UDS: reset now\r\n");
-#endif
 
   bl_boot_reset_system();
 }

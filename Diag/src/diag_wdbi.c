@@ -14,8 +14,6 @@
 #include "diag_did_data.h"
 #include "diag_timer.h"
 #include "bl_diag_cfg.h"
-#include "bl_build.h"
-#include "bl_system.h"
 
 static uint8_t diag_wdbi_payload_offset(const uint8_t *pu8Data, uint32_t u32Length, uint8_t *pu8Suppress)
 {
@@ -83,12 +81,6 @@ void diag_write_data_by_id(LIN_S_TL_PROCESSOR_STRU *psProcessor, uint8_t *pu8Dat
                  (u8Err == 2u) ? BL_DIAG_NRC_ROOR : BL_DIAG_NRC_CNC);
     return;
   }
-
-#if BL_DEBUG_PRINT && BL_DEBUG_DID
-  bl_dbg_print_str("DID: 2E F184 ok len=");
-  bl_dbg_print_u32(DIAG_DID_F184_LEN);
-  bl_dbg_print_str("\r\n");
-#endif
 
   if (u8Suppress != 0u)
     return;

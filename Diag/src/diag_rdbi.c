@@ -13,8 +13,6 @@
 #include "diag_did_data.h"
 #include "diag_timer.h"
 #include "bl_diag_cfg.h"
-#include "bl_build.h"
-#include "bl_system.h"
 
 #define DIAG_RDBI_MAX_RESP  (2u + DIAG_DID_F1C1_LEN)
 
@@ -72,15 +70,6 @@ void diag_read_data_by_id(LIN_S_TL_PROCESSOR_STRU *psProcessor, uint8_t *pu8Data
 
   au8Resp[0] = pu8Data[u8Off];
   au8Resp[1] = pu8Data[u8Off + 1u];
-
-#if BL_DEBUG_PRINT && BL_DEBUG_DID
-  if (u16Did == DIAG_DID_ID_F184)
-  {
-    bl_dbg_print_str("DID: 22 F184 rd ");
-    bl_dbg_print_hex(&au8Resp[2], u8DidLen);
-    bl_dbg_print_str("\r\n");
-  }
-#endif
 
   tp_response_process(psProcessor, 0x62u, au8Resp, (uint32_t)(2u + u8DidLen));
 }

@@ -35,10 +35,6 @@ int main(void)
     }
   }
 
-#if BL_DEBUG_VERBOSE && BL_DEBUG_PRINT
-  bl_dbg_print_str("BOOT: stay in bootloader\r\n");
-#endif
-
   bl_startup_init();
   bl_boot_on_stay();
   bl_run_forever();

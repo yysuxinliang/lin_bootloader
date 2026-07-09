@@ -7,7 +7,11 @@
 .\objects\diag_session.o: ..\Diag\inc\diag_var.h
 .\objects\diag_session.o: ..\Diag\inc\diag_timer.h
 .\objects\diag_session.o: ..\Diag\inc\diag_security.h
+.\objects\diag_session.o: ..\Diag\inc\diag_download.h
 .\objects\diag_session.o: ..\Config\bl_diag_cfg.h
 .\objects\diag_session.o: ..\Config\bl_build.h
 .\objects\diag_session.o: ..\Config\bl_role.h
+.\objects\diag_session.o: ..\Config\bl_dbg_3d.h
 .\objects\diag_session.o: ..\Platform\inc\bl_system.h
+.\objects\diag_session.o: ..\Platform\inc\bl_timer.h
+.\objects\diag_session.o: ..\Tp\inc\tp_var.h

@@ -1,4 +1,6 @@
 #include "tp_core.h"
+#include "bl_build.h"
+#include "bl_dbg_3d.h"
 #include <string.h>
 
 static void tp_pdu_reset(LIN_S_TL_PROCESSOR_STRU *psProcessor)
@@ -110,6 +112,13 @@ static uint8_t tp_request_sf(LIN_S_TL_PROCESSOR_STRU *psProcessor, const uint8_t
   if (psProcessor->u8IsPDUPacket != 0u)
   {
     psProcessor->u32ErrorCount++;
+#if BL_DEBUG_3D_FIFO && BL_DEBUG_PRINT
+    BL_DBG_3D_STR("TP:SFclr sid=");
+    BL_DBG_3D_U32((uint32_t)psSF->u8Sid);
+    BL_DBG_3D_STR(" seq=");
+    BL_DBG_3D_U32((uint32_t)psProcessor->u8PDUFrameIndex);
+    BL_DBG_3D_NL();
+#endif
     tp_pdu_reset(psProcessor);
   }
 
@@ -169,6 +178,12 @@ static uint8_t tp_request_cf(LIN_S_TL_PROCESSOR_STRU *psProcessor, const uint8_t
   if (psProcessor->u8IsPDUPacket == 0u)
   {
     psProcessor->u32ErrorCount++;
+#if BL_DEBUG_3D_FIFO && BL_DEBUG_PRINT
+    BL_DBG_3D_STR("TP:CFdrop seq=");
+    BL_DBG_3D_U32((uint32_t)psCF->uPci.sBit.u8Additional);
+    BL_DBG_3D_HEX8(pu8Frame);
+    BL_DBG_3D_NL();
+#endif
     return TP_REQ_ERR_PCI;
   }
 

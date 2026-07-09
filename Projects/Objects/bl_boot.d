@@ -3,9 +3,6 @@
 .\objects\bl_boot.o: D:\Keil_MDK535\ARM\ARMCC\Bin\..\include\stdint.h
 .\objects\bl_boot.o: ..\Config\bl_memory.h
 .\objects\bl_boot.o: ..\Platform\inc\bl_flash.h
-.\objects\bl_boot.o: ..\Config\bl_build.h
-.\objects\bl_boot.o: ..\Config\bl_role.h
-.\objects\bl_boot.o: ..\Platform\inc\bl_system.h
 .\objects\bl_boot.o: ..\Diag\inc\diag_var.h
 .\objects\bl_boot.o: ..\Diag\inc\diag_timer.h
 .\objects\bl_boot.o: ..\Diag\inc\diag_security.h
