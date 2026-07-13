@@ -4,14 +4,22 @@
 #include "diag_download.h"
 #include "bl_diag_cfg.h"
 #include "bl_timer.h"
-#include "bl_build.h"
-#include "bl_dbg_3d.h"
 #include "iap_core.h"
-#include "bl_flash.h"
 #include "tp_var.h"
+#include "tp_core.h"
+#include "lin_var.h"
 
 static uint32_t s_u32S3DeadlineMs;
 static uint8_t  s_u8S3Active;
+
+static void bl_diag_on_s3_timeout(void)
+{
+  tp_var_flush_tx();
+  tp_transport_reset(tp_var_get_processor());
+  diag_download_reset();
+  iap_reset_if_idle();
+  lin_var_on_s3_timeout();
+}
 
 void diag_timer_init(void)
 {
@@ -38,23 +46,6 @@ void diag_timer_task(void)
     s_u8S3Active = 0u;
     diag_var_set_session(DIAG_SESSION_DEFAULT);
     diag_security_lock();
-
-#if BL_DEBUG_3D_FIFO && BL_DEBUG_PRINT
-    BL_DBG_3D_STR("S3:TO dl=");
-    BL_DBG_3D_U32((uint32_t)diag_download_is_active());
-    BL_DBG_3D_STR(" xc=");
-    BL_DBG_3D_U32((uint32_t)diag_download_is_xfer_complete());
-    BL_DBG_3D_STR(" iap=");
-    BL_DBG_3D_U32((uint32_t)iap_is_busy());
-    BL_DBG_3D_STR(" fl=");
-    BL_DBG_3D_U32((uint32_t)bl_flash_get_state());
-    BL_DBG_3D_STR(" tp=");
-    BL_DBG_3D_U32((uint32_t)tp_var_debug_pdu_active());
-    BL_DBG_3D_STR(" txq=");
-    BL_DBG_3D_U32((uint32_t)(tp_var_tx_fifo_empty() ? 0u : 1u));
-    BL_DBG_3D_STR(" t=");
-    BL_DBG_3D_U32(BL_DBG_3D_MS());
-    BL_DBG_3D_NL();
-#endif
+    bl_diag_on_s3_timeout();
   }
 }

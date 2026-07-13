@@ -2,8 +2,6 @@
 #include "lcm32f039_uart.h"
 #include "lcm32f039_dma.h"
 
-volatile uint32_t g_u32LinRxCrcFail;
-
 /// 帧槽查找表
 static LIN_S_FRAME_SLOT_STRU LIN_sFrameSlotsLut[LIN_SLAVE_FRAME_SLOTS_NUMBER];
 
@@ -259,7 +257,6 @@ static inline void LIN_vSlaveRxDataCheck(LIN_S_SLAVE_HANDLE_STRU *psHandle)
   if (eChecksum != psHandle->psCurrentFrame->pu8Data[psHandle->psCurrentFrame->u8Length])
   {
     psHandle->eError = LIN_ERROR_DATA_INVALID;
-    g_u32LinRxCrcFail++;
 #ifdef LIN_DEBUG
     psHandle->sDebugInfo.u32ErrorCount++;
 #endif

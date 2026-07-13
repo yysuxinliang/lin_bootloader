@@ -15,6 +15,7 @@ typedef enum IAP_E_PENDING_ENUM_
 void     iap_init(void);
 void     iap_task(void);
 uint8_t  iap_is_busy(void);
+void     iap_reset_if_idle(void);
 
 uint8_t  iap_erase_app_begin(LIN_S_TL_PROCESSOR_STRU *psProcessor);
 uint8_t  iap_program_block_begin(LIN_S_TL_PROCESSOR_STRU *psProcessor,

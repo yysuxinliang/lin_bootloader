@@ -9,5 +9,3 @@
 .\objects\iap_core.o: ..\Diag\inc\diag_gen.h
 .\objects\iap_core.o: ..\Diag\inc\diag_download.h
 .\objects\iap_core.o: ..\Tp\inc\tp_var.h
-.\objects\iap_core.o: ..\Config\bl_build.h
-.\objects\iap_core.o: ..\Config\bl_role.h

@@ -32,6 +32,11 @@ static void diag_download_reset_all(void)
   bl_crc32_reset();
 }
 
+void diag_download_reset(void)
+{
+  diag_download_reset_all();
+}
+
 uint8_t diag_download_is_active(void)
 {
   return s_sDownloadCtx.u8Active;

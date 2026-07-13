@@ -1,11 +1,12 @@
 #include "lin_var.h"
 #include "bl_board.h"
 #include "bl_protocol.h"
-#include "bl_build.h"
-#include "bl_dbg_3d.h"
+#include "bl_role.h"
 #include "tp_var.h"
 #include "tp_core.h"
-#if BL_IS_BOOT()
+#include "lcm32f039_dma.h"
+#include "lcm32f039_uart.h"
+#if (BL_BUILD_ROLE == BL_ROLE_BOOT)
 #include "iap_core.h"
 #endif
 #include <string.h>
@@ -16,9 +17,11 @@ static uint8_t s_u8TxFrameBuffer[LIN_MAX_DATA_LENGTH + 1];
 static volatile uint8_t s_u8RxPending;
 static uint8_t s_u8RxPendingFrame[LIN_MAX_DATA_LENGTH + 1];
 
-/* Last valid 3D UDS frame: replay when TX FIFO empty during IAP (avoid all-0xFF PDU error). */
+/* Last valid 3D UDS frame: replay when TX FIFO empty during IAP (Boot only). */
+#if (BL_BUILD_ROLE == BL_ROLE_BOOT)
 static uint8_t s_au8Tx3dLast[LIN_MAX_DATA_LENGTH];
 static uint8_t s_u8Tx3dLastValid;
+#endif
 
 static LIN_S_SLAVE_CONFIG_STRU s_sLinConfig = {
   .psUart      = UART0,
@@ -63,27 +66,63 @@ static LIN_S_FRAME_SLOT_STRU s_sLinTxFrame = {
 static LIN_S_SLAVE_HANDLE_STRU s_sLinSlave;
 
 static void lin_var_process_rx(void);
+static void lin_var_xfer_start(LIN_S_FRAME_SLOT_STRU *psFrame, void *pvArgs);
+static void lin_var_xfer_complete(LIN_S_FRAME_SLOT_STRU *psFrame, void *pvArgs);
+
+static void lin_var_abort_dma_rx(void)
+{
+  UART_TypeDef          *psUart;
+  DMA_Channel_TypeDef   *psDma;
+
+  psUart = s_sLinConfig.psUart;
+  psDma  = s_sLinConfig.psDmaRx;
+  if (psDma == 0)
+    return;
+
+  if (psUart != 0)
+    psUart->DMACR &= ~UART_DMAReq_Rx;
+
+  DMA_Cmd(psDma, DISABLE);
+  DMA_ClearITPendingBit(DMA1_IT_TC0);
+}
+
+static void lin_var_lin_recover(void)
+{
+  lin_var_abort_dma_rx();
+
+  if (s_sLinSlave.eState != LIN_SLAVE_STOP)
+    (void)LIN_u8SlaveStop(&s_sLinSlave);
+
+  s_sLinSlave.eState         = LIN_SLAVE_STOP;
+  s_sLinSlave.psCurrentFrame = 0;
+  s_sLinSlave.u8Count        = 0u;
+  s_sLinSlave.eError         = LIN_ERROR_NONE;
+
+  if (s_sLinInterface.LIN_vDmaRxInit != 0)
+    s_sLinInterface.LIN_vDmaRxInit();
+
+  (void)LIN_u8SlaveStart(&s_sLinSlave, lin_var_xfer_start, lin_var_xfer_complete);
+}
 
 static void lin_var_tx3d_cache(const uint8_t *pu8Data)
 {
+#if (BL_BUILD_ROLE == BL_ROLE_BOOT)
   if (pu8Data == 0)
     return;
 
   memcpy(s_au8Tx3dLast, pu8Data, LIN_MAX_DATA_LENGTH);
   s_u8Tx3dLastValid = 1u;
+#else
+  (void)pu8Data;
+#endif
 }
 
 static uint8_t lin_var_tx3d_try_replay(uint8_t *pu8Data)
 {
-#if BL_IS_BOOT()
+#if (BL_BUILD_ROLE == BL_ROLE_BOOT)
   if ((pu8Data == 0) || (s_u8Tx3dLastValid == 0u) || (iap_is_busy() == 0u))
     return 0u;
 
-#if BL_DEBUG_3D_FIFO && BL_DEBUG_PRINT
-  BL_DBG_3D_STR("3D:REP ");
-  BL_DBG_3D_HEX8(s_au8Tx3dLast);
-  BL_DBG_3D_NL();
-#endif
   memcpy(pu8Data, s_au8Tx3dLast, LIN_MAX_DATA_LENGTH);
   return 1u;
 #else
@@ -94,11 +133,6 @@ static uint8_t lin_var_tx3d_try_replay(uint8_t *pu8Data)
 
 static void lin_var_tx3d_on_xmit_ok(const uint8_t *pu8Data)
 {
-#if BL_DEBUG_3D_FIFO && BL_DEBUG_PRINT
-  BL_DBG_3D_STR("3D:TX ");
-  BL_DBG_3D_HEX8(pu8Data);
-  BL_DBG_3D_NL();
-#endif
   lin_var_tx3d_cache(pu8Data);
 }
 
@@ -107,21 +141,6 @@ static void lin_var_tx3d_on_fifo_empty(uint8_t *pu8Data)
   if (lin_var_tx3d_try_replay(pu8Data) != 0u)
     return;
 
-#if BL_DEBUG_3D_FIFO && BL_DEBUG_PRINT
-  BL_DBG_3D_STR("3D:FF iap=");
-  BL_DBG_3D_U32((uint32_t)
-#if BL_IS_BOOT()
-                iap_is_busy()
-#else
-                0u
-#endif
-               );
-  BL_DBG_3D_STR(" txq=");
-  BL_DBG_3D_U32((uint32_t)(tp_var_tx_fifo_empty() ? 0u : 1u));
-  BL_DBG_3D_STR(" t=");
-  BL_DBG_3D_U32(BL_DBG_3D_MS());
-  BL_DBG_3D_NL();
-#endif
   memset(pu8Data, 0xFF, LIN_MAX_DATA_LENGTH);
 }
 
@@ -165,7 +184,6 @@ static void lin_var_xfer_complete(LIN_S_FRAME_SLOT_STRU *psFrame, void *pvArgs)
 static void lin_var_process_rx(void)
 {
   uint8_t u8Frame[LIN_MAX_DATA_LENGTH + 1];
-  uint8_t u8Ret;
   LIN_S_TL_PROCESSOR_STRU *psTp;
 
   if (s_u8RxPending == 0u)
@@ -183,20 +201,7 @@ static void lin_var_process_rx(void)
 
   psTp = tp_var_get_processor();
   tp_recv_rx_data(psTp, u8Frame, LIN_MAX_DATA_LENGTH);
-  u8Ret = tp_request_process(psTp);
-
-#if BL_DEBUG_3D_FIFO && BL_DEBUG_PRINT
-  BL_DBG_3D_STR("3C:");
-  BL_DBG_3D_HEX8(u8Frame);
-  BL_DBG_3D_STR(" r=");
-  BL_DBG_3D_U32((uint32_t)u8Ret);
-  BL_DBG_3D_STR(" tp=");
-  BL_DBG_3D_U32((uint32_t)tp_var_debug_pdu_active());
-  BL_DBG_3D_STR(" txq=");
-  BL_DBG_3D_U32((uint32_t)(tp_var_tx_fifo_empty() ? 0u : 1u));
-  BL_DBG_3D_NL();
-#endif
-  (void)u8Ret;
+  (void)tp_request_process(psTp);
 }
 
 void lin_var_poll(void)
@@ -204,9 +209,27 @@ void lin_var_poll(void)
   lin_var_process_rx();
 }
 
+void lin_var_on_s3_timeout(void)
+{
+  s_u8RxPending = 0u;
+#if (BL_BUILD_ROLE == BL_ROLE_BOOT)
+  s_u8Tx3dLastValid = 0u;
+#endif
+
+  lin_var_lin_recover();
+}
+
+void lin_var_recover(void)
+{
+  lin_var_lin_recover();
+}
+
 void lin_var_init(void)
 {
+  s_u8RxPending = 0u;
+#if (BL_BUILD_ROLE == BL_ROLE_BOOT)
   s_u8Tx3dLastValid = 0u;
+#endif
 
   tp_var_init();
 

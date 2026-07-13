@@ -1,7 +1,5 @@
 .\objects\lin_var.o: ..\Lin\src\lin_var.c
 .\objects\lin_var.o: ..\Lin\inc\lin_var.h
-.\objects\lin_var.o: ..\Config\bl_build.h
-.\objects\lin_var.o: ..\Config\bl_role.h
 .\objects\lin_var.o: ..\Lin\inc\lin_driver.h
 .\objects\lin_var.o: ..\Lin\inc\lin_phy.h
 .\objects\lin_var.o: D:\Keil_MDK535\ARM\ARMCC\Bin\..\include\stdint.h
@@ -19,11 +17,10 @@
 .\objects\lin_var.o: ..\Driver\inc\lcm32f039_adc.h
 .\objects\lin_var.o: ..\Platform\inc\bl_board.h
 .\objects\lin_var.o: ..\Config\bl_protocol.h
-.\objects\lin_var.o: ..\Config\bl_dbg_3d.h
-.\objects\lin_var.o: ..\Platform\inc\bl_system.h
-.\objects\lin_var.o: ..\Platform\inc\bl_timer.h
+.\objects\lin_var.o: ..\Config\bl_role.h
 .\objects\lin_var.o: ..\Tp\inc\tp_var.h
 .\objects\lin_var.o: ..\Tp\inc\tp_core.h
 .\objects\lin_var.o: ..\Lin\inc\lin_fifo.h
+.\objects\lin_var.o: ..\Driver\inc\lcm32f039_dma.h
 .\objects\lin_var.o: ..\Iap\inc\iap_core.h
 .\objects\lin_var.o: D:\Keil_MDK535\ARM\ARMCC\Bin\..\include\string.h

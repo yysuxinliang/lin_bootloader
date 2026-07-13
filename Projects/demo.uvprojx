@@ -404,11 +404,6 @@
               <FilePath>..\Platform\src\bl_board.c</FilePath>
             </File>
             <File>
-              <FileName>bl_system.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>..\Platform\src\bl_system.c</FilePath>
-            </File>
-            <File>
               <FileName>bl_timer.c</FileName>
               <FileType>1</FileType>
               <FilePath>..\Platform\src\bl_timer.c</FilePath>
@@ -522,6 +517,21 @@
               <FileName>diag_did_data.c</FileName>
               <FileType>1</FileType>
               <FilePath>..\Diag\src\diag_did_data.c</FilePath>
+            </File>
+            <File>
+              <FileName>diag_clear_dtc.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\Diag\src\diag_clear_dtc.c</FilePath>
+            </File>
+            <File>
+              <FileName>diag_comm_control.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\Diag\src\diag_comm_control.c</FilePath>
+            </File>
+            <File>
+              <FileName>diag_dtc_setting.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\Diag\src\diag_dtc_setting.c</FilePath>
             </File>
             <File>
               <FileName>sec_algo.c</FileName>

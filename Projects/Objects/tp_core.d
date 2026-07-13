@@ -2,9 +2,4 @@
 .\objects\tp_core.o: ..\Tp\inc\tp_core.h
 .\objects\tp_core.o: D:\Keil_MDK535\ARM\ARMCC\Bin\..\include\stdint.h
 .\objects\tp_core.o: ..\Lin\inc\lin_fifo.h
-.\objects\tp_core.o: ..\Config\bl_build.h
-.\objects\tp_core.o: ..\Config\bl_role.h
-.\objects\tp_core.o: ..\Config\bl_dbg_3d.h
-.\objects\tp_core.o: ..\Platform\inc\bl_system.h
-.\objects\tp_core.o: ..\Platform\inc\bl_timer.h
 .\objects\tp_core.o: D:\Keil_MDK535\ARM\ARMCC\Bin\..\include\string.h

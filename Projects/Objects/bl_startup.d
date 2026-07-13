@@ -9,8 +9,6 @@
 .\objects\bl_startup.o: ..\Lin\inc\lin_fifo.h
 .\objects\bl_startup.o: ..\Diag\inc\diag_gen.h
 .\objects\bl_startup.o: ..\Lin\inc\lin_var.h
-.\objects\bl_startup.o: ..\Config\bl_build.h
-.\objects\bl_startup.o: ..\Config\bl_role.h
 .\objects\bl_startup.o: ..\Lin\inc\lin_driver.h
 .\objects\bl_startup.o: ..\Lin\inc\lin_phy.h
 .\objects\bl_startup.o: ..\Device\Include\lcm32f039.h

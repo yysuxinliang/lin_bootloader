@@ -4,6 +4,9 @@
 .\objects\diag_core.o: D:\Keil_MDK535\ARM\ARMCC\Bin\..\include\stdint.h
 .\objects\diag_core.o: ..\Lin\inc\lin_fifo.h
 .\objects\diag_core.o: ..\Diag\inc\diag_profile_app.h
+.\objects\diag_core.o: ..\Diag\inc\diag_clear_dtc.h
+.\objects\diag_core.o: ..\Diag\inc\diag_comm_control.h
+.\objects\diag_core.o: ..\Diag\inc\diag_dtc_setting.h
 .\objects\diag_core.o: ..\Diag\inc\diag_session.h
 .\objects\diag_core.o: ..\Config\bl_role.h
 .\objects\diag_core.o: ..\Diag\inc\diag_tester.h

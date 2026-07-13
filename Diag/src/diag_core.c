@@ -1,5 +1,8 @@
 #include "diag_core.h"
 #include "diag_profile_app.h"
+#include "diag_clear_dtc.h"
+#include "diag_comm_control.h"
+#include "diag_dtc_setting.h"
 #include "diag_session.h"
 #include "bl_role.h"
 #include "diag_tester.h"
@@ -43,6 +46,18 @@ void diag_core_sid_process(LIN_S_TL_PROCESSOR_STRU *psProcessor, uint8_t u8Sid, 
 
     case BL_DIAG_SID_TESTER_PRESENT:
       diag_tester_present(psProcessor, (uint8_t *)pvData, u32Length);
+      break;
+
+    case BL_DIAG_SID_CLEAR_DTC:
+      diag_clear_dtc(psProcessor, (uint8_t *)pvData, u32Length);
+      break;
+
+    case BL_DIAG_SID_COMM_CONTROL:
+      diag_communication_control(psProcessor, (uint8_t *)pvData, u32Length);
+      break;
+
+    case BL_DIAG_SID_CONTROL_DTC:
+      diag_control_dtc_setting(psProcessor, (uint8_t *)pvData, u32Length);
       break;
 
     case BL_DIAG_SID_SECURITY_ACCESS:

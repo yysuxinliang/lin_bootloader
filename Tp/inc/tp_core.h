@@ -105,6 +105,7 @@ typedef struct LIN_S_TL_PROCESSOR_STRU_
 } LIN_S_TL_PROCESSOR_STRU;
 
 void     tp_init(LIN_S_TL_PROCESSOR_STRU *psProcessor, uint8_t u8Nad, LIN_S_TL_BUFFER_STRU *psBuffer);
+void     tp_transport_reset(LIN_S_TL_PROCESSOR_STRU *psProcessor);
 void     tp_recv_rx_data(LIN_S_TL_PROCESSOR_STRU *psProcessor, const void *pvData, uint32_t u32Size);
 uint32_t tp_xmit_tx_data(LIN_S_TL_PROCESSOR_STRU *psProcessor, void *pvData, uint32_t u32Size);
 uint8_t  tp_request_process(LIN_S_TL_PROCESSOR_STRU *psProcessor);

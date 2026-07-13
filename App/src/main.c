@@ -1,8 +1,6 @@
 #include "bl_startup.h"
 #include "bl_scheduler.h"
-#include "bl_system.h"
 #include "bl_boot.h"
-#include "bl_build.h"
 #include "lin_var.h"
 #include "lin_driver.h"
 #include "lcm32f039_dma.h"
@@ -23,10 +21,6 @@ void DMAC_CH0_Handler(void)
 
 int main(void)
 {
-#if BL_DEBUG_PRINT
-  bl_dbg_uart_init();
-#endif
-
   /* Check magic / jump App before heavy init (magic @ 0x20001FFC must stay intact). */
   if (bl_boot_try_run_app() != 0u)
   {

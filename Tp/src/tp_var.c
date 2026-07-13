@@ -1,6 +1,5 @@
 #include "tp_var.h"
 #include "bl_protocol.h"
-#include "bl_build.h"
 
 static uint8_t s_u8TpRxBuffer[LIN_TL_FRAME_DATA_LENGTH];
 static uint8_t s_u8TpTxFifoPool[512];
@@ -30,19 +29,14 @@ LIN_S_TL_PROCESSOR_STRU *tp_var_get_processor(void)
   return &s_sTpProcessor;
 }
 
+void tp_var_flush_tx(void)
+{
+  s_sTpTxFifo.u32Read  = 0u;
+  s_sTpTxFifo.u32Write = 0u;
+  tp_transport_reset(&s_sTpProcessor);
+}
+
 uint8_t tp_var_tx_fifo_empty(void)
 {
   return (s_sTpTxFifo.u32Read == s_sTpTxFifo.u32Write) ? 1u : 0u;
 }
-
-#if BL_DEBUG_3D_FIFO && BL_DEBUG_PRINT
-uint8_t tp_var_debug_pdu_active(void)
-{
-  return s_sTpProcessor.u8IsPDUPacket;
-}
-
-uint8_t tp_var_debug_pdu_seq(void)
-{
-  return s_sTpProcessor.u8PDUFrameIndex;
-}
-#endif

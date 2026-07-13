@@ -1,11 +1,8 @@
 .\objects\main.o: ..\App\src\main.c
 .\objects\main.o: ..\App\inc\bl_startup.h
 .\objects\main.o: ..\App\inc\bl_scheduler.h
-.\objects\main.o: ..\Platform\inc\bl_system.h
-.\objects\main.o: D:\Keil_MDK535\ARM\ARMCC\Bin\..\include\stdint.h
 .\objects\main.o: ..\Platform\inc\bl_boot.h
-.\objects\main.o: ..\Config\bl_build.h
-.\objects\main.o: ..\Config\bl_role.h
+.\objects\main.o: D:\Keil_MDK535\ARM\ARMCC\Bin\..\include\stdint.h
 .\objects\main.o: ..\Lin\inc\lin_var.h
 .\objects\main.o: ..\Lin\inc\lin_driver.h
 .\objects\main.o: ..\Lin\inc\lin_phy.h

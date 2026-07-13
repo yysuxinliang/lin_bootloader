@@ -14,6 +14,8 @@ static uint32_t           s_u32Erase78WaitMs;
 
 #define IAP_ERASE_78_TX_TIMEOUT_MS  2000u
 
+static void iap_clear_pending(void);
+
 void iap_init(void)
 {
   s_eIapPending    = IAP_PENDING_NONE;
@@ -29,6 +31,18 @@ uint8_t iap_is_busy(void)
   if (bl_flash_get_state() == BL_FLASH_BUSY_PROGRAM)
     return 1u;
   return 0u;
+}
+
+void iap_reset_if_idle(void)
+{
+  BL_E_FLASH_STATE_ENUM eState;
+
+  eState = bl_flash_get_state();
+  if ((eState == BL_FLASH_BUSY_ERASE) || (eState == BL_FLASH_BUSY_PROGRAM))
+    return;
+
+  s_u8XferBlockSeq = 0u;
+  iap_clear_pending();
 }
 
 static void iap_clear_pending(void)
