@@ -2,7 +2,7 @@
 #include "diag_var.h"
 #include "diag_timer.h"
 #include "diag_security.h"
-#include "diag_did_data.h"
+#include "diag_did.h"
 #include "bl_diag_cfg.h"
 
 void diag_init(void)

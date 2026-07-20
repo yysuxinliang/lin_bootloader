@@ -5,6 +5,8 @@
 .\objects\diag_download.o: ..\Lin\inc\lin_fifo.h
 .\objects\diag_download.o: ..\Diag\inc\diag_gen.h
 .\objects\diag_download.o: ..\Diag\inc\diag_timer.h
+.\objects\diag_download.o: ..\Diag\inc\diag_did.h
+.\objects\diag_download.o: ..\Config\bl_role.h
 .\objects\diag_download.o: ..\Iap\inc\iap_core.h
 .\objects\diag_download.o: ..\Platform\inc\bl_flash.h
 .\objects\diag_download.o: ..\Platform\inc\bl_crc.h

@@ -6,5 +6,6 @@
 .\objects\diag_gen.o: ..\Diag\inc\diag_var.h
 .\objects\diag_gen.o: ..\Diag\inc\diag_timer.h
 .\objects\diag_gen.o: ..\Diag\inc\diag_security.h
-.\objects\diag_gen.o: ..\Diag\inc\diag_did_data.h
+.\objects\diag_gen.o: ..\Diag\inc\diag_did.h
+.\objects\diag_gen.o: ..\Config\bl_role.h
 .\objects\diag_gen.o: ..\Config\bl_diag_cfg.h

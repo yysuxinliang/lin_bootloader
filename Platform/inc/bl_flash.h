@@ -32,6 +32,8 @@ uint8_t  bl_flash_read(uint32_t u32Addr, uint8_t *pu8Data, uint32_t u32Len);
 
 uint8_t  bl_flash_is_app_addr(uint32_t u32Addr, uint32_t u32Len);
 
+uint8_t  bl_flash_is_did_nvm_addr(uint32_t u32Addr, uint32_t u32Len);
+
 uint8_t  bl_flash_erase_app_start(void);
 uint8_t  bl_flash_program_start(uint32_t u32Addr, const uint8_t *pu8Data, uint32_t u32Len);
 

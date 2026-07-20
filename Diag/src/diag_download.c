@@ -1,6 +1,7 @@
 #include "diag_download.h"
 #include "diag_gen.h"
 #include "diag_timer.h"
+#include "diag_did.h"
 #include "iap_core.h"
 #include "bl_flash.h"
 #include "bl_crc.h"
@@ -73,6 +74,7 @@ uint8_t diag_download_crc_verify(uint32_t u32Expected)
   if (bl_flash_set_app_valid(1u) != 0u)
     return 0u;
 
+  diag_did_on_verify_success();
   diag_download_reset_all();
   return 1u;
 }

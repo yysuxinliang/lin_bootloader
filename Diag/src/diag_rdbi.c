@@ -10,7 +10,7 @@
 
 #include "diag_rdbi.h"
 #include "diag_gen.h"
-#include "diag_did_data.h"
+#include "diag_did.h"
 #include "diag_timer.h"
 #include "bl_diag_cfg.h"
 

@@ -669,8 +669,8 @@
       <tvExp>0</tvExp>
       <tvExpOptDlg>0</tvExpOptDlg>
       <bDave2>0</bDave2>
-      <PathWithFileName>..\Diag\src\diag_did_data.c</PathWithFileName>
-      <FilenameWithoutPath>diag_did_data.c</FilenameWithoutPath>
+      <PathWithFileName>..\Diag\src\diag_did.c</PathWithFileName>
+      <FilenameWithoutPath>diag_did.c</FilenameWithoutPath>
       <RteFlg>0</RteFlg>
       <bShared>0</bShared>
     </File>

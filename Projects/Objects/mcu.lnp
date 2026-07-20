@@ -25,7 +25,7 @@
 ".\objects\diag_security.o"
 ".\objects\diag_rdbi.o"
 ".\objects\diag_wdbi.o"
-".\objects\diag_did_data.o"
+".\objects\diag_did.o"
 ".\objects\diag_clear_dtc.o"
 ".\objects\diag_comm_control.o"
 ".\objects\diag_dtc_setting.o"

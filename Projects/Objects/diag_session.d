@@ -27,3 +27,4 @@
 .\objects\diag_session.o: ..\Driver\inc\lcm32f039_uart.h
 .\objects\diag_session.o: ..\Driver\inc\lcm32f039_gpio.h
 .\objects\diag_session.o: ..\Driver\inc\lcm32f039_adc.h
+.\objects\diag_session.o: ..\Diag\inc\diag_did.h

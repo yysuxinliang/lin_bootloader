@@ -8,7 +8,13 @@ uint8_t  bl_boot_check_app_valid(void);
 void     bl_boot_jump_app(void);
 void     bl_boot_reset_system(void);
 
-/** After stay-in-boot: programming session if App DFU magic was seen; clear magic. */
+/** 1 if Boot stayed because App DFU magic was set (10 02 path). */
+uint8_t  bl_boot_came_from_app(void);
+
+/**
+ * After stay-in-boot (call after LIN/TP init):
+ * set programming session, queue final 50 02 for next 3D poll, clear DFU magic.
+ */
 void     bl_boot_on_stay(void);
 
 #endif /* BL_BOOT_H */

@@ -1,12 +1,20 @@
 /**
- * @file diag_did_data.h
- * @brief SGMW DID RAM storage (Phase1: defaults in RAM, no NVM)
+ * @file diag_did.h
+ * @brief DID RAM mirror + Flash NVM (page 117 @ 0x0800EA00).
+ *
+ * Shared by Boot and App:
+ *   - diag_did_init() / diag_did_read()
+ *
+ * Boot only (BL_IS_BOOT):
+ *   - diag_did_write() via UDS 0x2E
+ *   - F0F1 / F0F3 auto update + Flash persist
  */
 
-#ifndef DIAG_DID_DATA_H
-#define DIAG_DID_DATA_H
+#ifndef DIAG_DID_H
+#define DIAG_DID_H
 
 #include <stdint.h>
+#include "bl_role.h"
 
 #define DIAG_DID_F180_LEN   12u
 #define DIAG_DID_F184_LEN   19u
@@ -40,9 +48,16 @@
 #define DIAG_DID_ID_F0F1    0xF0F1u
 #define DIAG_DID_ID_F0F3    0xF0F3u
 
+#define DIAG_DID_NVM_MAGIC  0x44494430u  /* "DID0" */
+
 void     diag_did_init(void);
 uint8_t  diag_did_read(uint16_t u16Did, uint8_t *pu8Buf, uint8_t *pu8Len);
-uint8_t  diag_did_write(uint16_t u16Did, const uint8_t *pu8Buf, uint8_t u8Len);
 uint8_t  diag_did_is_writable(uint16_t u16Did);
 
-#endif /* DIAG_DID_DATA_H */
+#if BL_IS_BOOT()
+uint8_t  diag_did_write(uint16_t u16Did, const uint8_t *pu8Buf, uint8_t u8Len);
+void     diag_did_inc_prog_attempt(void);
+void     diag_did_on_verify_success(void);
+#endif
+
+#endif /* DIAG_DID_H */

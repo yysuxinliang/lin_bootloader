@@ -514,9 +514,9 @@
               <FilePath>..\Diag\src\diag_wdbi.c</FilePath>
             </File>
             <File>
-              <FileName>diag_did_data.c</FileName>
+              <FileName>diag_did.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\Diag\src\diag_did_data.c</FilePath>
+              <FilePath>..\Diag\src\diag_did.c</FilePath>
             </File>
             <File>
               <FileName>diag_clear_dtc.c</FileName>

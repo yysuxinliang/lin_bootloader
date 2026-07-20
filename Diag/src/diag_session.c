@@ -10,6 +10,7 @@
 #include "tp_var.h"
 #include "tp_core.h"
 #include "lin_var.h"
+#include "diag_did.h"
 
 #if BL_IS_BOOT()
 static void diag_session_boot_prep_clear(void)
@@ -51,6 +52,9 @@ void diag_session_control(LIN_S_TL_PROCESSOR_STRU *psProcessor, uint8_t *pu8Data
       diag_var_set_session(DIAG_SESSION_PROGRAMMING);
       diag_security_lock();
       diag_timer_refresh_s3();
+#if BL_IS_BOOT()
+      diag_did_inc_prog_attempt();
+#endif
       if ((u8SubFunc & 0x80u) == 0u)
         diag_send_session_positive(psProcessor, BL_DIAG_SUBFUNC_PROG_SESSION);
       break;

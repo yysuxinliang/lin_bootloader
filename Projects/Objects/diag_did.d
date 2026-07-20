@@ -1,0 +1,10 @@
+.\objects\diag_did.o: ..\Diag\src\diag_did.c
+.\objects\diag_did.o: ..\Diag\inc\diag_did.h
+.\objects\diag_did.o: D:\Keil_MDK535\ARM\ARMCC\Bin\..\include\stdint.h
+.\objects\diag_did.o: ..\Config\bl_role.h
+.\objects\diag_did.o: ..\Config\bl_did_nvm_cfg.h
+.\objects\diag_did.o: ..\Config\bl_memory.h
+.\objects\diag_did.o: ..\Platform\inc\bl_crc.h
+.\objects\diag_did.o: ..\Diag\inc\diag_var.h
+.\objects\diag_did.o: D:\Keil_MDK535\ARM\ARMCC\Bin\..\include\string.h
+.\objects\diag_did.o: ..\Platform\inc\bl_flash.h

@@ -70,9 +70,36 @@ uint8_t bl_flash_is_app_addr(uint32_t u32Addr, uint32_t u32Len)
   u32End = u32Addr + u32Len - 1u;
   if (u32Addr < BL_APP_START)
     return 0u;
-  if (u32End >= BL_APP_VALID_ADDR)
+  /* App ends at BL_APP_END; calib/DID/key/DTC/Valid are not downloadable */
+  if (u32End >= BL_APP_END)
     return 0u;
   return 1u;
+}
+
+uint8_t bl_flash_is_did_nvm_addr(uint32_t u32Addr, uint32_t u32Len)
+{
+  uint32_t u32End;
+  uint32_t u32NvmEnd;
+
+  if (u32Len == 0u)
+    return 0u;
+
+  u32NvmEnd = BL_DID_NVM_PAGE_ADDR + BL_FLASH_PAGE_SIZE - 1u;
+  u32End    = u32Addr + u32Len - 1u;
+  if (u32Addr < BL_DID_NVM_PAGE_ADDR)
+    return 0u;
+  if (u32End > u32NvmEnd)
+    return 0u;
+  return 1u;
+}
+
+static uint8_t bl_flash_is_program_addr(uint32_t u32Addr, uint32_t u32Len)
+{
+  if (bl_flash_is_app_addr(u32Addr, u32Len) != 0u)
+    return 1u;
+  if (bl_flash_is_did_nvm_addr(u32Addr, u32Len) != 0u)
+    return 1u;
+  return 0u;
 }
 
 uint8_t bl_flash_erase_page(uint32_t u32PageAddr)
@@ -81,7 +108,8 @@ uint8_t bl_flash_erase_page(uint32_t u32PageAddr)
 
   if (!bl_flash_is_page_aligned(u32PageAddr))
     return 5u;
-  if (!bl_flash_is_app_addr(u32PageAddr, 1u))
+  if ((bl_flash_is_app_addr(u32PageAddr, 1u) == 0u) &&
+      (bl_flash_is_did_nvm_addr(u32PageAddr, 1u) == 0u))
     return 6u;
 
   /* Keep IRQ enabled during FLASH_WaitForLastOperation so LIN 3D can respond. */
@@ -114,7 +142,7 @@ uint8_t bl_flash_program(uint32_t u32Addr, const uint8_t *pu8Data, uint32_t u32L
 
   if ((pu8Data == 0) || (u32Len == 0u))
     return 7u;
-  if (!bl_flash_is_app_addr(u32Addr, u32Len))
+  if (bl_flash_is_program_addr(u32Addr, u32Len) == 0u)
     return 6u;
   if ((u32Addr & 0x01u) != 0u)
     return 8u;

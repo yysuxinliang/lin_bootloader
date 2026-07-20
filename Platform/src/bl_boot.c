@@ -1,9 +1,13 @@
 #include "bl_boot.h"
 #include "bl_memory.h"
 #include "bl_flash.h"
+#include "bl_diag_cfg.h"
 #include "diag_var.h"
 #include "diag_timer.h"
 #include "diag_security.h"
+#include "diag_did.h"
+#include "diag_gen.h"
+#include "tp_var.h"
 #include "lcm32f039.h"
 #include <string.h>
 
@@ -94,15 +98,34 @@ uint8_t bl_boot_try_run_app(void)
   return 1u;
 }
 
+uint8_t bl_boot_came_from_app(void)
+{
+  return s_u8DfuEntryFromApp;
+}
+
 void bl_boot_on_stay(void)
 {
+  LIN_S_TL_PROCESSOR_STRU *psTp;
+
   if (s_u8DfuEntryFromApp == 0u)
     return;
 
+  /*
+   * App already replied 7F 10 78 then reset with DFU magic.
+   * Queue final 50 02 FIRST so the next 3D poll gets it.
+   * Do NOT put Flash work (F0F1) before this — erase can take
+   * tens of ms and the host will see empty 3D (all 0xFF).
+   */
   diag_var_set_session(DIAG_SESSION_PROGRAMMING);
   diag_security_lock();
   diag_timer_refresh_s3();
+
+  psTp = tp_var_get_processor();
+  if (psTp != 0)
+    diag_send_session_positive(psTp, BL_DIAG_SUBFUNC_PROG_SESSION);
+
   bl_boot_clear_dfu_magic();
+  diag_did_inc_prog_attempt();
 }
 
 void bl_boot_reset_system(void)
