@@ -1,8 +1,7 @@
-.\objects\bl_timer.o: ..\Platform\src\bl_timer.c
-.\objects\bl_timer.o: ..\Platform\inc\bl_timer.h
+.\objects\bl_timer.o: ..\LIN_Driver\Platform\bl_timer.c
+.\objects\bl_timer.o: ..\LIN_Driver\Platform\bl_timer.h
 .\objects\bl_timer.o: D:\Keil_MDK535\ARM\ARMCC\Bin\..\include\stdint.h
-.\objects\bl_timer.o: ..\Config\bl_build.h
-.\objects\bl_timer.o: ..\Config\bl_role.h
+.\objects\bl_timer.o: ..\LIN_Driver\Config\bl_cfg.h
 .\objects\bl_timer.o: ..\Device\Include\lcm32f039.h
 .\objects\bl_timer.o: ..\Device\Include\core_cm0.h
 .\objects\bl_timer.o: ..\Device\Include\core_cmInstr.h

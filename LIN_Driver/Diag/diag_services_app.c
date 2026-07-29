@@ -1,0 +1,245 @@
+/**
+ * @file diag_services_app.c
+ * @brief App UDS services 0x14 / 0x19 / 0x28 / 0x3E / 0x85
+ */
+
+#include "diag_services_app.h"
+#include "diag_runtime.h"
+#include "diag_cfg.h"
+#include "lin_app_if.h"
+
+#define DIAG_RDTI_STATUS_AVAIL_MASK      0xFFu
+#define DIAG_RDTI_DTC_FORMAT_ISO14229    0x00u
+
+/* ======================== 0x14 ClearDTC ======================== */
+
+void diag_clear_dtc(LIN_S_TL_PROCESSOR_STRU *psProcessor, uint8_t *pu8Data, uint32_t u32Length)
+{
+  if ((psProcessor == 0) || (pu8Data == 0) || (u32Length < 3u))
+  {
+    if (psProcessor != 0)
+      diag_send_nrc(psProcessor, BL_DIAG_SID_CLEAR_DTC, BL_DIAG_NRC_IMLOIF);
+    return;
+  }
+
+  if (!diag_var_is_default_session() && !diag_var_is_extended_session())
+  {
+    diag_send_nrc(psProcessor, BL_DIAG_SID_CLEAR_DTC, BL_DIAG_NRC_SNSIAS);
+    return;
+  }
+
+  (void)pu8Data;
+  lin_app_on_clear_dtc();
+  tp_response_process(psProcessor, BL_DIAG_RSID_CLEAR_DTC, 0, 0u);
+}
+
+/* ======================== 0x19 ReadDTCInformation ======================== */
+
+void diag_read_dtc_info(LIN_S_TL_PROCESSOR_STRU *psProcessor, uint8_t *pu8Data, uint32_t u32Length)
+{
+  uint8_t u8Sub;
+  uint8_t au8Resp[8];
+  uint8_t u8Len;
+
+  if ((psProcessor == 0) || (pu8Data == 0) || (u32Length < 1u))
+  {
+    if (psProcessor != 0)
+      diag_send_nrc(psProcessor, BL_DIAG_SID_READ_DTC_INFO, BL_DIAG_NRC_IMLOIF);
+    return;
+  }
+
+  if (!diag_var_is_default_session() && !diag_var_is_extended_session())
+  {
+    diag_send_nrc(psProcessor, BL_DIAG_SID_READ_DTC_INFO, BL_DIAG_NRC_SNSIAS);
+    return;
+  }
+
+  u8Sub = pu8Data[0];
+
+  switch (u8Sub)
+  {
+    case 0x01u:
+      if (u32Length < 2u)
+      {
+        diag_send_nrc(psProcessor, BL_DIAG_SID_READ_DTC_INFO, BL_DIAG_NRC_IMLOIF);
+        return;
+      }
+      lin_app_on_rdti_01(pu8Data[1]);
+      au8Resp[0] = 0x01u;
+      au8Resp[1] = DIAG_RDTI_STATUS_AVAIL_MASK;
+      au8Resp[2] = DIAG_RDTI_DTC_FORMAT_ISO14229;
+      au8Resp[3] = 0x00u;
+      au8Resp[4] = 0x00u;
+      u8Len = 5u;
+      break;
+
+    case 0x02u:
+      if (u32Length < 2u)
+      {
+        diag_send_nrc(psProcessor, BL_DIAG_SID_READ_DTC_INFO, BL_DIAG_NRC_IMLOIF);
+        return;
+      }
+      lin_app_on_rdti_02(pu8Data[1]);
+      au8Resp[0] = 0x02u;
+      au8Resp[1] = DIAG_RDTI_STATUS_AVAIL_MASK;
+      u8Len = 2u;
+      break;
+
+    case 0x04u:
+      if (u32Length < 5u)
+      {
+        diag_send_nrc(psProcessor, BL_DIAG_SID_READ_DTC_INFO, BL_DIAG_NRC_IMLOIF);
+        return;
+      }
+      lin_app_on_rdti_04(pu8Data[1], pu8Data[2], pu8Data[3], pu8Data[4]);
+      au8Resp[0] = 0x04u;
+      au8Resp[1] = pu8Data[1];
+      au8Resp[2] = pu8Data[2];
+      au8Resp[3] = pu8Data[3];
+      au8Resp[4] = pu8Data[4];
+      u8Len = 5u;
+      break;
+
+    case 0x06u:
+      if (u32Length < 5u)
+      {
+        diag_send_nrc(psProcessor, BL_DIAG_SID_READ_DTC_INFO, BL_DIAG_NRC_IMLOIF);
+        return;
+      }
+      lin_app_on_rdti_06(pu8Data[1], pu8Data[2], pu8Data[3], pu8Data[4]);
+      au8Resp[0] = 0x06u;
+      au8Resp[1] = pu8Data[1];
+      au8Resp[2] = pu8Data[2];
+      au8Resp[3] = pu8Data[3];
+      au8Resp[4] = pu8Data[4];
+      u8Len = 5u;
+      break;
+
+    case 0x0Au:
+      lin_app_on_rdti_0A();
+      au8Resp[0] = 0x0Au;
+      au8Resp[1] = DIAG_RDTI_STATUS_AVAIL_MASK;
+      u8Len = 2u;
+      break;
+
+    default:
+      diag_send_nrc(psProcessor, BL_DIAG_SID_READ_DTC_INFO, BL_DIAG_NRC_SFNS);
+      return;
+  }
+
+  tp_response_process(psProcessor, BL_DIAG_RSID_READ_DTC_INFO, au8Resp, u8Len);
+}
+
+/* ======================== 0x28 CommunicationControl ======================== */
+
+void diag_communication_control(LIN_S_TL_PROCESSOR_STRU *psProcessor, uint8_t *pu8Data, uint32_t u32Length)
+{
+  uint8_t u8SubFunc;
+  uint8_t u8Sf;
+  uint8_t u8Resp;
+
+  if ((psProcessor == 0) || (pu8Data == 0) || (u32Length < 2u))
+  {
+    if (psProcessor != 0)
+      diag_send_nrc(psProcessor, BL_DIAG_SID_COMM_CONTROL, BL_DIAG_NRC_IMLOIF);
+    return;
+  }
+
+  if (!diag_var_is_extended_session())
+  {
+    diag_send_nrc(psProcessor, BL_DIAG_SID_COMM_CONTROL, BL_DIAG_NRC_SNSIAS);
+    return;
+  }
+
+  u8SubFunc = pu8Data[0];
+  u8Sf      = (uint8_t)(u8SubFunc & 0x7Fu);
+
+  switch (u8Sf)
+  {
+    case 0x00u:
+      lin_app_on_comm_enable();
+      break;
+    case 0x03u:
+      lin_app_on_comm_disable();
+      break;
+    default:
+      diag_send_nrc(psProcessor, BL_DIAG_SID_COMM_CONTROL, BL_DIAG_NRC_SFNS);
+      return;
+  }
+
+  if ((u8SubFunc & 0x80u) != 0u)
+    return;
+
+  u8Resp = u8Sf;
+  tp_response_process(psProcessor, BL_DIAG_RSID_COMM_CONTROL, &u8Resp, 1u);
+}
+
+/* ======================== 0x3E TesterPresent ======================== */
+
+void diag_tester_present(LIN_S_TL_PROCESSOR_STRU *psProcessor, uint8_t *pu8Data, uint32_t u32Length)
+{
+  uint8_t u8SubFunc;
+  uint8_t u8Resp;
+
+  if ((psProcessor == 0) || (pu8Data == 0) || (u32Length != 1u))
+  {
+    if (psProcessor != 0)
+      diag_send_nrc(psProcessor, BL_DIAG_SID_TESTER_PRESENT, BL_DIAG_NRC_IMLOIF);
+    return;
+  }
+
+  u8SubFunc = pu8Data[0];
+
+  if ((u8SubFunc & 0x7Fu) != 0x00u)
+  {
+    diag_send_nrc(psProcessor, BL_DIAG_SID_TESTER_PRESENT, BL_DIAG_NRC_SFNS);
+    return;
+  }
+
+  diag_timer_refresh_s3();
+
+  if ((u8SubFunc & 0x80u) != 0u)
+    return;
+
+  u8Resp = 0x00u;
+  tp_response_process(psProcessor, BL_DIAG_RSID_TESTER_PRESENT, &u8Resp, 1u);
+}
+
+/* ======================== 0x85 ControlDTCSetting ======================== */
+
+void diag_control_dtc_setting(LIN_S_TL_PROCESSOR_STRU *psProcessor, uint8_t *pu8Data, uint32_t u32Length)
+{
+  uint8_t u8SubFunc;
+  uint8_t u8Sf;
+  uint8_t u8Resp;
+
+  if ((psProcessor == 0) || (pu8Data == 0) || (u32Length < 1u))
+  {
+    if (psProcessor != 0)
+      diag_send_nrc(psProcessor, BL_DIAG_SID_CONTROL_DTC, BL_DIAG_NRC_IMLOIF);
+    return;
+  }
+
+  if (!diag_var_is_extended_session())
+  {
+    diag_send_nrc(psProcessor, BL_DIAG_SID_CONTROL_DTC, BL_DIAG_NRC_SNSIAS);
+    return;
+  }
+
+  u8SubFunc = pu8Data[0];
+  u8Sf      = (uint8_t)(u8SubFunc & 0x7Fu);
+
+  if ((u8Sf != 0x01u) && (u8Sf != 0x02u))
+  {
+    diag_send_nrc(psProcessor, BL_DIAG_SID_CONTROL_DTC, BL_DIAG_NRC_SFNS);
+    return;
+  }
+
+  lin_app_on_dtc_setting(u8Sf);
+
+  if ((u8SubFunc & 0x80u) != 0u)
+    return;
+
+  u8Resp = u8Sf;
+  tp_response_process(psProcessor, BL_DIAG_RSID_CONTROL_DTC, &u8Resp, 1u);
+}

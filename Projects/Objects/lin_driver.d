@@ -1,6 +1,6 @@
-.\objects\lin_driver.o: ..\Lin\src\lin_driver.c
-.\objects\lin_driver.o: ..\Lin\inc\lin_driver.h
-.\objects\lin_driver.o: ..\Lin\inc\lin_phy.h
+.\objects\lin_driver.o: ..\LIN_Driver\Lin\lin_driver.c
+.\objects\lin_driver.o: ..\LIN_Driver\Lin\lin_driver.h
+.\objects\lin_driver.o: ..\LIN_Driver\Lin\lin_phy.h
 .\objects\lin_driver.o: D:\Keil_MDK535\ARM\ARMCC\Bin\..\include\stdint.h
 .\objects\lin_driver.o: ..\Device\Include\lcm32f039.h
 .\objects\lin_driver.o: ..\Device\Include\core_cm0.h

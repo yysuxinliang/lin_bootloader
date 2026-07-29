@@ -3,7 +3,7 @@
 #include "bl_timer.h"
 #include "bl_flash.h"
 #include "iap_core.h"
-#include "diag_gen.h"
+#include "diag_runtime.h"
 #include "lin_var.h"
 
 void bl_startup_init(void)

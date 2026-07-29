@@ -1,6 +1,6 @@
 #include "bl_scheduler.h"
 #include "lin_var.h"
-#include "diag_timer.h"
+#include "diag_runtime.h"
 #include "diag_reset.h"
 #include "bl_flash.h"
 #include "iap_core.h"

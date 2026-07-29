@@ -1,0 +1,10 @@
+.\objects\diag_did_uds.o: ..\LIN_Driver\Diag\diag_did_uds.c
+.\objects\diag_did_uds.o: ..\LIN_Driver\Diag\diag_did_uds.h
+.\objects\diag_did_uds.o: ..\LIN_Driver\Tp\tp_core.h
+.\objects\diag_did_uds.o: D:\Keil_MDK535\ARM\ARMCC\Bin\..\include\stdint.h
+.\objects\diag_did_uds.o: ..\LIN_Driver\Lin\lin_fifo.h
+.\objects\diag_did_uds.o: ..\LIN_Driver\Diag\diag_runtime.h
+.\objects\diag_did_uds.o: ..\LIN_Driver\Diag\diag_did.h
+.\objects\diag_did_uds.o: ..\LIN_Driver\Config\bl_cfg.h
+.\objects\diag_did_uds.o: ..\LIN_Driver\Diag\diag_security.h
+.\objects\diag_did_uds.o: ..\LIN_Driver\Config\diag_cfg.h

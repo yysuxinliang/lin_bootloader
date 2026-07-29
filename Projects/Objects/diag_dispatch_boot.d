@@ -1,0 +1,17 @@
+.\objects\diag_dispatch_boot.o: ..\LIN_Driver\Diag\diag_dispatch_boot.c
+.\objects\diag_dispatch_boot.o: ..\LIN_Driver\Diag\diag_dispatch_boot.h
+.\objects\diag_dispatch_boot.o: ..\LIN_Driver\Tp\tp_core.h
+.\objects\diag_dispatch_boot.o: D:\Keil_MDK535\ARM\ARMCC\Bin\..\include\stdint.h
+.\objects\diag_dispatch_boot.o: ..\LIN_Driver\Lin\lin_fifo.h
+.\objects\diag_dispatch_boot.o: ..\LIN_Driver\Diag\diag_sid_gates.h
+.\objects\diag_dispatch_boot.o: ..\LIN_Driver\Diag\diag_dispatch_app.h
+.\objects\diag_dispatch_boot.o: ..\LIN_Driver\Diag\diag_services_app.h
+.\objects\diag_dispatch_boot.o: ..\LIN_Driver\Diag\diag_did_uds.h
+.\objects\diag_dispatch_boot.o: ..\LIN_Driver\Diag\diag_session.h
+.\objects\diag_dispatch_boot.o: ..\LIN_Driver\Config\bl_cfg.h
+.\objects\diag_dispatch_boot.o: ..\LIN_Driver\Diag\diag_routine.h
+.\objects\diag_dispatch_boot.o: ..\LIN_Driver\Diag\diag_download.h
+.\objects\diag_dispatch_boot.o: ..\LIN_Driver\Diag\diag_reset.h
+.\objects\diag_dispatch_boot.o: ..\LIN_Driver\Diag\diag_security.h
+.\objects\diag_dispatch_boot.o: ..\LIN_Driver\Diag\diag_runtime.h
+.\objects\diag_dispatch_boot.o: ..\LIN_Driver\Config\diag_cfg.h

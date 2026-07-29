@@ -1,11 +1,13 @@
 .\objects\main.o: ..\App\src\main.c
 .\objects\main.o: ..\App\inc\bl_startup.h
 .\objects\main.o: ..\App\inc\bl_scheduler.h
-.\objects\main.o: ..\Platform\inc\bl_boot.h
+.\objects\main.o: ..\LIN_Driver\Platform\bl_boot.h
 .\objects\main.o: D:\Keil_MDK535\ARM\ARMCC\Bin\..\include\stdint.h
-.\objects\main.o: ..\Lin\inc\lin_var.h
-.\objects\main.o: ..\Lin\inc\lin_driver.h
-.\objects\main.o: ..\Lin\inc\lin_phy.h
+.\objects\main.o: ..\LIN_Driver\Config\bl_cfg.h
+.\objects\main.o: ..\LIN_Driver\Platform\bl_system.h
+.\objects\main.o: ..\LIN_Driver\Lin\lin_var.h
+.\objects\main.o: ..\LIN_Driver\Lin\lin_driver.h
+.\objects\main.o: ..\LIN_Driver\Lin\lin_phy.h
 .\objects\main.o: ..\Device\Include\lcm32f039.h
 .\objects\main.o: ..\Device\Include\core_cm0.h
 .\objects\main.o: ..\Device\Include\core_cmInstr.h

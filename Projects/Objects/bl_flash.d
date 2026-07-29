@@ -1,7 +1,7 @@
-.\objects\bl_flash.o: ..\Platform\src\bl_flash.c
-.\objects\bl_flash.o: ..\Platform\inc\bl_flash.h
+.\objects\bl_flash.o: ..\LIN_Driver\Platform\bl_flash.c
+.\objects\bl_flash.o: ..\LIN_Driver\Platform\bl_flash.h
 .\objects\bl_flash.o: D:\Keil_MDK535\ARM\ARMCC\Bin\..\include\stdint.h
-.\objects\bl_flash.o: ..\Config\bl_memory.h
+.\objects\bl_flash.o: ..\LIN_Driver\Config\ecu_memory.h
 .\objects\bl_flash.o: ..\Driver\inc\lcm32f039_flash.h
 .\objects\bl_flash.o: ..\Device\Include\LCM32F039.h
 .\objects\bl_flash.o: ..\Device\Include\core_cm0.h

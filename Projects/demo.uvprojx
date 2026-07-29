@@ -301,7 +301,7 @@
               <OCR_RVCT9>
                 <Type>0</Type>
                 <StartAddress>0x20000000</StartAddress>
-                <Size>0x2000</Size>
+                <Size>0x1ffc</Size>
               </OCR_RVCT9>
               <OCR_RVCT10>
                 <Type>0</Type>
@@ -339,7 +339,7 @@
               <MiscControls></MiscControls>
               <Define></Define>
               <Undefine></Undefine>
-              <IncludePath>..\Device\Include;..\Driver\inc;..\Config;..\App\inc;..\Platform\inc;..\Lin\inc;..\Tp\inc;..\Diag\inc;..\Iap\inc;..\Sec\inc</IncludePath>
+              <IncludePath>..\Device\Include;..\Driver\inc;..\App\inc;..\LIN_Driver\Config;..\LIN_Driver\AppIf;..\LIN_Driver\Platform;..\LIN_Driver\Lin;..\LIN_Driver\Tp;..\LIN_Driver\Diag;..\LIN_Driver\Iap;..\LIN_Driver\Sec</IncludePath>
             </VariousControls>
           </Cads>
           <Aads>
@@ -401,152 +401,132 @@
             <File>
               <FileName>bl_board.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\Platform\src\bl_board.c</FilePath>
+              <FilePath>..\LIN_Driver\Platform\bl_board.c</FilePath>
             </File>
             <File>
               <FileName>bl_timer.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\Platform\src\bl_timer.c</FilePath>
+              <FilePath>..\LIN_Driver\Platform\bl_timer.c</FilePath>
             </File>
             <File>
               <FileName>bl_flash.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\Platform\src\bl_flash.c</FilePath>
+              <FilePath>..\LIN_Driver\Platform\bl_flash.c</FilePath>
             </File>
             <File>
               <FileName>bl_crc.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\Platform\src\bl_crc.c</FilePath>
+              <FilePath>..\LIN_Driver\Platform\bl_crc.c</FilePath>
             </File>
             <File>
               <FileName>bl_boot.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\Platform\src\bl_boot.c</FilePath>
+              <FilePath>..\LIN_Driver\Platform\bl_boot.c</FilePath>
+            </File>
+            <File>
+              <FileName>bl_system.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\LIN_Driver\Platform\bl_system.c</FilePath>
             </File>
             <File>
               <FileName>lin_phy.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\Lin\src\lin_phy.c</FilePath>
+              <FilePath>..\LIN_Driver\Lin\lin_phy.c</FilePath>
             </File>
             <File>
               <FileName>lin_driver.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\Lin\src\lin_driver.c</FilePath>
+              <FilePath>..\LIN_Driver\Lin\lin_driver.c</FilePath>
             </File>
             <File>
               <FileName>lin_var.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\Lin\src\lin_var.c</FilePath>
+              <FilePath>..\LIN_Driver\Lin\lin_var.c</FilePath>
             </File>
             <File>
               <FileName>lin_fifo.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\Lin\src\lin_fifo.c</FilePath>
+              <FilePath>..\LIN_Driver\Lin\lin_fifo.c</FilePath>
             </File>
             <File>
               <FileName>tp_core.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\Tp\src\tp_core.c</FilePath>
+              <FilePath>..\LIN_Driver\Tp\tp_core.c</FilePath>
             </File>
             <File>
               <FileName>tp_var.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\Tp\src\tp_var.c</FilePath>
+              <FilePath>..\LIN_Driver\Tp\tp_var.c</FilePath>
             </File>
             <File>
-              <FileName>diag_core.c</FileName>
+              <FileName>diag_dispatch_boot.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\Diag\src\diag_core.c</FilePath>
+              <FilePath>..\LIN_Driver\Diag\diag_dispatch_boot.c</FilePath>
             </File>
             <File>
               <FileName>diag_session.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\Diag\src\diag_session.c</FilePath>
+              <FilePath>..\LIN_Driver\Diag\diag_session.c</FilePath>
             </File>
             <File>
-              <FileName>diag_var.c</FileName>
+              <FileName>diag_runtime.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\Diag\src\diag_var.c</FilePath>
+              <FilePath>..\LIN_Driver\Diag\diag_runtime.c</FilePath>
             </File>
             <File>
-              <FileName>diag_gen.c</FileName>
+              <FileName>diag_services_app.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\Diag\src\diag_gen.c</FilePath>
+              <FilePath>..\LIN_Driver\Diag\diag_services_app.c</FilePath>
             </File>
             <File>
-              <FileName>diag_tester.c</FileName>
+              <FileName>diag_did_uds.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\Diag\src\diag_tester.c</FilePath>
-            </File>
-            <File>
-              <FileName>diag_timer.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>..\Diag\src\diag_timer.c</FilePath>
+              <FilePath>..\LIN_Driver\Diag\diag_did_uds.c</FilePath>
             </File>
             <File>
               <FileName>diag_routine.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\Diag\src\diag_routine.c</FilePath>
+              <FilePath>..\LIN_Driver\Diag\diag_routine.c</FilePath>
             </File>
             <File>
               <FileName>diag_download.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\Diag\src\diag_download.c</FilePath>
+              <FilePath>..\LIN_Driver\Diag\diag_download.c</FilePath>
             </File>
             <File>
               <FileName>diag_reset.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\Diag\src\diag_reset.c</FilePath>
+              <FilePath>..\LIN_Driver\Diag\diag_reset.c</FilePath>
             </File>
             <File>
               <FileName>diag_security.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\Diag\src\diag_security.c</FilePath>
-            </File>
-            <File>
-              <FileName>diag_rdbi.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>..\Diag\src\diag_rdbi.c</FilePath>
-            </File>
-            <File>
-              <FileName>diag_wdbi.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>..\Diag\src\diag_wdbi.c</FilePath>
+              <FilePath>..\LIN_Driver\Diag\diag_security.c</FilePath>
             </File>
             <File>
               <FileName>diag_did.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\Diag\src\diag_did.c</FilePath>
-            </File>
-            <File>
-              <FileName>diag_clear_dtc.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>..\Diag\src\diag_clear_dtc.c</FilePath>
-            </File>
-            <File>
-              <FileName>diag_comm_control.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>..\Diag\src\diag_comm_control.c</FilePath>
-            </File>
-            <File>
-              <FileName>diag_dtc_setting.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>..\Diag\src\diag_dtc_setting.c</FilePath>
+              <FilePath>..\LIN_Driver\Diag\diag_did.c</FilePath>
             </File>
             <File>
               <FileName>sec_algo.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\Sec\src\sec_algo.c</FilePath>
+              <FilePath>..\LIN_Driver\Sec\sec_algo.c</FilePath>
             </File>
             <File>
               <FileName>aes.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\Sec\src\aes.c</FilePath>
+              <FilePath>..\LIN_Driver\Sec\aes.c</FilePath>
             </File>
             <File>
               <FileName>iap_core.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\Iap\src\iap_core.c</FilePath>
+              <FilePath>..\LIN_Driver\Iap\iap_core.c</FilePath>
+            </File>
+            <File>
+              <FileName>lin_app_if.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\LIN_Driver\AppIf\lin_app_if.c</FilePath>
             </File>
           </Files>
         </Group>
