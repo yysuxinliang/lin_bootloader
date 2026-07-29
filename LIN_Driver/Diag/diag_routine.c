@@ -5,7 +5,7 @@
  * Flash path (Programming + Level3):
  *   FF01 deps (stub OK) → FF00 erase → 34/36/37 → DFFF CRC → DD02 sign (stub OK)
  * Extended:
- *   0201 programming conditions (stub OK)
+ *   0203 programming conditions (stub OK; App + Boot)
  */
 
 #include "diag_routine.h"

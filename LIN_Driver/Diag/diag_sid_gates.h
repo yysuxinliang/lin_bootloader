@@ -23,7 +23,7 @@
  * | 0x27 | SecurityAccess    | Extended sess                     | Programming sess                  | dispatch app/boot  |
  * | 0x28 | CommControl       | Ext (in handler)                  | (handler)                         | diag_services_app  |
  * | 0x2E | WriteDataById     | Ext + Phys + Level1               | Prog + Phys + Level3              | did_uds / boot     |
- * | 0x31 | RoutineControl    | SNS                               | per-RID in diag_routine           | boot only          |
+ * | 0x31 | RoutineControl    | 0203 Ext/Prog (in handler)        | per-RID in diag_routine           | diag_routine       |
  * | 0x34 | RequestDownload   | SNS                               | Prog + Phys + Level3              | boot only          |
  * | 0x36 | TransferData      | SNS                               | Prog + Phys                       | boot only          |
  * | 0x37 | TransferExit      | SNS                               | Prog + Phys                       | boot only          |

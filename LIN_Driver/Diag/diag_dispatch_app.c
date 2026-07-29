@@ -16,6 +16,7 @@
 #include "diag_session.h"
 #include "diag_services_app.h"
 #include "diag_did_uds.h"
+#include "diag_routine.h"
 #include "diag_reset.h"
 #include "diag_runtime.h"
 #include "diag_security.h"
@@ -75,6 +76,11 @@ void diag_dispatch_app_process(LIN_S_TL_PROCESSOR_STRU *psProcessor,
 
     case BL_DIAG_SID_TESTER_PRESENT:
       diag_tester_present(psProcessor, (uint8_t *)pvData, u32Length);
+      break;
+
+    case BL_DIAG_SID_ROUTINE_CONTROL:
+      /* App: 0203 prog-cond only; other RIDs → ROOR inside diag_routine. */
+      diag_routine_control(psProcessor, (uint8_t *)pvData, u32Length);
       break;
 
     default:

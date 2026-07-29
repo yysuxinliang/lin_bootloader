@@ -91,7 +91,7 @@ void diag_dispatch_boot_process(LIN_S_TL_PROCESSOR_STRU *psProcessor,
       break;
 
     case BL_DIAG_SID_ROUTINE_CONTROL:
-      /* Per-RID session/security inside diag_routine (0201 Ext; flash RIDs Prog+L3). */
+      /* Per-RID session/security inside diag_routine (0203 Ext; flash RIDs Prog+L3). */
       diag_routine_control(psProcessor, (uint8_t *)pvData, u32Length);
       break;
 
