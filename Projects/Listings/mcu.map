@@ -250,12 +250,12 @@ Section Cross References
     diag_session.o(i.diag_session_control) refers to diag_runtime.o(i.diag_send_nrc) for diag_send_nrc
     diag_session.o(i.diag_session_control) refers to diag_runtime.o(i.diag_var_set_session) for diag_var_set_session
     diag_session.o(i.diag_session_control) refers to diag_security.o(i.diag_security_lock) for diag_security_lock
-    diag_session.o(i.diag_session_control) refers to lin_app_if.o(i.lin_app_on_session_default) for lin_app_on_session_default
+    diag_session.o(i.diag_session_control) refers to lin_app_if.o(i.lin_app_on_10_01_default_session) for lin_app_on_10_01_default_session
     diag_session.o(i.diag_session_control) refers to diag_session.o(i.diag_session_boot_prep_clear) for diag_session_boot_prep_clear
     diag_session.o(i.diag_session_control) refers to diag_runtime.o(i.diag_timer_refresh_s3) for diag_timer_refresh_s3
-    diag_session.o(i.diag_session_control) refers to lin_app_if.o(i.lin_app_on_session_programming) for lin_app_on_session_programming
+    diag_session.o(i.diag_session_control) refers to lin_app_if.o(i.lin_app_on_10_02_programming_session) for lin_app_on_10_02_programming_session
     diag_session.o(i.diag_session_control) refers to diag_runtime.o(i.diag_send_session_positive) for diag_send_session_positive
-    diag_session.o(i.diag_session_control) refers to lin_app_if.o(i.lin_app_on_session_extended) for lin_app_on_session_extended
+    diag_session.o(i.diag_session_control) refers to lin_app_if.o(i.lin_app_on_10_03_extended_session) for lin_app_on_10_03_extended_session
     diag_runtime.o(i.diag_init) refers to diag_runtime.o(i.diag_timer_init) for diag_timer_init
     diag_runtime.o(i.diag_init) refers to diag_security.o(i.diag_security_init) for diag_security_init
     diag_runtime.o(i.diag_init) refers to diag_did.o(i.diag_did_init) for diag_did_init
@@ -285,27 +285,27 @@ Section Cross References
     diag_runtime.o(i.diag_var_set_session) refers to diag_runtime.o(.data) for .data
     diag_services_app.o(i.diag_clear_dtc) refers to diag_runtime.o(i.diag_var_is_default_session) for diag_var_is_default_session
     diag_services_app.o(i.diag_clear_dtc) refers to diag_runtime.o(i.diag_var_is_extended_session) for diag_var_is_extended_session
-    diag_services_app.o(i.diag_clear_dtc) refers to lin_app_if.o(i.lin_app_on_clear_dtc) for lin_app_on_clear_dtc
+    diag_services_app.o(i.diag_clear_dtc) refers to lin_app_if.o(i.lin_app_on_14_clear_diagnostic_info) for lin_app_on_14_clear_diagnostic_info
     diag_services_app.o(i.diag_clear_dtc) refers to tp_core.o(i.tp_response_process) for tp_response_process
     diag_services_app.o(i.diag_clear_dtc) refers to diag_runtime.o(i.diag_send_nrc) for diag_send_nrc
     diag_services_app.o(i.diag_communication_control) refers to diag_runtime.o(i.diag_var_is_extended_session) for diag_var_is_extended_session
     diag_services_app.o(i.diag_communication_control) refers to diag_runtime.o(i.diag_send_nrc) for diag_send_nrc
-    diag_services_app.o(i.diag_communication_control) refers to lin_app_if.o(i.lin_app_on_comm_enable) for lin_app_on_comm_enable
-    diag_services_app.o(i.diag_communication_control) refers to lin_app_if.o(i.lin_app_on_comm_disable) for lin_app_on_comm_disable
+    diag_services_app.o(i.diag_communication_control) refers to lin_app_if.o(i.lin_app_on_28_00_enable_rx_tx) for lin_app_on_28_00_enable_rx_tx
+    diag_services_app.o(i.diag_communication_control) refers to lin_app_if.o(i.lin_app_on_28_03_disable_rx_tx) for lin_app_on_28_03_disable_rx_tx
     diag_services_app.o(i.diag_communication_control) refers to tp_core.o(i.tp_response_process) for tp_response_process
     diag_services_app.o(i.diag_control_dtc_setting) refers to diag_runtime.o(i.diag_var_is_extended_session) for diag_var_is_extended_session
     diag_services_app.o(i.diag_control_dtc_setting) refers to diag_runtime.o(i.diag_send_nrc) for diag_send_nrc
-    diag_services_app.o(i.diag_control_dtc_setting) refers to lin_app_if.o(i.lin_app_on_dtc_setting) for lin_app_on_dtc_setting
+    diag_services_app.o(i.diag_control_dtc_setting) refers to lin_app_if.o(i.lin_app_on_85_control_dtc_setting) for lin_app_on_85_control_dtc_setting
     diag_services_app.o(i.diag_control_dtc_setting) refers to tp_core.o(i.tp_response_process) for tp_response_process
     diag_services_app.o(i.diag_read_dtc_info) refers to diag_runtime.o(i.diag_var_is_default_session) for diag_var_is_default_session
     diag_services_app.o(i.diag_read_dtc_info) refers to diag_runtime.o(i.diag_var_is_extended_session) for diag_var_is_extended_session
-    diag_services_app.o(i.diag_read_dtc_info) refers to lin_app_if.o(i.lin_app_on_rdti_01) for lin_app_on_rdti_01
+    diag_services_app.o(i.diag_read_dtc_info) refers to lin_app_if.o(i.lin_app_on_19_01_number_of_dtc_by_status_mask) for lin_app_on_19_01_number_of_dtc_by_status_mask
     diag_services_app.o(i.diag_read_dtc_info) refers to diag_runtime.o(i.diag_send_nrc) for diag_send_nrc
-    diag_services_app.o(i.diag_read_dtc_info) refers to lin_app_if.o(i.lin_app_on_rdti_02) for lin_app_on_rdti_02
-    diag_services_app.o(i.diag_read_dtc_info) refers to lin_app_if.o(i.lin_app_on_rdti_04) for lin_app_on_rdti_04
+    diag_services_app.o(i.diag_read_dtc_info) refers to lin_app_if.o(i.lin_app_on_19_02_dtc_by_status_mask) for lin_app_on_19_02_dtc_by_status_mask
+    diag_services_app.o(i.diag_read_dtc_info) refers to lin_app_if.o(i.lin_app_on_19_04_snapshot_record_by_dtc) for lin_app_on_19_04_snapshot_record_by_dtc
+    diag_services_app.o(i.diag_read_dtc_info) refers to lin_app_if.o(i.lin_app_on_19_06_extended_data_by_dtc) for lin_app_on_19_06_extended_data_by_dtc
+    diag_services_app.o(i.diag_read_dtc_info) refers to lin_app_if.o(i.lin_app_on_19_0A_supported_dtc) for lin_app_on_19_0A_supported_dtc
     diag_services_app.o(i.diag_read_dtc_info) refers to tp_core.o(i.tp_response_process) for tp_response_process
-    diag_services_app.o(i.diag_read_dtc_info) refers to lin_app_if.o(i.lin_app_on_rdti_06) for lin_app_on_rdti_06
-    diag_services_app.o(i.diag_read_dtc_info) refers to lin_app_if.o(i.lin_app_on_rdti_0A) for lin_app_on_rdti_0A
     diag_services_app.o(i.diag_tester_present) refers to diag_runtime.o(i.diag_send_nrc) for diag_send_nrc
     diag_services_app.o(i.diag_tester_present) refers to diag_runtime.o(i.diag_timer_refresh_s3) for diag_timer_refresh_s3
     diag_services_app.o(i.diag_tester_present) refers to tp_core.o(i.tp_response_process) for tp_response_process
@@ -319,7 +319,6 @@ Section Cross References
     diag_did_uds.o(i.diag_write_data_by_id) refers to tp_core.o(i.tp_response_process) for tp_response_process
     diag_routine.o(i.diag_routine_control) refers to diag_runtime.o(i.diag_timer_refresh_s3) for diag_timer_refresh_s3
     diag_routine.o(i.diag_routine_control) refers to diag_runtime.o(i.diag_var_is_extended_session) for diag_var_is_extended_session
-    diag_routine.o(i.diag_routine_control) refers to diag_runtime.o(i.diag_var_is_programming_session) for diag_var_is_programming_session
     diag_routine.o(i.diag_routine_control) refers to diag_runtime.o(i.diag_send_nrc) for diag_send_nrc
     diag_routine.o(i.diag_routine_control) refers to diag_routine.o(i.diag_routine_require_prog_l3_phys) for diag_routine_require_prog_l3_phys
     diag_routine.o(i.diag_routine_control) refers to iap_core.o(i.iap_is_busy) for iap_is_busy
@@ -363,15 +362,17 @@ Section Cross References
     diag_download.o(i.diag_transfer_exit) refers to tp_core.o(i.tp_response_process) for tp_response_process
     diag_download.o(i.diag_transfer_exit) refers to diag_runtime.o(i.diag_send_nrc) for diag_send_nrc
     diag_download.o(i.diag_transfer_exit) refers to diag_download.o(.bss) for .bss
+    diag_reset.o(i.diag_dfu_arm_reset) refers to bl_timer.o(i.bl_timer_get_ms) for bl_timer_get_ms
+    diag_reset.o(i.diag_dfu_arm_reset) refers to diag_reset.o(.data) for .data
+    diag_reset.o(i.diag_dfu_schedule_programming) refers to diag_reset.o(i.diag_dfu_arm_reset) for diag_dfu_arm_reset
     diag_reset.o(i.diag_ecu_reset) refers to diag_runtime.o(i.diag_send_nrc) for diag_send_nrc
     diag_reset.o(i.diag_ecu_reset) refers to diag_runtime.o(i.diag_timer_refresh_s3) for diag_timer_refresh_s3
     diag_reset.o(i.diag_ecu_reset) refers to tp_core.o(i.tp_response_process) for tp_response_process
-    diag_reset.o(i.diag_ecu_reset) refers to lin_app_if.o(i.lin_app_on_ecu_reset) for lin_app_on_ecu_reset
+    diag_reset.o(i.diag_ecu_reset) refers to lin_app_if.o(i.lin_app_on_11_01_hard_reset) for lin_app_on_11_01_hard_reset
     diag_reset.o(i.diag_ecu_reset) refers to bl_timer.o(i.bl_timer_get_ms) for bl_timer_get_ms
     diag_reset.o(i.diag_ecu_reset) refers to diag_reset.o(.data) for .data
     diag_reset.o(i.diag_reset_is_pending) refers to diag_reset.o(.data) for .data
-    diag_reset.o(i.diag_reset_schedule) refers to bl_timer.o(i.bl_timer_get_ms) for bl_timer_get_ms
-    diag_reset.o(i.diag_reset_schedule) refers to diag_reset.o(.data) for .data
+    diag_reset.o(i.diag_reset_schedule) refers to diag_reset.o(i.diag_dfu_arm_reset) for diag_dfu_arm_reset
     diag_reset.o(i.diag_reset_task) refers to bl_timer.o(i.bl_timer_get_ms) for bl_timer_get_ms
     diag_reset.o(i.diag_reset_task) refers to tp_var.o(i.tp_var_get_processor) for tp_var_get_processor
     diag_reset.o(i.diag_reset_task) refers to bl_boot.o(i.bl_boot_reset_system) for bl_boot_reset_system
@@ -1109,19 +1110,24 @@ Removing Unused input sections from the image.
     Removing diag_runtime.o(.rev16_text), (4 bytes).
     Removing diag_runtime.o(.revsh_text), (4 bytes).
     Removing diag_runtime.o(i.diag_var_init), (12 bytes).
-    Removing diag_services_app.o(i.diag_read_dtc_info), (222 bytes).
+    Removing diag_services_app.o(i.diag_read_dtc_info), (266 bytes).
     Removing diag_download.o(i.diag_download_get_bytes_written), (12 bytes).
     Removing diag_download.o(i.diag_download_is_active), (12 bytes).
+    Removing diag_reset.o(i.diag_dfu_arm_reset), (20 bytes).
+    Removing diag_reset.o(i.diag_dfu_schedule_programming), (8 bytes).
     Removing diag_reset.o(i.diag_reset_is_pending), (12 bytes).
-    Removing diag_reset.o(i.diag_reset_schedule), (20 bytes).
+    Removing diag_reset.o(i.diag_reset_schedule), (8 bytes).
     Removing diag_security.o(i.diag_security_is_unlocked), (16 bytes).
     Removing diag_did.o(i.diag_did_is_writable), (14 bytes).
     Removing sec_algo.o(i.sec_algo_compute_key), (14 bytes).
-    Removing lin_app_if.o(i.lin_app_on_rdti_01), (2 bytes).
-    Removing lin_app_if.o(i.lin_app_on_rdti_02), (2 bytes).
-    Removing lin_app_if.o(i.lin_app_on_rdti_04), (2 bytes).
-    Removing lin_app_if.o(i.lin_app_on_rdti_06), (2 bytes).
-    Removing lin_app_if.o(i.lin_app_on_rdti_0A), (2 bytes).
+    Removing lin_app_if.o(i.lin_app_on_19_01_number_of_dtc_by_status_mask), (4 bytes).
+    Removing lin_app_if.o(i.lin_app_on_19_02_dtc_by_status_mask), (4 bytes).
+    Removing lin_app_if.o(i.lin_app_on_19_04_snapshot_record_by_dtc), (4 bytes).
+    Removing lin_app_if.o(i.lin_app_on_19_06_extended_data_by_dtc), (4 bytes).
+    Removing lin_app_if.o(i.lin_app_on_19_0A_supported_dtc), (4 bytes).
+    Removing lin_app_if.o(i.lin_app_on_22_f201_read), (4 bytes).
+    Removing lin_app_if.o(i.lin_app_on_2e_f201_is_writable), (4 bytes).
+    Removing lin_app_if.o(i.lin_app_on_2e_f201_write), (4 bytes).
     Removing lin_app_if.o(i.lin_app_signal_init), (2 bytes).
     Removing lcm32f039_acmp.o(.rev16_text), (4 bytes).
     Removing lcm32f039_acmp.o(.revsh_text), (4 bytes).
@@ -1662,7 +1668,7 @@ Removing Unused input sections from the image.
     Removing depilogue.o(.text), (190 bytes).
     Removing depilogue.o(i.__ARM_clz), (46 bytes).
 
-593 unused section(s) (total 25414 bytes) removed from the image.
+598 unused section(s) (total 25496 bytes) removed from the image.
 
 ==============================================================================
 
@@ -1975,120 +1981,120 @@ Image Symbol Table
     i.diag_request_download                  0x08002360   Section        0  diag_download.o(i.diag_request_download)
     i.diag_reset_task                        0x08002404   Section        0  diag_reset.o(i.diag_reset_task)
     i.diag_routine_control                   0x0800244c   Section        0  diag_routine.o(i.diag_routine_control)
-    i.diag_routine_pos                       0x08002598   Section        0  diag_routine.o(i.diag_routine_pos)
-    diag_routine_pos                         0x08002599   Thumb Code    28  diag_routine.o(i.diag_routine_pos)
-    i.diag_routine_require_prog_l3_phys      0x080025b4   Section        0  diag_routine.o(i.diag_routine_require_prog_l3_phys)
-    diag_routine_require_prog_l3_phys        0x080025b5   Thumb Code    58  diag_routine.o(i.diag_routine_require_prog_l3_phys)
-    i.diag_security_access                   0x080025ee   Section        0  diag_security.o(i.diag_security_access)
-    i.diag_security_handle_req_seed          0x08002674   Section        0  diag_security.o(i.diag_security_handle_req_seed)
-    diag_security_handle_req_seed            0x08002675   Thumb Code   126  diag_security.o(i.diag_security_handle_req_seed)
-    i.diag_security_handle_send_key          0x08002704   Section        0  diag_security.o(i.diag_security_handle_send_key)
-    diag_security_handle_send_key            0x08002705   Thumb Code   152  diag_security.o(i.diag_security_handle_send_key)
-    i.diag_security_init                     0x080027a4   Section        0  diag_security.o(i.diag_security_init)
-    i.diag_security_is_level_unlocked        0x080027b8   Section        0  diag_security.o(i.diag_security_is_level_unlocked)
-    i.diag_security_level_to_mask            0x080027d8   Section        0  diag_security.o(i.diag_security_level_to_mask)
-    diag_security_level_to_mask              0x080027d9   Thumb Code    16  diag_security.o(i.diag_security_level_to_mask)
-    i.diag_security_lock                     0x080027e8   Section        0  diag_security.o(i.diag_security_lock)
-    i.diag_send_nrc                          0x080027fc   Section        0  diag_runtime.o(i.diag_send_nrc)
-    i.diag_send_pending                      0x08002814   Section        0  diag_runtime.o(i.diag_send_pending)
-    i.diag_send_session_positive             0x0800281e   Section        0  diag_runtime.o(i.diag_send_session_positive)
-    i.diag_session_boot_prep_clear           0x0800283e   Section        0  diag_session.o(i.diag_session_boot_prep_clear)
-    diag_session_boot_prep_clear             0x0800283f   Thumb Code    28  diag_session.o(i.diag_session_boot_prep_clear)
-    i.diag_session_control                   0x0800285a   Section        0  diag_session.o(i.diag_session_control)
-    i.diag_tester_present                    0x08002924   Section        0  diag_services_app.o(i.diag_tester_present)
-    i.diag_timer_init                        0x08002968   Section        0  diag_runtime.o(i.diag_timer_init)
-    i.diag_timer_refresh_s3                  0x08002978   Section        0  diag_runtime.o(i.diag_timer_refresh_s3)
-    i.diag_timer_task                        0x0800299c   Section        0  diag_runtime.o(i.diag_timer_task)
-    i.diag_transfer_data                     0x080029e4   Section        0  diag_download.o(i.diag_transfer_data)
-    i.diag_transfer_exit                     0x08002aa4   Section        0  diag_download.o(i.diag_transfer_exit)
-    i.diag_var_get_session                   0x08002ae8   Section        0  diag_runtime.o(i.diag_var_get_session)
-    i.diag_var_is_default_session            0x08002af4   Section        0  diag_runtime.o(i.diag_var_is_default_session)
-    i.diag_var_is_extended_session           0x08002b04   Section        0  diag_runtime.o(i.diag_var_is_extended_session)
-    i.diag_var_is_programming_session        0x08002b18   Section        0  diag_runtime.o(i.diag_var_is_programming_session)
-    i.diag_var_set_session                   0x08002b2c   Section        0  diag_runtime.o(i.diag_var_set_session)
-    i.diag_write_data_by_id                  0x08002b38   Section        0  diag_did_uds.o(i.diag_write_data_by_id)
-    i.iap_clear_pending                      0x08002c38   Section        0  iap_core.o(i.iap_clear_pending)
-    iap_clear_pending                        0x08002c39   Thumb Code    14  iap_core.o(i.iap_clear_pending)
-    i.iap_erase_app_begin                    0x08002c4c   Section        0  iap_core.o(i.iap_erase_app_begin)
-    i.iap_init                               0x08002c78   Section        0  iap_core.o(i.iap_init)
-    i.iap_is_busy                            0x08002c88   Section        0  iap_core.o(i.iap_is_busy)
-    i.iap_program_block_begin                0x08002cb0   Section        0  iap_core.o(i.iap_program_block_begin)
-    i.iap_reset_if_idle                      0x08002cf4   Section        0  iap_core.o(i.iap_reset_if_idle)
-    i.iap_task                               0x08002d14   Section        0  iap_core.o(i.iap_task)
-    i.lin_app_on_clear_dtc                   0x08002dc4   Section        0  lin_app_if.o(i.lin_app_on_clear_dtc)
-    i.lin_app_on_comm_disable                0x08002dc6   Section        0  lin_app_if.o(i.lin_app_on_comm_disable)
-    i.lin_app_on_comm_enable                 0x08002dc8   Section        0  lin_app_if.o(i.lin_app_on_comm_enable)
-    i.lin_app_on_dtc_setting                 0x08002dca   Section        0  lin_app_if.o(i.lin_app_on_dtc_setting)
-    i.lin_app_on_ecu_reset                   0x08002dcc   Section        0  lin_app_if.o(i.lin_app_on_ecu_reset)
-    i.lin_app_on_session_default             0x08002dce   Section        0  lin_app_if.o(i.lin_app_on_session_default)
-    i.lin_app_on_session_extended            0x08002dd0   Section        0  lin_app_if.o(i.lin_app_on_session_extended)
-    i.lin_app_on_session_programming         0x08002dd2   Section        0  lin_app_if.o(i.lin_app_on_session_programming)
-    i.lin_var_get_slave_handle               0x08002dd4   Section        0  lin_var.o(i.lin_var_get_slave_handle)
-    i.lin_var_init                           0x08002ddc   Section        0  lin_var.o(i.lin_var_init)
-    i.lin_var_on_s3_timeout                  0x08002e34   Section        0  lin_var.o(i.lin_var_on_s3_timeout)
-    i.lin_var_poll                           0x08002e64   Section        0  lin_var.o(i.lin_var_poll)
-    i.lin_var_prime_tx3d_from_tp             0x08002e6c   Section        0  lin_var.o(i.lin_var_prime_tx3d_from_tp)
-    i.lin_var_process_rx                     0x08002e9c   Section        0  lin_var.o(i.lin_var_process_rx)
-    lin_var_process_rx                       0x08002e9d   Thumb Code    70  lin_var.o(i.lin_var_process_rx)
-    i.lin_var_recover                        0x08002eec   Section        0  lin_var.o(i.lin_var_recover)
-    i.lin_var_start                          0x08002ef4   Section        0  lin_var.o(i.lin_var_start)
-    i.lin_var_tx3d_cache                     0x08002f10   Section        0  lin_var.o(i.lin_var_tx3d_cache)
-    lin_var_tx3d_cache                       0x08002f11   Thumb Code    26  lin_var.o(i.lin_var_tx3d_cache)
-    i.lin_var_tx3d_on_xmit_ok                0x08002f30   Section        0  lin_var.o(i.lin_var_tx3d_on_xmit_ok)
-    lin_var_tx3d_on_xmit_ok                  0x08002f31   Thumb Code    14  lin_var.o(i.lin_var_tx3d_on_xmit_ok)
-    i.lin_var_xfer_complete                  0x08002f44   Section        0  lin_var.o(i.lin_var_xfer_complete)
-    lin_var_xfer_complete                    0x08002f45   Thumb Code   102  lin_var.o(i.lin_var_xfer_complete)
-    i.lin_var_xfer_start                     0x08002fb4   Section        0  lin_var.o(i.lin_var_xfer_start)
-    lin_var_xfer_start                       0x08002fb5   Thumb Code   188  lin_var.o(i.lin_var_xfer_start)
-    i.main                                   0x08003078   Section        0  main.o(i.main)
-    i.sec_algo_aes_cmac                      0x08003098   Section        0  sec_algo.o(i.sec_algo_aes_cmac)
-    sec_algo_aes_cmac                        0x08003099   Thumb Code   240  sec_algo.o(i.sec_algo_aes_cmac)
-    i.sec_algo_aes_encrypt                   0x08003188   Section        0  sec_algo.o(i.sec_algo_aes_encrypt)
-    sec_algo_aes_encrypt                     0x08003189   Thumb Code    42  sec_algo.o(i.sec_algo_aes_encrypt)
-    i.sec_algo_compute_key_level             0x080031b4   Section        0  sec_algo.o(i.sec_algo_compute_key_level)
-    i.sec_algo_generate_subkey               0x080031e8   Section        0  sec_algo.o(i.sec_algo_generate_subkey)
-    sec_algo_generate_subkey                 0x080031e9   Thumb Code    58  sec_algo.o(i.sec_algo_generate_subkey)
-    i.sec_algo_xor_block                     0x08003228   Section        0  sec_algo.o(i.sec_algo_xor_block)
-    sec_algo_xor_block                       0x08003229   Thumb Code    22  sec_algo.o(i.sec_algo_xor_block)
-    i.tp_init                                0x0800323e   Section        0  tp_core.o(i.tp_init)
-    i.tp_nad_is_valid                        0x08003262   Section        0  tp_core.o(i.tp_nad_is_valid)
-    i.tp_pdu_reset                           0x0800327c   Section        0  tp_core.o(i.tp_pdu_reset)
-    tp_pdu_reset                             0x0800327d   Thumb Code    12  tp_core.o(i.tp_pdu_reset)
-    i.tp_queue_tx_frame                      0x08003288   Section        0  tp_core.o(i.tp_queue_tx_frame)
-    tp_queue_tx_frame                        0x08003289   Thumb Code    16  tp_core.o(i.tp_queue_tx_frame)
-    i.tp_recv_rx_data                        0x08003298   Section        0  tp_core.o(i.tp_recv_rx_data)
-    i.tp_req_is_functional                   0x080032ac   Section        0  tp_core.o(i.tp_req_is_functional)
-    i.tp_request_cf                          0x080032be   Section        0  tp_core.o(i.tp_request_cf)
-    tp_request_cf                            0x080032bf   Thumb Code   136  tp_core.o(i.tp_request_cf)
-    i.tp_request_ff                          0x08003346   Section        0  tp_core.o(i.tp_request_ff)
-    tp_request_ff                            0x08003347   Thumb Code    90  tp_core.o(i.tp_request_ff)
-    i.tp_request_process                     0x080033a0   Section        0  tp_core.o(i.tp_request_process)
-    i.tp_response_process                    0x08003442   Section        0  tp_core.o(i.tp_response_process)
-    i.tp_service_id_process                  0x08003512   Section        0  diag_dispatch_boot.o(i.tp_service_id_process)
-    i.tp_transport_reset                     0x0800351a   Section        0  tp_core.o(i.tp_transport_reset)
-    i.tp_var_flush_tx                        0x08003528   Section        0  tp_var.o(i.tp_var_flush_tx)
-    i.tp_var_get_processor                   0x08003540   Section        0  tp_var.o(i.tp_var_get_processor)
-    i.tp_var_init                            0x08003548   Section        0  tp_var.o(i.tp_var_init)
-    i.tp_var_tx_fifo_empty                   0x08003560   Section        0  tp_var.o(i.tp_var_tx_fifo_empty)
-    i.tp_xmit_tx_data                        0x08003574   Section        0  tp_core.o(i.tp_xmit_tx_data)
-    .constdata                               0x08003584   Section     1024  bl_crc.o(.constdata)
-    s_au32Crc32Table                         0x08003584   Data        1024  bl_crc.o(.constdata)
-    .constdata                               0x08003984   Section      152  diag_did.o(.constdata)
-    s_au8DefaultF1B2                         0x08003984   Data           4  diag_did.o(.constdata)
-    s_au8FactoryF1CB                         0x08003988   Data           4  diag_did.o(.constdata)
-    s_au8DefaultF0F1                         0x0800398c   Data           4  diag_did.o(.constdata)
-    s_au8DefaultF0F3                         0x08003990   Data           4  diag_did.o(.constdata)
-    s_au8FactoryF193                         0x08003994   Data           5  diag_did.o(.constdata)
-    s_au8BuildF195                           0x08003999   Data           5  diag_did.o(.constdata)
-    s_astDidTable                            0x080039a0   Data         112  diag_did.o(.constdata)
-    s_au8FactoryF180                         0x08003a10   Data          12  diag_did.o(.constdata)
-    .constdata                               0x08003a1c   Section       48  sec_algo.o(.constdata)
-    SEC_ALGO_SECRET_L1                       0x08003a1c   Data          16  sec_algo.o(.constdata)
-    SEC_ALGO_SECRET_L3                       0x08003a2c   Data          16  sec_algo.o(.constdata)
-    s_au8Rb                                  0x08003a3c   Data          16  sec_algo.o(.constdata)
-    .constdata                               0x08003a4c   Section      267  aes.o(.constdata)
-    s_au8Sbox                                0x08003a4c   Data         256  aes.o(.constdata)
-    s_au8Rcon                                0x08003b4c   Data          11  aes.o(.constdata)
+    i.diag_routine_pos                       0x08002590   Section        0  diag_routine.o(i.diag_routine_pos)
+    diag_routine_pos                         0x08002591   Thumb Code    28  diag_routine.o(i.diag_routine_pos)
+    i.diag_routine_require_prog_l3_phys      0x080025ac   Section        0  diag_routine.o(i.diag_routine_require_prog_l3_phys)
+    diag_routine_require_prog_l3_phys        0x080025ad   Thumb Code    58  diag_routine.o(i.diag_routine_require_prog_l3_phys)
+    i.diag_security_access                   0x080025e6   Section        0  diag_security.o(i.diag_security_access)
+    i.diag_security_handle_req_seed          0x0800266c   Section        0  diag_security.o(i.diag_security_handle_req_seed)
+    diag_security_handle_req_seed            0x0800266d   Thumb Code   126  diag_security.o(i.diag_security_handle_req_seed)
+    i.diag_security_handle_send_key          0x080026fc   Section        0  diag_security.o(i.diag_security_handle_send_key)
+    diag_security_handle_send_key            0x080026fd   Thumb Code   152  diag_security.o(i.diag_security_handle_send_key)
+    i.diag_security_init                     0x0800279c   Section        0  diag_security.o(i.diag_security_init)
+    i.diag_security_is_level_unlocked        0x080027b0   Section        0  diag_security.o(i.diag_security_is_level_unlocked)
+    i.diag_security_level_to_mask            0x080027d0   Section        0  diag_security.o(i.diag_security_level_to_mask)
+    diag_security_level_to_mask              0x080027d1   Thumb Code    16  diag_security.o(i.diag_security_level_to_mask)
+    i.diag_security_lock                     0x080027e0   Section        0  diag_security.o(i.diag_security_lock)
+    i.diag_send_nrc                          0x080027f4   Section        0  diag_runtime.o(i.diag_send_nrc)
+    i.diag_send_pending                      0x0800280c   Section        0  diag_runtime.o(i.diag_send_pending)
+    i.diag_send_session_positive             0x08002816   Section        0  diag_runtime.o(i.diag_send_session_positive)
+    i.diag_session_boot_prep_clear           0x08002836   Section        0  diag_session.o(i.diag_session_boot_prep_clear)
+    diag_session_boot_prep_clear             0x08002837   Thumb Code    28  diag_session.o(i.diag_session_boot_prep_clear)
+    i.diag_session_control                   0x08002852   Section        0  diag_session.o(i.diag_session_control)
+    i.diag_tester_present                    0x0800291c   Section        0  diag_services_app.o(i.diag_tester_present)
+    i.diag_timer_init                        0x08002960   Section        0  diag_runtime.o(i.diag_timer_init)
+    i.diag_timer_refresh_s3                  0x08002970   Section        0  diag_runtime.o(i.diag_timer_refresh_s3)
+    i.diag_timer_task                        0x08002994   Section        0  diag_runtime.o(i.diag_timer_task)
+    i.diag_transfer_data                     0x080029dc   Section        0  diag_download.o(i.diag_transfer_data)
+    i.diag_transfer_exit                     0x08002a9c   Section        0  diag_download.o(i.diag_transfer_exit)
+    i.diag_var_get_session                   0x08002ae0   Section        0  diag_runtime.o(i.diag_var_get_session)
+    i.diag_var_is_default_session            0x08002aec   Section        0  diag_runtime.o(i.diag_var_is_default_session)
+    i.diag_var_is_extended_session           0x08002afc   Section        0  diag_runtime.o(i.diag_var_is_extended_session)
+    i.diag_var_is_programming_session        0x08002b10   Section        0  diag_runtime.o(i.diag_var_is_programming_session)
+    i.diag_var_set_session                   0x08002b24   Section        0  diag_runtime.o(i.diag_var_set_session)
+    i.diag_write_data_by_id                  0x08002b30   Section        0  diag_did_uds.o(i.diag_write_data_by_id)
+    i.iap_clear_pending                      0x08002c30   Section        0  iap_core.o(i.iap_clear_pending)
+    iap_clear_pending                        0x08002c31   Thumb Code    14  iap_core.o(i.iap_clear_pending)
+    i.iap_erase_app_begin                    0x08002c44   Section        0  iap_core.o(i.iap_erase_app_begin)
+    i.iap_init                               0x08002c70   Section        0  iap_core.o(i.iap_init)
+    i.iap_is_busy                            0x08002c80   Section        0  iap_core.o(i.iap_is_busy)
+    i.iap_program_block_begin                0x08002ca8   Section        0  iap_core.o(i.iap_program_block_begin)
+    i.iap_reset_if_idle                      0x08002cec   Section        0  iap_core.o(i.iap_reset_if_idle)
+    i.iap_task                               0x08002d0c   Section        0  iap_core.o(i.iap_task)
+    i.lin_app_on_10_01_default_session       0x08002dbc   Section        0  lin_app_if.o(i.lin_app_on_10_01_default_session)
+    i.lin_app_on_10_02_programming_session   0x08002dbe   Section        0  lin_app_if.o(i.lin_app_on_10_02_programming_session)
+    i.lin_app_on_10_03_extended_session      0x08002dc0   Section        0  lin_app_if.o(i.lin_app_on_10_03_extended_session)
+    i.lin_app_on_11_01_hard_reset            0x08002dc2   Section        0  lin_app_if.o(i.lin_app_on_11_01_hard_reset)
+    i.lin_app_on_14_clear_diagnostic_info    0x08002dc4   Section        0  lin_app_if.o(i.lin_app_on_14_clear_diagnostic_info)
+    i.lin_app_on_28_00_enable_rx_tx          0x08002dc6   Section        0  lin_app_if.o(i.lin_app_on_28_00_enable_rx_tx)
+    i.lin_app_on_28_03_disable_rx_tx         0x08002dc8   Section        0  lin_app_if.o(i.lin_app_on_28_03_disable_rx_tx)
+    i.lin_app_on_85_control_dtc_setting      0x08002dca   Section        0  lin_app_if.o(i.lin_app_on_85_control_dtc_setting)
+    i.lin_var_get_slave_handle               0x08002dcc   Section        0  lin_var.o(i.lin_var_get_slave_handle)
+    i.lin_var_init                           0x08002dd4   Section        0  lin_var.o(i.lin_var_init)
+    i.lin_var_on_s3_timeout                  0x08002e2c   Section        0  lin_var.o(i.lin_var_on_s3_timeout)
+    i.lin_var_poll                           0x08002e5c   Section        0  lin_var.o(i.lin_var_poll)
+    i.lin_var_prime_tx3d_from_tp             0x08002e64   Section        0  lin_var.o(i.lin_var_prime_tx3d_from_tp)
+    i.lin_var_process_rx                     0x08002e94   Section        0  lin_var.o(i.lin_var_process_rx)
+    lin_var_process_rx                       0x08002e95   Thumb Code    70  lin_var.o(i.lin_var_process_rx)
+    i.lin_var_recover                        0x08002ee4   Section        0  lin_var.o(i.lin_var_recover)
+    i.lin_var_start                          0x08002eec   Section        0  lin_var.o(i.lin_var_start)
+    i.lin_var_tx3d_cache                     0x08002f08   Section        0  lin_var.o(i.lin_var_tx3d_cache)
+    lin_var_tx3d_cache                       0x08002f09   Thumb Code    26  lin_var.o(i.lin_var_tx3d_cache)
+    i.lin_var_tx3d_on_xmit_ok                0x08002f28   Section        0  lin_var.o(i.lin_var_tx3d_on_xmit_ok)
+    lin_var_tx3d_on_xmit_ok                  0x08002f29   Thumb Code    14  lin_var.o(i.lin_var_tx3d_on_xmit_ok)
+    i.lin_var_xfer_complete                  0x08002f3c   Section        0  lin_var.o(i.lin_var_xfer_complete)
+    lin_var_xfer_complete                    0x08002f3d   Thumb Code   102  lin_var.o(i.lin_var_xfer_complete)
+    i.lin_var_xfer_start                     0x08002fac   Section        0  lin_var.o(i.lin_var_xfer_start)
+    lin_var_xfer_start                       0x08002fad   Thumb Code   188  lin_var.o(i.lin_var_xfer_start)
+    i.main                                   0x08003070   Section        0  main.o(i.main)
+    i.sec_algo_aes_cmac                      0x08003090   Section        0  sec_algo.o(i.sec_algo_aes_cmac)
+    sec_algo_aes_cmac                        0x08003091   Thumb Code   240  sec_algo.o(i.sec_algo_aes_cmac)
+    i.sec_algo_aes_encrypt                   0x08003180   Section        0  sec_algo.o(i.sec_algo_aes_encrypt)
+    sec_algo_aes_encrypt                     0x08003181   Thumb Code    42  sec_algo.o(i.sec_algo_aes_encrypt)
+    i.sec_algo_compute_key_level             0x080031ac   Section        0  sec_algo.o(i.sec_algo_compute_key_level)
+    i.sec_algo_generate_subkey               0x080031e0   Section        0  sec_algo.o(i.sec_algo_generate_subkey)
+    sec_algo_generate_subkey                 0x080031e1   Thumb Code    58  sec_algo.o(i.sec_algo_generate_subkey)
+    i.sec_algo_xor_block                     0x08003220   Section        0  sec_algo.o(i.sec_algo_xor_block)
+    sec_algo_xor_block                       0x08003221   Thumb Code    22  sec_algo.o(i.sec_algo_xor_block)
+    i.tp_init                                0x08003236   Section        0  tp_core.o(i.tp_init)
+    i.tp_nad_is_valid                        0x0800325a   Section        0  tp_core.o(i.tp_nad_is_valid)
+    i.tp_pdu_reset                           0x08003274   Section        0  tp_core.o(i.tp_pdu_reset)
+    tp_pdu_reset                             0x08003275   Thumb Code    12  tp_core.o(i.tp_pdu_reset)
+    i.tp_queue_tx_frame                      0x08003280   Section        0  tp_core.o(i.tp_queue_tx_frame)
+    tp_queue_tx_frame                        0x08003281   Thumb Code    16  tp_core.o(i.tp_queue_tx_frame)
+    i.tp_recv_rx_data                        0x08003290   Section        0  tp_core.o(i.tp_recv_rx_data)
+    i.tp_req_is_functional                   0x080032a4   Section        0  tp_core.o(i.tp_req_is_functional)
+    i.tp_request_cf                          0x080032b6   Section        0  tp_core.o(i.tp_request_cf)
+    tp_request_cf                            0x080032b7   Thumb Code   136  tp_core.o(i.tp_request_cf)
+    i.tp_request_ff                          0x0800333e   Section        0  tp_core.o(i.tp_request_ff)
+    tp_request_ff                            0x0800333f   Thumb Code    90  tp_core.o(i.tp_request_ff)
+    i.tp_request_process                     0x08003398   Section        0  tp_core.o(i.tp_request_process)
+    i.tp_response_process                    0x0800343a   Section        0  tp_core.o(i.tp_response_process)
+    i.tp_service_id_process                  0x0800350a   Section        0  diag_dispatch_boot.o(i.tp_service_id_process)
+    i.tp_transport_reset                     0x08003512   Section        0  tp_core.o(i.tp_transport_reset)
+    i.tp_var_flush_tx                        0x08003520   Section        0  tp_var.o(i.tp_var_flush_tx)
+    i.tp_var_get_processor                   0x08003538   Section        0  tp_var.o(i.tp_var_get_processor)
+    i.tp_var_init                            0x08003540   Section        0  tp_var.o(i.tp_var_init)
+    i.tp_var_tx_fifo_empty                   0x08003558   Section        0  tp_var.o(i.tp_var_tx_fifo_empty)
+    i.tp_xmit_tx_data                        0x0800356c   Section        0  tp_core.o(i.tp_xmit_tx_data)
+    .constdata                               0x0800357c   Section     1024  bl_crc.o(.constdata)
+    s_au32Crc32Table                         0x0800357c   Data        1024  bl_crc.o(.constdata)
+    .constdata                               0x0800397c   Section      152  diag_did.o(.constdata)
+    s_au8DefaultF1B2                         0x0800397c   Data           4  diag_did.o(.constdata)
+    s_au8FactoryF1CB                         0x08003980   Data           4  diag_did.o(.constdata)
+    s_au8DefaultF0F1                         0x08003984   Data           4  diag_did.o(.constdata)
+    s_au8DefaultF0F3                         0x08003988   Data           4  diag_did.o(.constdata)
+    s_au8FactoryF193                         0x0800398c   Data           5  diag_did.o(.constdata)
+    s_au8BuildF195                           0x08003991   Data           5  diag_did.o(.constdata)
+    s_astDidTable                            0x08003998   Data         112  diag_did.o(.constdata)
+    s_au8FactoryF180                         0x08003a08   Data          12  diag_did.o(.constdata)
+    .constdata                               0x08003a14   Section       48  sec_algo.o(.constdata)
+    SEC_ALGO_SECRET_L1                       0x08003a14   Data          16  sec_algo.o(.constdata)
+    SEC_ALGO_SECRET_L3                       0x08003a24   Data          16  sec_algo.o(.constdata)
+    s_au8Rb                                  0x08003a34   Data          16  sec_algo.o(.constdata)
+    .constdata                               0x08003a44   Section      267  aes.o(.constdata)
+    s_au8Sbox                                0x08003a44   Data         256  aes.o(.constdata)
+    s_au8Rcon                                0x08003b44   Data          11  aes.o(.constdata)
     .data                                    0x20000000   Section        8  bl_timer.o(.data)
     s_u32MsTick                              0x20000000   Data           4  bl_timer.o(.data)
     s_u32CpuHz                               0x20000004   Data           4  bl_timer.o(.data)
@@ -2352,65 +2358,65 @@ Image Symbol Table
     diag_read_data_by_id                     0x080022dd   Thumb Code   132  diag_did_uds.o(i.diag_read_data_by_id)
     diag_request_download                    0x08002361   Thumb Code   158  diag_download.o(i.diag_request_download)
     diag_reset_task                          0x08002405   Thumb Code    68  diag_reset.o(i.diag_reset_task)
-    diag_routine_control                     0x0800244d   Thumb Code   318  diag_routine.o(i.diag_routine_control)
-    diag_security_access                     0x080025ef   Thumb Code   132  diag_security.o(i.diag_security_access)
-    diag_security_init                       0x080027a5   Thumb Code    14  diag_security.o(i.diag_security_init)
-    diag_security_is_level_unlocked          0x080027b9   Thumb Code    26  diag_security.o(i.diag_security_is_level_unlocked)
-    diag_security_lock                       0x080027e9   Thumb Code    14  diag_security.o(i.diag_security_lock)
-    diag_send_nrc                            0x080027fd   Thumb Code    24  diag_runtime.o(i.diag_send_nrc)
-    diag_send_pending                        0x08002815   Thumb Code    10  diag_runtime.o(i.diag_send_pending)
-    diag_send_session_positive               0x0800281f   Thumb Code    32  diag_runtime.o(i.diag_send_session_positive)
-    diag_session_control                     0x0800285b   Thumb Code   202  diag_session.o(i.diag_session_control)
-    diag_tester_present                      0x08002925   Thumb Code    66  diag_services_app.o(i.diag_tester_present)
-    diag_timer_init                          0x08002969   Thumb Code    10  diag_runtime.o(i.diag_timer_init)
-    diag_timer_refresh_s3                    0x08002979   Thumb Code    28  diag_runtime.o(i.diag_timer_refresh_s3)
-    diag_timer_task                          0x0800299d   Thumb Code    66  diag_runtime.o(i.diag_timer_task)
-    diag_transfer_data                       0x080029e5   Thumb Code   188  diag_download.o(i.diag_transfer_data)
-    diag_transfer_exit                       0x08002aa5   Thumb Code    64  diag_download.o(i.diag_transfer_exit)
-    diag_var_get_session                     0x08002ae9   Thumb Code     6  diag_runtime.o(i.diag_var_get_session)
-    diag_var_is_default_session              0x08002af5   Thumb Code    12  diag_runtime.o(i.diag_var_is_default_session)
-    diag_var_is_extended_session             0x08002b05   Thumb Code    16  diag_runtime.o(i.diag_var_is_extended_session)
-    diag_var_is_programming_session          0x08002b19   Thumb Code    16  diag_runtime.o(i.diag_var_is_programming_session)
-    diag_var_set_session                     0x08002b2d   Thumb Code     6  diag_runtime.o(i.diag_var_set_session)
-    diag_write_data_by_id                    0x08002b39   Thumb Code   250  diag_did_uds.o(i.diag_write_data_by_id)
-    iap_erase_app_begin                      0x08002c4d   Thumb Code    40  iap_core.o(i.iap_erase_app_begin)
-    iap_init                                 0x08002c79   Thumb Code    10  iap_core.o(i.iap_init)
-    iap_is_busy                              0x08002c89   Thumb Code    34  iap_core.o(i.iap_is_busy)
-    iap_program_block_begin                  0x08002cb1   Thumb Code    64  iap_core.o(i.iap_program_block_begin)
-    iap_reset_if_idle                        0x08002cf5   Thumb Code    26  iap_core.o(i.iap_reset_if_idle)
-    iap_task                                 0x08002d15   Thumb Code   172  iap_core.o(i.iap_task)
-    lin_app_on_clear_dtc                     0x08002dc5   Thumb Code     2  lin_app_if.o(i.lin_app_on_clear_dtc)
-    lin_app_on_comm_disable                  0x08002dc7   Thumb Code     2  lin_app_if.o(i.lin_app_on_comm_disable)
-    lin_app_on_comm_enable                   0x08002dc9   Thumb Code     2  lin_app_if.o(i.lin_app_on_comm_enable)
-    lin_app_on_dtc_setting                   0x08002dcb   Thumb Code     2  lin_app_if.o(i.lin_app_on_dtc_setting)
-    lin_app_on_ecu_reset                     0x08002dcd   Thumb Code     2  lin_app_if.o(i.lin_app_on_ecu_reset)
-    lin_app_on_session_default               0x08002dcf   Thumb Code     2  lin_app_if.o(i.lin_app_on_session_default)
-    lin_app_on_session_extended              0x08002dd1   Thumb Code     2  lin_app_if.o(i.lin_app_on_session_extended)
-    lin_app_on_session_programming           0x08002dd3   Thumb Code     2  lin_app_if.o(i.lin_app_on_session_programming)
-    lin_var_get_slave_handle                 0x08002dd5   Thumb Code     4  lin_var.o(i.lin_var_get_slave_handle)
-    lin_var_init                             0x08002ddd   Thumb Code    78  lin_var.o(i.lin_var_init)
-    lin_var_on_s3_timeout                    0x08002e35   Thumb Code    30  lin_var.o(i.lin_var_on_s3_timeout)
-    lin_var_poll                             0x08002e65   Thumb Code     8  lin_var.o(i.lin_var_poll)
-    lin_var_prime_tx3d_from_tp               0x08002e6d   Thumb Code    42  lin_var.o(i.lin_var_prime_tx3d_from_tp)
-    lin_var_recover                          0x08002eed   Thumb Code     8  lin_var.o(i.lin_var_recover)
-    lin_var_start                            0x08002ef5   Thumb Code    14  lin_var.o(i.lin_var_start)
-    main                                     0x08003079   Thumb Code    32  main.o(i.main)
-    sec_algo_compute_key_level               0x080031b5   Thumb Code    46  sec_algo.o(i.sec_algo_compute_key_level)
-    tp_init                                  0x0800323f   Thumb Code    36  tp_core.o(i.tp_init)
-    tp_nad_is_valid                          0x08003263   Thumb Code    26  tp_core.o(i.tp_nad_is_valid)
-    tp_recv_rx_data                          0x08003299   Thumb Code    20  tp_core.o(i.tp_recv_rx_data)
-    tp_req_is_functional                     0x080032ad   Thumb Code    18  tp_core.o(i.tp_req_is_functional)
-    tp_request_process                       0x080033a1   Thumb Code   162  tp_core.o(i.tp_request_process)
-    tp_response_process                      0x08003443   Thumb Code   208  tp_core.o(i.tp_response_process)
-    tp_service_id_process                    0x08003513   Thumb Code     8  diag_dispatch_boot.o(i.tp_service_id_process)
-    tp_transport_reset                       0x0800351b   Thumb Code    12  tp_core.o(i.tp_transport_reset)
-    tp_var_flush_tx                          0x08003529   Thumb Code    18  tp_var.o(i.tp_var_flush_tx)
-    tp_var_get_processor                     0x08003541   Thumb Code     4  tp_var.o(i.tp_var_get_processor)
-    tp_var_init                              0x08003549   Thumb Code    14  tp_var.o(i.tp_var_init)
-    tp_var_tx_fifo_empty                     0x08003561   Thumb Code    16  tp_var.o(i.tp_var_tx_fifo_empty)
-    tp_xmit_tx_data                          0x08003575   Thumb Code    14  tp_core.o(i.tp_xmit_tx_data)
-    Region$$Table$$Base                      0x08003b58   Number         0  anon$$obj.o(Region$$Table)
-    Region$$Table$$Limit                     0x08003b78   Number         0  anon$$obj.o(Region$$Table)
+    diag_routine_control                     0x0800244d   Thumb Code   310  diag_routine.o(i.diag_routine_control)
+    diag_security_access                     0x080025e7   Thumb Code   132  diag_security.o(i.diag_security_access)
+    diag_security_init                       0x0800279d   Thumb Code    14  diag_security.o(i.diag_security_init)
+    diag_security_is_level_unlocked          0x080027b1   Thumb Code    26  diag_security.o(i.diag_security_is_level_unlocked)
+    diag_security_lock                       0x080027e1   Thumb Code    14  diag_security.o(i.diag_security_lock)
+    diag_send_nrc                            0x080027f5   Thumb Code    24  diag_runtime.o(i.diag_send_nrc)
+    diag_send_pending                        0x0800280d   Thumb Code    10  diag_runtime.o(i.diag_send_pending)
+    diag_send_session_positive               0x08002817   Thumb Code    32  diag_runtime.o(i.diag_send_session_positive)
+    diag_session_control                     0x08002853   Thumb Code   202  diag_session.o(i.diag_session_control)
+    diag_tester_present                      0x0800291d   Thumb Code    66  diag_services_app.o(i.diag_tester_present)
+    diag_timer_init                          0x08002961   Thumb Code    10  diag_runtime.o(i.diag_timer_init)
+    diag_timer_refresh_s3                    0x08002971   Thumb Code    28  diag_runtime.o(i.diag_timer_refresh_s3)
+    diag_timer_task                          0x08002995   Thumb Code    66  diag_runtime.o(i.diag_timer_task)
+    diag_transfer_data                       0x080029dd   Thumb Code   188  diag_download.o(i.diag_transfer_data)
+    diag_transfer_exit                       0x08002a9d   Thumb Code    64  diag_download.o(i.diag_transfer_exit)
+    diag_var_get_session                     0x08002ae1   Thumb Code     6  diag_runtime.o(i.diag_var_get_session)
+    diag_var_is_default_session              0x08002aed   Thumb Code    12  diag_runtime.o(i.diag_var_is_default_session)
+    diag_var_is_extended_session             0x08002afd   Thumb Code    16  diag_runtime.o(i.diag_var_is_extended_session)
+    diag_var_is_programming_session          0x08002b11   Thumb Code    16  diag_runtime.o(i.diag_var_is_programming_session)
+    diag_var_set_session                     0x08002b25   Thumb Code     6  diag_runtime.o(i.diag_var_set_session)
+    diag_write_data_by_id                    0x08002b31   Thumb Code   250  diag_did_uds.o(i.diag_write_data_by_id)
+    iap_erase_app_begin                      0x08002c45   Thumb Code    40  iap_core.o(i.iap_erase_app_begin)
+    iap_init                                 0x08002c71   Thumb Code    10  iap_core.o(i.iap_init)
+    iap_is_busy                              0x08002c81   Thumb Code    34  iap_core.o(i.iap_is_busy)
+    iap_program_block_begin                  0x08002ca9   Thumb Code    64  iap_core.o(i.iap_program_block_begin)
+    iap_reset_if_idle                        0x08002ced   Thumb Code    26  iap_core.o(i.iap_reset_if_idle)
+    iap_task                                 0x08002d0d   Thumb Code   172  iap_core.o(i.iap_task)
+    lin_app_on_10_01_default_session         0x08002dbd   Thumb Code     2  lin_app_if.o(i.lin_app_on_10_01_default_session)
+    lin_app_on_10_02_programming_session     0x08002dbf   Thumb Code     2  lin_app_if.o(i.lin_app_on_10_02_programming_session)
+    lin_app_on_10_03_extended_session        0x08002dc1   Thumb Code     2  lin_app_if.o(i.lin_app_on_10_03_extended_session)
+    lin_app_on_11_01_hard_reset              0x08002dc3   Thumb Code     2  lin_app_if.o(i.lin_app_on_11_01_hard_reset)
+    lin_app_on_14_clear_diagnostic_info      0x08002dc5   Thumb Code     2  lin_app_if.o(i.lin_app_on_14_clear_diagnostic_info)
+    lin_app_on_28_00_enable_rx_tx            0x08002dc7   Thumb Code     2  lin_app_if.o(i.lin_app_on_28_00_enable_rx_tx)
+    lin_app_on_28_03_disable_rx_tx           0x08002dc9   Thumb Code     2  lin_app_if.o(i.lin_app_on_28_03_disable_rx_tx)
+    lin_app_on_85_control_dtc_setting        0x08002dcb   Thumb Code     2  lin_app_if.o(i.lin_app_on_85_control_dtc_setting)
+    lin_var_get_slave_handle                 0x08002dcd   Thumb Code     4  lin_var.o(i.lin_var_get_slave_handle)
+    lin_var_init                             0x08002dd5   Thumb Code    78  lin_var.o(i.lin_var_init)
+    lin_var_on_s3_timeout                    0x08002e2d   Thumb Code    30  lin_var.o(i.lin_var_on_s3_timeout)
+    lin_var_poll                             0x08002e5d   Thumb Code     8  lin_var.o(i.lin_var_poll)
+    lin_var_prime_tx3d_from_tp               0x08002e65   Thumb Code    42  lin_var.o(i.lin_var_prime_tx3d_from_tp)
+    lin_var_recover                          0x08002ee5   Thumb Code     8  lin_var.o(i.lin_var_recover)
+    lin_var_start                            0x08002eed   Thumb Code    14  lin_var.o(i.lin_var_start)
+    main                                     0x08003071   Thumb Code    32  main.o(i.main)
+    sec_algo_compute_key_level               0x080031ad   Thumb Code    46  sec_algo.o(i.sec_algo_compute_key_level)
+    tp_init                                  0x08003237   Thumb Code    36  tp_core.o(i.tp_init)
+    tp_nad_is_valid                          0x0800325b   Thumb Code    26  tp_core.o(i.tp_nad_is_valid)
+    tp_recv_rx_data                          0x08003291   Thumb Code    20  tp_core.o(i.tp_recv_rx_data)
+    tp_req_is_functional                     0x080032a5   Thumb Code    18  tp_core.o(i.tp_req_is_functional)
+    tp_request_process                       0x08003399   Thumb Code   162  tp_core.o(i.tp_request_process)
+    tp_response_process                      0x0800343b   Thumb Code   208  tp_core.o(i.tp_response_process)
+    tp_service_id_process                    0x0800350b   Thumb Code     8  diag_dispatch_boot.o(i.tp_service_id_process)
+    tp_transport_reset                       0x08003513   Thumb Code    12  tp_core.o(i.tp_transport_reset)
+    tp_var_flush_tx                          0x08003521   Thumb Code    18  tp_var.o(i.tp_var_flush_tx)
+    tp_var_get_processor                     0x08003539   Thumb Code     4  tp_var.o(i.tp_var_get_processor)
+    tp_var_init                              0x08003541   Thumb Code    14  tp_var.o(i.tp_var_init)
+    tp_var_tx_fifo_empty                     0x08003559   Thumb Code    16  tp_var.o(i.tp_var_tx_fifo_empty)
+    tp_xmit_tx_data                          0x0800356d   Thumb Code    14  tp_core.o(i.tp_xmit_tx_data)
+    Region$$Table$$Base                      0x08003b50   Number         0  anon$$obj.o(Region$$Table)
+    Region$$Table$$Limit                     0x08003b70   Number         0  anon$$obj.o(Region$$Table)
     g_u32DfuMagicSeen                        0x20000024   Data           4  bl_boot.o(.data)
     __initial_sp                             0x20001960   Data           0  lcm32f039_startup.o(STACK)
 
@@ -2422,49 +2428,49 @@ Memory Map of the image
 
   Image Entry point : 0x080000c1
 
-  Load Region LR_IROM1 (Base: 0x08000000, Size: 0x00003c38, Max: 0x00004000, ABSOLUTE)
+  Load Region LR_IROM1 (Base: 0x08000000, Size: 0x00003c30, Max: 0x00004000, ABSOLUTE)
 
-    Execution Region ER_IROM1 (Exec base: 0x08000000, Load base: 0x08000000, Size: 0x00003b78, Max: 0x00004000, ABSOLUTE)
+    Execution Region ER_IROM1 (Exec base: 0x08000000, Load base: 0x08000000, Size: 0x00003b70, Max: 0x00004000, ABSOLUTE)
 
     Exec Addr    Load Addr    Size         Type   Attr      Idx    E Section Name        Object
 
-    0x08000000   0x08000000   0x000000c0   Data   RO         5072    RESET               lcm32f039_startup.o
-    0x080000c0   0x080000c0   0x00000000   Code   RO         5077  * .ARM.Collect$$$$00000000  mc_p.l(entry.o)
-    0x080000c0   0x080000c0   0x00000004   Code   RO         5350    .ARM.Collect$$$$00000001  mc_p.l(entry2.o)
-    0x080000c4   0x080000c4   0x00000004   Code   RO         5353    .ARM.Collect$$$$00000004  mc_p.l(entry5.o)
-    0x080000c8   0x080000c8   0x00000000   Code   RO         5355    .ARM.Collect$$$$00000008  mc_p.l(entry7b.o)
-    0x080000c8   0x080000c8   0x00000000   Code   RO         5357    .ARM.Collect$$$$0000000A  mc_p.l(entry8b.o)
-    0x080000c8   0x080000c8   0x00000008   Code   RO         5358    .ARM.Collect$$$$0000000B  mc_p.l(entry9a.o)
-    0x080000d0   0x080000d0   0x00000004   Code   RO         5365    .ARM.Collect$$$$0000000E  mc_p.l(entry12b.o)
-    0x080000d4   0x080000d4   0x00000000   Code   RO         5360    .ARM.Collect$$$$0000000F  mc_p.l(entry10a.o)
-    0x080000d4   0x080000d4   0x00000000   Code   RO         5362    .ARM.Collect$$$$00000011  mc_p.l(entry11a.o)
-    0x080000d4   0x080000d4   0x00000004   Code   RO         5351    .ARM.Collect$$$$00002712  mc_p.l(entry2.o)
-    0x080000d8   0x080000d8   0x0000001c   Code   RO         5073    .text               lcm32f039_startup.o
-    0x080000f4   0x080000f4   0x0000002c   Code   RO         5080    .text               mc_p.l(uidiv.o)
-    0x08000120   0x08000120   0x00000024   Code   RO         5084    .text               mc_p.l(memcpya.o)
-    0x08000144   0x08000144   0x00000024   Code   RO         5086    .text               mc_p.l(memseta.o)
-    0x08000168   0x08000168   0x00000024   Code   RO         5382    .text               mc_p.l(init.o)
-    0x0800018c   0x0800018c   0x00000024   Code   RO         1423    i.AES_ECB_encrypt   aes.o
-    0x080001b0   0x080001b0   0x00000016   Code   RO         1424    i.AES_init_ctx      aes.o
+    0x08000000   0x08000000   0x000000c0   Data   RO         5101    RESET               lcm32f039_startup.o
+    0x080000c0   0x080000c0   0x00000000   Code   RO         5106  * .ARM.Collect$$$$00000000  mc_p.l(entry.o)
+    0x080000c0   0x080000c0   0x00000004   Code   RO         5379    .ARM.Collect$$$$00000001  mc_p.l(entry2.o)
+    0x080000c4   0x080000c4   0x00000004   Code   RO         5382    .ARM.Collect$$$$00000004  mc_p.l(entry5.o)
+    0x080000c8   0x080000c8   0x00000000   Code   RO         5384    .ARM.Collect$$$$00000008  mc_p.l(entry7b.o)
+    0x080000c8   0x080000c8   0x00000000   Code   RO         5386    .ARM.Collect$$$$0000000A  mc_p.l(entry8b.o)
+    0x080000c8   0x080000c8   0x00000008   Code   RO         5387    .ARM.Collect$$$$0000000B  mc_p.l(entry9a.o)
+    0x080000d0   0x080000d0   0x00000004   Code   RO         5394    .ARM.Collect$$$$0000000E  mc_p.l(entry12b.o)
+    0x080000d4   0x080000d4   0x00000000   Code   RO         5389    .ARM.Collect$$$$0000000F  mc_p.l(entry10a.o)
+    0x080000d4   0x080000d4   0x00000000   Code   RO         5391    .ARM.Collect$$$$00000011  mc_p.l(entry11a.o)
+    0x080000d4   0x080000d4   0x00000004   Code   RO         5380    .ARM.Collect$$$$00002712  mc_p.l(entry2.o)
+    0x080000d8   0x080000d8   0x0000001c   Code   RO         5102    .text               lcm32f039_startup.o
+    0x080000f4   0x080000f4   0x0000002c   Code   RO         5109    .text               mc_p.l(uidiv.o)
+    0x08000120   0x08000120   0x00000024   Code   RO         5113    .text               mc_p.l(memcpya.o)
+    0x08000144   0x08000144   0x00000024   Code   RO         5115    .text               mc_p.l(memseta.o)
+    0x08000168   0x08000168   0x00000024   Code   RO         5411    .text               mc_p.l(init.o)
+    0x0800018c   0x0800018c   0x00000024   Code   RO         1434    i.AES_ECB_encrypt   aes.o
+    0x080001b0   0x080001b0   0x00000016   Code   RO         1435    i.AES_init_ctx      aes.o
     0x080001c6   0x080001c6   0x0000001c   Code   RO            3    i.DMAC_CH0_Handler  main.o
     0x080001e2   0x080001e2   0x00000002   PAD
-    0x080001e4   0x080001e4   0x00000024   Code   RO         2233    i.DMA_ClearITPendingBit  lcm32f039_dma.o
-    0x08000208   0x08000208   0x0000006c   Code   RO         2234    i.DMA_Cmd           lcm32f039_dma.o
-    0x08000274   0x08000274   0x000000c8   Code   RO         2235    i.DMA_DeInit        lcm32f039_dma.o
-    0x0800033c   0x0800033c   0x00000034   Code   RO         2237    i.DMA_GetFlagStatus  lcm32f039_dma.o
-    0x08000370   0x08000370   0x00000048   Code   RO         2239    i.DMA_ITConfig      lcm32f039_dma.o
-    0x080003b8   0x080003b8   0x00000102   Code   RO         2240    i.DMA_Init          lcm32f039_dma.o
+    0x080001e4   0x080001e4   0x00000024   Code   RO         2262    i.DMA_ClearITPendingBit  lcm32f039_dma.o
+    0x08000208   0x08000208   0x0000006c   Code   RO         2263    i.DMA_Cmd           lcm32f039_dma.o
+    0x08000274   0x08000274   0x000000c8   Code   RO         2264    i.DMA_DeInit        lcm32f039_dma.o
+    0x0800033c   0x0800033c   0x00000034   Code   RO         2266    i.DMA_GetFlagStatus  lcm32f039_dma.o
+    0x08000370   0x08000370   0x00000048   Code   RO         2268    i.DMA_ITConfig      lcm32f039_dma.o
+    0x080003b8   0x080003b8   0x00000102   Code   RO         2269    i.DMA_Init          lcm32f039_dma.o
     0x080004ba   0x080004ba   0x00000002   PAD
-    0x080004bc   0x080004bc   0x00000054   Code   RO         2241    i.DMA_RemapConfig   lcm32f039_dma.o
-    0x08000510   0x08000510   0x00000038   Code   RO         2462    i.FLASH_ErasePage   lcm32f039_flash.o
-    0x08000548   0x08000548   0x00000028   Code   RO         2465    i.FLASH_GetStatus   lcm32f039_flash.o
-    0x08000570   0x08000570   0x00000010   Code   RO         2467    i.FLASH_Lock        lcm32f039_flash.o
-    0x08000580   0x08000580   0x00000034   Code   RO         2480    i.FLASH_ProgramHalfWord  lcm32f039_flash.o
-    0x080005b4   0x080005b4   0x00000020   Code   RO         2483    i.FLASH_Unlock      lcm32f039_flash.o
-    0x080005d4   0x080005d4   0x00000022   Code   RO         2484    i.FLASH_WaitForLastOperation  lcm32f039_flash.o
-    0x080005f6   0x080005f6   0x000000e2   Code   RO         2719    i.GPIO_Init         lcm32f039_gpio.o
-    0x080006d8   0x080006d8   0x00000028   Code   RO         2721    i.GPIO_PinAFConfig  lcm32f039_gpio.o
-    0x08000700   0x08000700   0x00000004   Code   RO         2729    i.GPIO_SetBits      lcm32f039_gpio.o
+    0x080004bc   0x080004bc   0x00000054   Code   RO         2270    i.DMA_RemapConfig   lcm32f039_dma.o
+    0x08000510   0x08000510   0x00000038   Code   RO         2491    i.FLASH_ErasePage   lcm32f039_flash.o
+    0x08000548   0x08000548   0x00000028   Code   RO         2494    i.FLASH_GetStatus   lcm32f039_flash.o
+    0x08000570   0x08000570   0x00000010   Code   RO         2496    i.FLASH_Lock        lcm32f039_flash.o
+    0x08000580   0x08000580   0x00000034   Code   RO         2509    i.FLASH_ProgramHalfWord  lcm32f039_flash.o
+    0x080005b4   0x080005b4   0x00000020   Code   RO         2512    i.FLASH_Unlock      lcm32f039_flash.o
+    0x080005d4   0x080005d4   0x00000022   Code   RO         2513    i.FLASH_WaitForLastOperation  lcm32f039_flash.o
+    0x080005f6   0x080005f6   0x000000e2   Code   RO         2748    i.GPIO_Init         lcm32f039_gpio.o
+    0x080006d8   0x080006d8   0x00000028   Code   RO         2750    i.GPIO_PinAFConfig  lcm32f039_gpio.o
+    0x08000700   0x08000700   0x00000004   Code   RO         2758    i.GPIO_SetBits      lcm32f039_gpio.o
     0x08000704   0x08000704   0x0000003a   Code   RO          559    i.LIN_u8DataChecksumCalc  lin_phy.o
     0x0800073e   0x0800073e   0x00000002   PAD
     0x08000740   0x08000740   0x00000044   Code   RO          579    i.LIN_u8FrameSlotRegister  lin_driver.o
@@ -2477,44 +2483,44 @@ Memory Map of the image
     0x08000a00   0x08000a00   0x00000034   Code   RO          586    i.LIN_vSlaveInit    lin_driver.o
     0x08000a34   0x08000a34   0x00000016   Code   RO          587    i.LIN_vSlaveReset   lin_driver.o
     0x08000a4a   0x08000a4a   0x0000006e   Code   RO          588    i.LIN_vSlaveSendData  lin_driver.o
-    0x08000ab8   0x08000ab8   0x00000050   Code   RO         4145    i.NVIC_Init         lcm32f039_tim.o
-    0x08000b08   0x08000b08   0x00000048   Code   RO         3426    i.PWR_LVRCmd        lcm32f039_pwr.o
-    0x08000b50   0x08000b50   0x00000034   Code   RO         3427    i.PWR_LVRConfig     lcm32f039_pwr.o
+    0x08000ab8   0x08000ab8   0x00000050   Code   RO         4174    i.NVIC_Init         lcm32f039_tim.o
+    0x08000b08   0x08000b08   0x00000048   Code   RO         3455    i.PWR_LVRCmd        lcm32f039_pwr.o
+    0x08000b50   0x08000b50   0x00000034   Code   RO         3456    i.PWR_LVRConfig     lcm32f039_pwr.o
     0x08000b84   0x08000b84   0x0000004c   Code   RO          753    i.RB_u32Read        lin_fifo.o
     0x08000bd0   0x08000bd0   0x00000062   Code   RO          754    i.RB_u32Write       lin_fifo.o
     0x08000c32   0x08000c32   0x00000022   Code   RO          755    i.RB_u8RingBufferInit  lin_fifo.o
-    0x08000c54   0x08000c54   0x0000007c   Code   RO         3610    i.RCC_AHBPeriphClockCmd  lcm32f039_rcc.o
-    0x08000cd0   0x08000cd0   0x00000080   Code   RO         3613    i.RCC_APB0PeriphResetCmd  lcm32f039_rcc.o
-    0x08000d50   0x08000d50   0x00000084   Code   RO         3614    i.RCC_APB1PeriphClockCmd  lcm32f039_rcc.o
-    0x08000dd4   0x08000dd4   0x00000084   Code   RO         3615    i.RCC_APB1PeriphResetCmd  lcm32f039_rcc.o
-    0x08000e58   0x08000e58   0x000000ac   Code   RO         3620    i.RCC_DeInit        lcm32f039_rcc.o
-    0x08000f04   0x08000f04   0x000001dc   Code   RO         3621    i.RCC_GetClockFreq  lcm32f039_rcc.o
+    0x08000c54   0x08000c54   0x0000007c   Code   RO         3639    i.RCC_AHBPeriphClockCmd  lcm32f039_rcc.o
+    0x08000cd0   0x08000cd0   0x00000080   Code   RO         3642    i.RCC_APB0PeriphResetCmd  lcm32f039_rcc.o
+    0x08000d50   0x08000d50   0x00000084   Code   RO         3643    i.RCC_APB1PeriphClockCmd  lcm32f039_rcc.o
+    0x08000dd4   0x08000dd4   0x00000084   Code   RO         3644    i.RCC_APB1PeriphResetCmd  lcm32f039_rcc.o
+    0x08000e58   0x08000e58   0x000000ac   Code   RO         3649    i.RCC_DeInit        lcm32f039_rcc.o
+    0x08000f04   0x08000f04   0x000001dc   Code   RO         3650    i.RCC_GetClockFreq  lcm32f039_rcc.o
     0x080010e0   0x080010e0   0x00000008   Code   RO          224    i.SysTick_Handler   bl_timer.o
-    0x080010e8   0x080010e8   0x0000001a   Code   RO         3648    i.SystemInit        lcm32f039_rcc.o
+    0x080010e8   0x080010e8   0x0000001a   Code   RO         3677    i.SystemInit        lcm32f039_rcc.o
     0x08001102   0x08001102   0x0000000c   Code   RO            4    i.UART0_Handler     main.o
     0x0800110e   0x0800110e   0x00000002   PAD
-    0x08001110   0x08001110   0x0000005c   Code   RO         4893    i.UART_BaudRateConfig  lcm32f039_uart.o
-    0x0800116c   0x0800116c   0x00000008   Code   RO         4894    i.UART_ClearITPendingBit  lcm32f039_uart.o
-    0x08001174   0x08001174   0x00000012   Code   RO         4895    i.UART_Cmd          lcm32f039_uart.o
+    0x08001110   0x08001110   0x0000005c   Code   RO         4922    i.UART_BaudRateConfig  lcm32f039_uart.o
+    0x0800116c   0x0800116c   0x00000008   Code   RO         4923    i.UART_ClearITPendingBit  lcm32f039_uart.o
+    0x08001174   0x08001174   0x00000012   Code   RO         4924    i.UART_Cmd          lcm32f039_uart.o
     0x08001186   0x08001186   0x00000002   PAD
-    0x08001188   0x08001188   0x00000044   Code   RO         4897    i.UART_DeInit       lcm32f039_uart.o
-    0x080011cc   0x080011cc   0x00000014   Code   RO         4899    i.UART_FIFOEnable   lcm32f039_uart.o
-    0x080011e0   0x080011e0   0x0000000e   Code   RO         4900    i.UART_FIFOLevelConfig  lcm32f039_uart.o
-    0x080011ee   0x080011ee   0x00000010   Code   RO         4904    i.UART_ITConfig     lcm32f039_uart.o
-    0x080011fe   0x080011fe   0x00000074   Code   RO         4905    i.UART_Init         lcm32f039_uart.o
-    0x08001272   0x08001272   0x00000012   Code   RO         4907    i.UART_LINCmd       lcm32f039_uart.o
-    0x08001284   0x08001284   0x00000018   Code   RO         4912    i.UART_StructInit   lcm32f039_uart.o
-    0x0800129c   0x0800129c   0x0000000e   Code   RO         5398    i.__scatterload_copy  mc_p.l(handlers.o)
-    0x080012aa   0x080012aa   0x00000002   Code   RO         5399    i.__scatterload_null  mc_p.l(handlers.o)
-    0x080012ac   0x080012ac   0x0000000e   Code   RO         5400    i.__scatterload_zeroinit  mc_p.l(handlers.o)
-    0x080012ba   0x080012ba   0x0000006e   Code   RO         1425    i.aes128_encrypt_with_rk  aes.o
-    0x08001328   0x08001328   0x00000016   Code   RO         1426    i.aes_add_round_key  aes.o
+    0x08001188   0x08001188   0x00000044   Code   RO         4926    i.UART_DeInit       lcm32f039_uart.o
+    0x080011cc   0x080011cc   0x00000014   Code   RO         4928    i.UART_FIFOEnable   lcm32f039_uart.o
+    0x080011e0   0x080011e0   0x0000000e   Code   RO         4929    i.UART_FIFOLevelConfig  lcm32f039_uart.o
+    0x080011ee   0x080011ee   0x00000010   Code   RO         4933    i.UART_ITConfig     lcm32f039_uart.o
+    0x080011fe   0x080011fe   0x00000074   Code   RO         4934    i.UART_Init         lcm32f039_uart.o
+    0x08001272   0x08001272   0x00000012   Code   RO         4936    i.UART_LINCmd       lcm32f039_uart.o
+    0x08001284   0x08001284   0x00000018   Code   RO         4941    i.UART_StructInit   lcm32f039_uart.o
+    0x0800129c   0x0800129c   0x0000000e   Code   RO         5427    i.__scatterload_copy  mc_p.l(handlers.o)
+    0x080012aa   0x080012aa   0x00000002   Code   RO         5428    i.__scatterload_null  mc_p.l(handlers.o)
+    0x080012ac   0x080012ac   0x0000000e   Code   RO         5429    i.__scatterload_zeroinit  mc_p.l(handlers.o)
+    0x080012ba   0x080012ba   0x0000006e   Code   RO         1436    i.aes128_encrypt_with_rk  aes.o
+    0x08001328   0x08001328   0x00000016   Code   RO         1437    i.aes_add_round_key  aes.o
     0x0800133e   0x0800133e   0x00000002   PAD
-    0x08001340   0x08001340   0x00000078   Code   RO         1427    i.aes_key_expand    aes.o
-    0x080013b8   0x080013b8   0x0000009a   Code   RO         1428    i.aes_mix_columns   aes.o
-    0x08001452   0x08001452   0x00000032   Code   RO         1429    i.aes_shift_rows    aes.o
-    0x08001484   0x08001484   0x00000018   Code   RO         1430    i.aes_sub_bytes     aes.o
-    0x0800149c   0x0800149c   0x0000000e   Code   RO         1431    i.aes_xtime         aes.o
+    0x08001340   0x08001340   0x00000078   Code   RO         1438    i.aes_key_expand    aes.o
+    0x080013b8   0x080013b8   0x0000009a   Code   RO         1439    i.aes_mix_columns   aes.o
+    0x08001452   0x08001452   0x00000032   Code   RO         1440    i.aes_shift_rows    aes.o
+    0x08001484   0x08001484   0x00000018   Code   RO         1441    i.aes_sub_bytes     aes.o
+    0x0800149c   0x0800149c   0x0000000e   Code   RO         1442    i.aes_xtime         aes.o
     0x080014aa   0x080014aa   0x0000001c   Code   RO          162    i.bl_board_init     bl_board.o
     0x080014c6   0x080014c6   0x0000000e   Code   RO          163    i.bl_board_lin_clk_cmd  bl_board.o
     0x080014d4   0x080014d4   0x0000005c   Code   RO          164    i.bl_board_lin_dma_rx_init  bl_board.o
@@ -2555,16 +2561,16 @@ Memory Map of the image
     0x08001ba4   0x08001ba4   0x00000042   Code   RO         1074    i.diag_clear_dtc    diag_services_app.o
     0x08001be6   0x08001be6   0x0000005a   Code   RO         1075    i.diag_communication_control  diag_services_app.o
     0x08001c40   0x08001c40   0x00000058   Code   RO         1076    i.diag_control_dtc_setting  diag_services_app.o
-    0x08001c98   0x08001c98   0x000000cc   Code   RO         1306    i.diag_did_apply_to_ram  diag_did.o
-    0x08001d64   0x08001d64   0x00000020   Code   RO         1307    i.diag_did_crc_calc  diag_did.o
-    0x08001d84   0x08001d84   0x00000100   Code   RO         1308    i.diag_did_factory_defaults  diag_did.o
-    0x08001e84   0x08001e84   0x00000010   Code   RO         1309    i.diag_did_fill_pad  diag_did.o
-    0x08001e94   0x08001e94   0x00000024   Code   RO         1310    i.diag_did_find     diag_did.o
-    0x08001eb8   0x08001eb8   0x00000048   Code   RO         1311    i.diag_did_flash_save  diag_did.o
-    0x08001f00   0x08001f00   0x0000005c   Code   RO         1312    i.diag_did_init     diag_did.o
-    0x08001f5c   0x08001f5c   0x00000058   Code   RO         1314    i.diag_did_persist_did  diag_did.o
-    0x08001fb4   0x08001fb4   0x00000040   Code   RO         1315    i.diag_did_read     diag_did.o
-    0x08001ff4   0x08001ff4   0x00000040   Code   RO         1316    i.diag_did_write    diag_did.o
+    0x08001c98   0x08001c98   0x000000cc   Code   RO         1317    i.diag_did_apply_to_ram  diag_did.o
+    0x08001d64   0x08001d64   0x00000020   Code   RO         1318    i.diag_did_crc_calc  diag_did.o
+    0x08001d84   0x08001d84   0x00000100   Code   RO         1319    i.diag_did_factory_defaults  diag_did.o
+    0x08001e84   0x08001e84   0x00000010   Code   RO         1320    i.diag_did_fill_pad  diag_did.o
+    0x08001e94   0x08001e94   0x00000024   Code   RO         1321    i.diag_did_find     diag_did.o
+    0x08001eb8   0x08001eb8   0x00000048   Code   RO         1322    i.diag_did_flash_save  diag_did.o
+    0x08001f00   0x08001f00   0x0000005c   Code   RO         1323    i.diag_did_init     diag_did.o
+    0x08001f5c   0x08001f5c   0x00000058   Code   RO         1325    i.diag_did_persist_did  diag_did.o
+    0x08001fb4   0x08001fb4   0x00000040   Code   RO         1326    i.diag_did_read     diag_did.o
+    0x08001ff4   0x08001ff4   0x00000040   Code   RO         1327    i.diag_did_write    diag_did.o
     0x08002034   0x08002034   0x00000158   Code   RO          899    i.diag_dispatch_boot_process  diag_dispatch_boot.o
     0x0800218c   0x0800218c   0x00000020   Code   RO          900    i.diag_dispatch_boot_require_physical  diag_dispatch_boot.o
     0x080021ac   0x080021ac   0x00000020   Code   RO          901    i.diag_dispatch_boot_require_programming  diag_dispatch_boot.o
@@ -2575,136 +2581,136 @@ Memory Map of the image
     0x08002230   0x08002230   0x0000000c   Code   RO         1154    i.diag_download_is_xfer_complete  diag_download.o
     0x0800223c   0x0800223c   0x00000008   Code   RO         1155    i.diag_download_reset  diag_download.o
     0x08002244   0x08002244   0x00000020   Code   RO         1156    i.diag_download_reset_all  diag_download.o
-    0x08002264   0x08002264   0x0000005c   Code   RO         1217    i.diag_ecu_reset    diag_reset.o
+    0x08002264   0x08002264   0x0000005c   Code   RO         1219    i.diag_ecu_reset    diag_reset.o
     0x080022c0   0x080022c0   0x0000001c   Code   RO          983    i.diag_init         diag_runtime.o
     0x080022dc   0x080022dc   0x00000084   Code   RO         1110    i.diag_read_data_by_id  diag_did_uds.o
     0x08002360   0x08002360   0x000000a4   Code   RO         1157    i.diag_request_download  diag_download.o
-    0x08002404   0x08002404   0x00000048   Code   RO         1220    i.diag_reset_task   diag_reset.o
-    0x0800244c   0x0800244c   0x0000014c   Code   RO         1128    i.diag_routine_control  diag_routine.o
-    0x08002598   0x08002598   0x0000001c   Code   RO         1129    i.diag_routine_pos  diag_routine.o
-    0x080025b4   0x080025b4   0x0000003a   Code   RO         1130    i.diag_routine_require_prog_l3_phys  diag_routine.o
-    0x080025ee   0x080025ee   0x00000084   Code   RO         1249    i.diag_security_access  diag_security.o
-    0x08002672   0x08002672   0x00000002   PAD
-    0x08002674   0x08002674   0x00000090   Code   RO         1250    i.diag_security_handle_req_seed  diag_security.o
-    0x08002704   0x08002704   0x000000a0   Code   RO         1251    i.diag_security_handle_send_key  diag_security.o
-    0x080027a4   0x080027a4   0x00000014   Code   RO         1252    i.diag_security_init  diag_security.o
-    0x080027b8   0x080027b8   0x00000020   Code   RO         1253    i.diag_security_is_level_unlocked  diag_security.o
-    0x080027d8   0x080027d8   0x00000010   Code   RO         1255    i.diag_security_level_to_mask  diag_security.o
-    0x080027e8   0x080027e8   0x00000014   Code   RO         1256    i.diag_security_lock  diag_security.o
-    0x080027fc   0x080027fc   0x00000018   Code   RO          984    i.diag_send_nrc     diag_runtime.o
-    0x08002814   0x08002814   0x0000000a   Code   RO          985    i.diag_send_pending  diag_runtime.o
-    0x0800281e   0x0800281e   0x00000020   Code   RO          986    i.diag_send_session_positive  diag_runtime.o
-    0x0800283e   0x0800283e   0x0000001c   Code   RO          958    i.diag_session_boot_prep_clear  diag_session.o
-    0x0800285a   0x0800285a   0x000000ca   Code   RO          959    i.diag_session_control  diag_session.o
-    0x08002924   0x08002924   0x00000042   Code   RO         1078    i.diag_tester_present  diag_services_app.o
-    0x08002966   0x08002966   0x00000002   PAD
-    0x08002968   0x08002968   0x00000010   Code   RO          987    i.diag_timer_init   diag_runtime.o
-    0x08002978   0x08002978   0x00000024   Code   RO          988    i.diag_timer_refresh_s3  diag_runtime.o
-    0x0800299c   0x0800299c   0x00000048   Code   RO          989    i.diag_timer_task   diag_runtime.o
-    0x080029e4   0x080029e4   0x000000c0   Code   RO         1158    i.diag_transfer_data  diag_download.o
-    0x08002aa4   0x08002aa4   0x00000044   Code   RO         1159    i.diag_transfer_exit  diag_download.o
-    0x08002ae8   0x08002ae8   0x0000000c   Code   RO          990    i.diag_var_get_session  diag_runtime.o
-    0x08002af4   0x08002af4   0x00000010   Code   RO          992    i.diag_var_is_default_session  diag_runtime.o
-    0x08002b04   0x08002b04   0x00000014   Code   RO          993    i.diag_var_is_extended_session  diag_runtime.o
-    0x08002b18   0x08002b18   0x00000014   Code   RO          994    i.diag_var_is_programming_session  diag_runtime.o
-    0x08002b2c   0x08002b2c   0x0000000c   Code   RO          995    i.diag_var_set_session  diag_runtime.o
-    0x08002b38   0x08002b38   0x00000100   Code   RO         1111    i.diag_write_data_by_id  diag_did_uds.o
-    0x08002c38   0x08002c38   0x00000014   Code   RO         1478    i.iap_clear_pending  iap_core.o
-    0x08002c4c   0x08002c4c   0x0000002c   Code   RO         1479    i.iap_erase_app_begin  iap_core.o
-    0x08002c78   0x08002c78   0x00000010   Code   RO         1480    i.iap_init          iap_core.o
-    0x08002c88   0x08002c88   0x00000028   Code   RO         1481    i.iap_is_busy       iap_core.o
-    0x08002cb0   0x08002cb0   0x00000044   Code   RO         1482    i.iap_program_block_begin  iap_core.o
-    0x08002cf4   0x08002cf4   0x00000020   Code   RO         1483    i.iap_reset_if_idle  iap_core.o
-    0x08002d14   0x08002d14   0x000000b0   Code   RO         1484    i.iap_task          iap_core.o
-    0x08002dc4   0x08002dc4   0x00000002   Code   RO         1527    i.lin_app_on_clear_dtc  lin_app_if.o
-    0x08002dc6   0x08002dc6   0x00000002   Code   RO         1528    i.lin_app_on_comm_disable  lin_app_if.o
-    0x08002dc8   0x08002dc8   0x00000002   Code   RO         1529    i.lin_app_on_comm_enable  lin_app_if.o
-    0x08002dca   0x08002dca   0x00000002   Code   RO         1530    i.lin_app_on_dtc_setting  lin_app_if.o
-    0x08002dcc   0x08002dcc   0x00000002   Code   RO         1531    i.lin_app_on_ecu_reset  lin_app_if.o
-    0x08002dce   0x08002dce   0x00000002   Code   RO         1537    i.lin_app_on_session_default  lin_app_if.o
-    0x08002dd0   0x08002dd0   0x00000002   Code   RO         1538    i.lin_app_on_session_extended  lin_app_if.o
-    0x08002dd2   0x08002dd2   0x00000002   Code   RO         1539    i.lin_app_on_session_programming  lin_app_if.o
-    0x08002dd4   0x08002dd4   0x00000008   Code   RO          661    i.lin_var_get_slave_handle  lin_var.o
-    0x08002ddc   0x08002ddc   0x00000058   Code   RO          662    i.lin_var_init      lin_var.o
-    0x08002e34   0x08002e34   0x00000030   Code   RO          663    i.lin_var_on_s3_timeout  lin_var.o
-    0x08002e64   0x08002e64   0x00000008   Code   RO          664    i.lin_var_poll      lin_var.o
-    0x08002e6c   0x08002e6c   0x00000030   Code   RO          665    i.lin_var_prime_tx3d_from_tp  lin_var.o
-    0x08002e9c   0x08002e9c   0x00000050   Code   RO          666    i.lin_var_process_rx  lin_var.o
-    0x08002eec   0x08002eec   0x00000008   Code   RO          667    i.lin_var_recover   lin_var.o
-    0x08002ef4   0x08002ef4   0x0000001c   Code   RO          668    i.lin_var_start     lin_var.o
-    0x08002f10   0x08002f10   0x00000020   Code   RO          669    i.lin_var_tx3d_cache  lin_var.o
-    0x08002f30   0x08002f30   0x00000014   Code   RO          670    i.lin_var_tx3d_on_xmit_ok  lin_var.o
-    0x08002f44   0x08002f44   0x00000070   Code   RO          671    i.lin_var_xfer_complete  lin_var.o
-    0x08002fb4   0x08002fb4   0x000000c4   Code   RO          672    i.lin_var_xfer_start  lin_var.o
-    0x08003078   0x08003078   0x00000020   Code   RO            5    i.main              main.o
-    0x08003098   0x08003098   0x000000f0   Code   RO         1377    i.sec_algo_aes_cmac  sec_algo.o
-    0x08003188   0x08003188   0x0000002a   Code   RO         1378    i.sec_algo_aes_encrypt  sec_algo.o
-    0x080031b2   0x080031b2   0x00000002   PAD
-    0x080031b4   0x080031b4   0x00000034   Code   RO         1380    i.sec_algo_compute_key_level  sec_algo.o
-    0x080031e8   0x080031e8   0x00000040   Code   RO         1381    i.sec_algo_generate_subkey  sec_algo.o
-    0x08003228   0x08003228   0x00000016   Code   RO         1382    i.sec_algo_xor_block  sec_algo.o
-    0x0800323e   0x0800323e   0x00000024   Code   RO          789    i.tp_init           tp_core.o
-    0x08003262   0x08003262   0x0000001a   Code   RO          790    i.tp_nad_is_valid   tp_core.o
-    0x0800327c   0x0800327c   0x0000000c   Code   RO          791    i.tp_pdu_reset      tp_core.o
-    0x08003288   0x08003288   0x00000010   Code   RO          792    i.tp_queue_tx_frame  tp_core.o
-    0x08003298   0x08003298   0x00000014   Code   RO          793    i.tp_recv_rx_data   tp_core.o
-    0x080032ac   0x080032ac   0x00000012   Code   RO          794    i.tp_req_is_functional  tp_core.o
-    0x080032be   0x080032be   0x00000088   Code   RO          795    i.tp_request_cf     tp_core.o
-    0x08003346   0x08003346   0x0000005a   Code   RO          796    i.tp_request_ff     tp_core.o
-    0x080033a0   0x080033a0   0x000000a2   Code   RO          797    i.tp_request_process  tp_core.o
-    0x08003442   0x08003442   0x000000d0   Code   RO          798    i.tp_response_process  tp_core.o
-    0x08003512   0x08003512   0x00000008   Code   RO          903    i.tp_service_id_process  diag_dispatch_boot.o
-    0x0800351a   0x0800351a   0x0000000c   Code   RO          799    i.tp_transport_reset  tp_core.o
-    0x08003526   0x08003526   0x00000002   PAD
-    0x08003528   0x08003528   0x00000018   Code   RO          863    i.tp_var_flush_tx   tp_var.o
-    0x08003540   0x08003540   0x00000008   Code   RO          864    i.tp_var_get_processor  tp_var.o
-    0x08003548   0x08003548   0x00000018   Code   RO          865    i.tp_var_init       tp_var.o
-    0x08003560   0x08003560   0x00000014   Code   RO          866    i.tp_var_tx_fifo_empty  tp_var.o
-    0x08003574   0x08003574   0x0000000e   Code   RO          800    i.tp_xmit_tx_data   tp_core.o
-    0x08003582   0x08003582   0x00000002   PAD
-    0x08003584   0x08003584   0x00000400   Data   RO          421    .constdata          bl_crc.o
-    0x08003984   0x08003984   0x00000098   Data   RO         1318    .constdata          diag_did.o
-    0x08003a1c   0x08003a1c   0x00000030   Data   RO         1383    .constdata          sec_algo.o
-    0x08003a4c   0x08003a4c   0x0000010b   Data   RO         1432    .constdata          aes.o
-    0x08003b57   0x08003b57   0x00000001   PAD
-    0x08003b58   0x08003b58   0x00000020   Data   RO         5396    Region$$Table       anon$$obj.o
+    0x08002404   0x08002404   0x00000048   Code   RO         1222    i.diag_reset_task   diag_reset.o
+    0x0800244c   0x0800244c   0x00000144   Code   RO         1128    i.diag_routine_control  diag_routine.o
+    0x08002590   0x08002590   0x0000001c   Code   RO         1129    i.diag_routine_pos  diag_routine.o
+    0x080025ac   0x080025ac   0x0000003a   Code   RO         1130    i.diag_routine_require_prog_l3_phys  diag_routine.o
+    0x080025e6   0x080025e6   0x00000084   Code   RO         1260    i.diag_security_access  diag_security.o
+    0x0800266a   0x0800266a   0x00000002   PAD
+    0x0800266c   0x0800266c   0x00000090   Code   RO         1261    i.diag_security_handle_req_seed  diag_security.o
+    0x080026fc   0x080026fc   0x000000a0   Code   RO         1262    i.diag_security_handle_send_key  diag_security.o
+    0x0800279c   0x0800279c   0x00000014   Code   RO         1263    i.diag_security_init  diag_security.o
+    0x080027b0   0x080027b0   0x00000020   Code   RO         1264    i.diag_security_is_level_unlocked  diag_security.o
+    0x080027d0   0x080027d0   0x00000010   Code   RO         1266    i.diag_security_level_to_mask  diag_security.o
+    0x080027e0   0x080027e0   0x00000014   Code   RO         1267    i.diag_security_lock  diag_security.o
+    0x080027f4   0x080027f4   0x00000018   Code   RO          984    i.diag_send_nrc     diag_runtime.o
+    0x0800280c   0x0800280c   0x0000000a   Code   RO          985    i.diag_send_pending  diag_runtime.o
+    0x08002816   0x08002816   0x00000020   Code   RO          986    i.diag_send_session_positive  diag_runtime.o
+    0x08002836   0x08002836   0x0000001c   Code   RO          958    i.diag_session_boot_prep_clear  diag_session.o
+    0x08002852   0x08002852   0x000000ca   Code   RO          959    i.diag_session_control  diag_session.o
+    0x0800291c   0x0800291c   0x00000042   Code   RO         1078    i.diag_tester_present  diag_services_app.o
+    0x0800295e   0x0800295e   0x00000002   PAD
+    0x08002960   0x08002960   0x00000010   Code   RO          987    i.diag_timer_init   diag_runtime.o
+    0x08002970   0x08002970   0x00000024   Code   RO          988    i.diag_timer_refresh_s3  diag_runtime.o
+    0x08002994   0x08002994   0x00000048   Code   RO          989    i.diag_timer_task   diag_runtime.o
+    0x080029dc   0x080029dc   0x000000c0   Code   RO         1158    i.diag_transfer_data  diag_download.o
+    0x08002a9c   0x08002a9c   0x00000044   Code   RO         1159    i.diag_transfer_exit  diag_download.o
+    0x08002ae0   0x08002ae0   0x0000000c   Code   RO          990    i.diag_var_get_session  diag_runtime.o
+    0x08002aec   0x08002aec   0x00000010   Code   RO          992    i.diag_var_is_default_session  diag_runtime.o
+    0x08002afc   0x08002afc   0x00000014   Code   RO          993    i.diag_var_is_extended_session  diag_runtime.o
+    0x08002b10   0x08002b10   0x00000014   Code   RO          994    i.diag_var_is_programming_session  diag_runtime.o
+    0x08002b24   0x08002b24   0x0000000c   Code   RO          995    i.diag_var_set_session  diag_runtime.o
+    0x08002b30   0x08002b30   0x00000100   Code   RO         1111    i.diag_write_data_by_id  diag_did_uds.o
+    0x08002c30   0x08002c30   0x00000014   Code   RO         1489    i.iap_clear_pending  iap_core.o
+    0x08002c44   0x08002c44   0x0000002c   Code   RO         1490    i.iap_erase_app_begin  iap_core.o
+    0x08002c70   0x08002c70   0x00000010   Code   RO         1491    i.iap_init          iap_core.o
+    0x08002c80   0x08002c80   0x00000028   Code   RO         1492    i.iap_is_busy       iap_core.o
+    0x08002ca8   0x08002ca8   0x00000044   Code   RO         1493    i.iap_program_block_begin  iap_core.o
+    0x08002cec   0x08002cec   0x00000020   Code   RO         1494    i.iap_reset_if_idle  iap_core.o
+    0x08002d0c   0x08002d0c   0x000000b0   Code   RO         1495    i.iap_task          iap_core.o
+    0x08002dbc   0x08002dbc   0x00000002   Code   RO         1538    i.lin_app_on_10_01_default_session  lin_app_if.o
+    0x08002dbe   0x08002dbe   0x00000002   Code   RO         1539    i.lin_app_on_10_02_programming_session  lin_app_if.o
+    0x08002dc0   0x08002dc0   0x00000002   Code   RO         1540    i.lin_app_on_10_03_extended_session  lin_app_if.o
+    0x08002dc2   0x08002dc2   0x00000002   Code   RO         1541    i.lin_app_on_11_01_hard_reset  lin_app_if.o
+    0x08002dc4   0x08002dc4   0x00000002   Code   RO         1542    i.lin_app_on_14_clear_diagnostic_info  lin_app_if.o
+    0x08002dc6   0x08002dc6   0x00000002   Code   RO         1549    i.lin_app_on_28_00_enable_rx_tx  lin_app_if.o
+    0x08002dc8   0x08002dc8   0x00000002   Code   RO         1550    i.lin_app_on_28_03_disable_rx_tx  lin_app_if.o
+    0x08002dca   0x08002dca   0x00000002   Code   RO         1553    i.lin_app_on_85_control_dtc_setting  lin_app_if.o
+    0x08002dcc   0x08002dcc   0x00000008   Code   RO          661    i.lin_var_get_slave_handle  lin_var.o
+    0x08002dd4   0x08002dd4   0x00000058   Code   RO          662    i.lin_var_init      lin_var.o
+    0x08002e2c   0x08002e2c   0x00000030   Code   RO          663    i.lin_var_on_s3_timeout  lin_var.o
+    0x08002e5c   0x08002e5c   0x00000008   Code   RO          664    i.lin_var_poll      lin_var.o
+    0x08002e64   0x08002e64   0x00000030   Code   RO          665    i.lin_var_prime_tx3d_from_tp  lin_var.o
+    0x08002e94   0x08002e94   0x00000050   Code   RO          666    i.lin_var_process_rx  lin_var.o
+    0x08002ee4   0x08002ee4   0x00000008   Code   RO          667    i.lin_var_recover   lin_var.o
+    0x08002eec   0x08002eec   0x0000001c   Code   RO          668    i.lin_var_start     lin_var.o
+    0x08002f08   0x08002f08   0x00000020   Code   RO          669    i.lin_var_tx3d_cache  lin_var.o
+    0x08002f28   0x08002f28   0x00000014   Code   RO          670    i.lin_var_tx3d_on_xmit_ok  lin_var.o
+    0x08002f3c   0x08002f3c   0x00000070   Code   RO          671    i.lin_var_xfer_complete  lin_var.o
+    0x08002fac   0x08002fac   0x000000c4   Code   RO          672    i.lin_var_xfer_start  lin_var.o
+    0x08003070   0x08003070   0x00000020   Code   RO            5    i.main              main.o
+    0x08003090   0x08003090   0x000000f0   Code   RO         1388    i.sec_algo_aes_cmac  sec_algo.o
+    0x08003180   0x08003180   0x0000002a   Code   RO         1389    i.sec_algo_aes_encrypt  sec_algo.o
+    0x080031aa   0x080031aa   0x00000002   PAD
+    0x080031ac   0x080031ac   0x00000034   Code   RO         1391    i.sec_algo_compute_key_level  sec_algo.o
+    0x080031e0   0x080031e0   0x00000040   Code   RO         1392    i.sec_algo_generate_subkey  sec_algo.o
+    0x08003220   0x08003220   0x00000016   Code   RO         1393    i.sec_algo_xor_block  sec_algo.o
+    0x08003236   0x08003236   0x00000024   Code   RO          789    i.tp_init           tp_core.o
+    0x0800325a   0x0800325a   0x0000001a   Code   RO          790    i.tp_nad_is_valid   tp_core.o
+    0x08003274   0x08003274   0x0000000c   Code   RO          791    i.tp_pdu_reset      tp_core.o
+    0x08003280   0x08003280   0x00000010   Code   RO          792    i.tp_queue_tx_frame  tp_core.o
+    0x08003290   0x08003290   0x00000014   Code   RO          793    i.tp_recv_rx_data   tp_core.o
+    0x080032a4   0x080032a4   0x00000012   Code   RO          794    i.tp_req_is_functional  tp_core.o
+    0x080032b6   0x080032b6   0x00000088   Code   RO          795    i.tp_request_cf     tp_core.o
+    0x0800333e   0x0800333e   0x0000005a   Code   RO          796    i.tp_request_ff     tp_core.o
+    0x08003398   0x08003398   0x000000a2   Code   RO          797    i.tp_request_process  tp_core.o
+    0x0800343a   0x0800343a   0x000000d0   Code   RO          798    i.tp_response_process  tp_core.o
+    0x0800350a   0x0800350a   0x00000008   Code   RO          903    i.tp_service_id_process  diag_dispatch_boot.o
+    0x08003512   0x08003512   0x0000000c   Code   RO          799    i.tp_transport_reset  tp_core.o
+    0x0800351e   0x0800351e   0x00000002   PAD
+    0x08003520   0x08003520   0x00000018   Code   RO          863    i.tp_var_flush_tx   tp_var.o
+    0x08003538   0x08003538   0x00000008   Code   RO          864    i.tp_var_get_processor  tp_var.o
+    0x08003540   0x08003540   0x00000018   Code   RO          865    i.tp_var_init       tp_var.o
+    0x08003558   0x08003558   0x00000014   Code   RO          866    i.tp_var_tx_fifo_empty  tp_var.o
+    0x0800356c   0x0800356c   0x0000000e   Code   RO          800    i.tp_xmit_tx_data   tp_core.o
+    0x0800357a   0x0800357a   0x00000002   PAD
+    0x0800357c   0x0800357c   0x00000400   Data   RO          421    .constdata          bl_crc.o
+    0x0800397c   0x0800397c   0x00000098   Data   RO         1329    .constdata          diag_did.o
+    0x08003a14   0x08003a14   0x00000030   Data   RO         1394    .constdata          sec_algo.o
+    0x08003a44   0x08003a44   0x0000010b   Data   RO         1443    .constdata          aes.o
+    0x08003b4f   0x08003b4f   0x00000001   PAD
+    0x08003b50   0x08003b50   0x00000020   Data   RO         5425    Region$$Table       anon$$obj.o
 
 
-    Execution Region RW_IRAM1 (Exec base: 0x20000000, Load base: 0x08003b78, Size: 0x00001960, Max: 0x00001ffc, ABSOLUTE)
+    Execution Region RW_IRAM1 (Exec base: 0x20000000, Load base: 0x08003b70, Size: 0x00001960, Max: 0x00001ffc, ABSOLUTE)
 
     Exec Addr    Load Addr    Size         Type   Attr      Idx    E Section Name        Object
 
-    0x20000000   0x08003b78   0x00000008   Data   RW          229    .data               bl_timer.o
-    0x20000008   0x08003b80   0x00000014   Data   RW          290    .data               bl_flash.o
-    0x2000001c   0x08003b94   0x00000004   Data   RW          422    .data               bl_crc.o
-    0x20000020   0x08003b98   0x00000008   Data   RW          461    .data               bl_boot.o
-    0x20000028   0x08003ba0   0x00000001   Data   RW          591    .data               lin_driver.o
-    0x20000029   0x08003ba1   0x00000003   PAD
-    0x2000002c   0x08003ba4   0x00000048   Data   RW          676    .data               lin_var.o
-    0x20000074   0x08003bec   0x0000001c   Data   RW          870    .data               tp_var.o
-    0x20000090   0x08003c08   0x00000008   Data   RW          871    .data               tp_var.o
-    0x20000098   0x08003c10   0x00000008   Data   RW          996    .data               diag_runtime.o
-    0x200000a0   0x08003c18   0x00000008   Data   RW         1221    .data               diag_reset.o
-    0x200000a8   0x08003c20   0x00000004   Data   RW         1258    .data               diag_security.o
-    0x200000ac   0x08003c24   0x00000010   Data   RW         1485    .data               iap_core.o
-    0x200000bc   0x08003c34   0x00000001   Data   RW         2244    .data               lcm32f039_dma.o
-    0x200000bd   0x08003c35   0x00000001   Data   RW         3436    .data               lcm32f039_pwr.o
-    0x200000be   0x08003c36   0x00000001   Data   RW         3650    .data               lcm32f039_rcc.o
-    0x200000bf   0x08003c37   0x00000001   PAD
+    0x20000000   0x08003b70   0x00000008   Data   RW          229    .data               bl_timer.o
+    0x20000008   0x08003b78   0x00000014   Data   RW          290    .data               bl_flash.o
+    0x2000001c   0x08003b8c   0x00000004   Data   RW          422    .data               bl_crc.o
+    0x20000020   0x08003b90   0x00000008   Data   RW          461    .data               bl_boot.o
+    0x20000028   0x08003b98   0x00000001   Data   RW          591    .data               lin_driver.o
+    0x20000029   0x08003b99   0x00000003   PAD
+    0x2000002c   0x08003b9c   0x00000048   Data   RW          676    .data               lin_var.o
+    0x20000074   0x08003be4   0x0000001c   Data   RW          870    .data               tp_var.o
+    0x20000090   0x08003c00   0x00000008   Data   RW          871    .data               tp_var.o
+    0x20000098   0x08003c08   0x00000008   Data   RW          996    .data               diag_runtime.o
+    0x200000a0   0x08003c10   0x00000008   Data   RW         1223    .data               diag_reset.o
+    0x200000a8   0x08003c18   0x00000004   Data   RW         1269    .data               diag_security.o
+    0x200000ac   0x08003c1c   0x00000010   Data   RW         1496    .data               iap_core.o
+    0x200000bc   0x08003c2c   0x00000001   Data   RW         2273    .data               lcm32f039_dma.o
+    0x200000bd   0x08003c2d   0x00000001   Data   RW         3465    .data               lcm32f039_pwr.o
+    0x200000be   0x08003c2e   0x00000001   Data   RW         3679    .data               lcm32f039_rcc.o
+    0x200000bf   0x08003c2f   0x00000001   PAD
     0x200000c0        -       0x00000040   Zero   RW          590    .bss                lin_driver.o
     0x20000100        -       0x00000009   Zero   RW          673    .bss                lin_var.o
     0x20000109        -       0x00000009   Zero   RW          674    .bss                lin_var.o
-    0x20000112   0x08003c37   0x00000002   PAD
+    0x20000112   0x08003c2f   0x00000002   PAD
     0x20000114        -       0x000000cc   Zero   RW          675    .bss                lin_var.o
     0x200001e0        -       0x00000200   Zero   RW          867    .bss                tp_var.o
     0x200003e0        -       0x00000226   Zero   RW          868    .bss                tp_var.o
-    0x20000606   0x08003c37   0x00000002   PAD
+    0x20000606   0x08003c2f   0x00000002   PAD
     0x20000608        -       0x00000024   Zero   RW          869    .bss                tp_var.o
     0x2000062c        -       0x00000210   Zero   RW         1160    .bss                diag_download.o
-    0x2000083c        -       0x00000010   Zero   RW         1257    .bss                diag_security.o
-    0x2000084c        -       0x00000112   Zero   RW         1317    .bss                diag_did.o
-    0x2000095e   0x08003c37   0x00000002   PAD
-    0x20000960        -       0x00001000   Zero   RW         5070    STACK               lcm32f039_startup.o
+    0x2000083c        -       0x00000010   Zero   RW         1268    .bss                diag_security.o
+    0x2000084c        -       0x00000112   Zero   RW         1328    .bss                diag_did.o
+    0x2000095e   0x08003c2f   0x00000002   PAD
+    0x20000960        -       0x00001000   Zero   RW         5099    STACK               lcm32f039_startup.o
 
 
 ==============================================================================
@@ -2726,11 +2732,11 @@ Image component sizes
        388          6          0          0          0       3287   diag_did_uds.o
        450          0          0          0          0       4517   diag_dispatch_boot.o
        540         30          0          0        528       6213   diag_download.o
-       164         10          0          8          0       2531   diag_reset.o
-       418         14          0          0          0       3263   diag_routine.o
+       164         10          0          8          0       2575   diag_reset.o
+       410         14          0          0          0       3259   diag_routine.o
        298         50          0          8          0       7426   diag_runtime.o
        524         44          0          4         16       7019   diag_security.o
-       310          0          0          0          0       3799   diag_services_app.o
+       310          0          0          0          0       3823   diag_services_app.o
        230          0          0          0          0       2447   diag_session.o
        396         36          0         16          0       5224   iap_core.o
          0          0          0          0          0      90124   lcm32f039_dac.o
@@ -2742,7 +2748,7 @@ Image component sizes
         28          8        192          0       4096        636   lcm32f039_startup.o
         80         10          0          0          0      84583   lcm32f039_tim.o
        394         18          0          0          0       6249   lcm32f039_uart.o
-        16          0          0          0          0       3630   lin_app_if.o
+        16          0          0          0          0       3775   lin_app_if.o
        832         14          0          1         64       7317   lin_driver.o
        208          0          0          0          0       2973   lin_fifo.o
        114          0          0          0          0       1769   lin_phy.o
@@ -2753,7 +2759,7 @@ Image component sizes
         76         24          0         36       1098       2678   tp_var.o
 
     ----------------------------------------------------------------------
-     13302        912       1716        192       6304     741796   Object Totals
+     13294        912       1716        192       6304     742005   Object Totals
          0          0         32          0          0          0   (incl. Generated)
         26          0          1          4          6          0   (incl. Padding)
 
@@ -2796,15 +2802,15 @@ Image component sizes
 
       Code (inc. data)   RO Data    RW Data    ZI Data      Debug   
 
-     13508        928       1716        192       6304     733492   Grand Totals
-     13508        928       1716        192       6304     733492   ELF Image Totals
-     13508        928       1716        192          0          0   ROM Totals
+     13500        928       1716        192       6304     733701   Grand Totals
+     13500        928       1716        192       6304     733701   ELF Image Totals
+     13500        928       1716        192          0          0   ROM Totals
 
 ==============================================================================
 
-    Total RO  Size (Code + RO Data)                15224 (  14.87kB)
+    Total RO  Size (Code + RO Data)                15216 (  14.86kB)
     Total RW  Size (RW Data + ZI Data)              6496 (   6.34kB)
-    Total ROM Size (Code + RO Data + RW Data)      15416 (  15.05kB)
+    Total ROM Size (Code + RO Data + RW Data)      15408 (  15.05kB)
 
 ==============================================================================
 

@@ -1,6 +1,6 @@
 /**
  * @file diag_session.c
- * @brief UDS 0x10 — shared Boot OEM matrix + App programming handoff
+ * @brief UDS 0x10 — Boot session matrix + App 10 02 DFU handoff (Wuling)
  */
 
 #include "diag_session.h"
@@ -14,6 +14,9 @@
 #include "tp_core.h"
 #include "lin_var.h"
 #include "lin_app_if.h"
+#if BL_IS_APP()
+#include "diag_reset.h"
+#endif
 
 #if BL_IS_BOOT()
 static void diag_session_boot_prep_clear(void)
@@ -86,7 +89,7 @@ void diag_session_control(LIN_S_TL_PROCESSOR_STRU *psProcessor, uint8_t *pu8Data
     case BL_DIAG_SUBFUNC_DEFAULT_SESSION:
       diag_var_set_session(DIAG_SESSION_DEFAULT);
       diag_security_lock();
-      lin_app_on_session_default();
+      lin_app_on_10_01_default_session();
       if (u8Suppress == 0u)
         diag_send_session_positive(psProcessor, BL_DIAG_SUBFUNC_DEFAULT_SESSION);
       break;
@@ -96,7 +99,7 @@ void diag_session_control(LIN_S_TL_PROCESSOR_STRU *psProcessor, uint8_t *pu8Data
       diag_var_set_session(DIAG_SESSION_PROGRAMMING);
       diag_security_lock();
       diag_timer_refresh_s3();
-      lin_app_on_session_programming();
+      lin_app_on_10_02_programming_session();
       if (u8Suppress == 0u)
         diag_send_session_positive(psProcessor, BL_DIAG_SUBFUNC_PROG_SESSION);
       break;
@@ -106,7 +109,7 @@ void diag_session_control(LIN_S_TL_PROCESSOR_STRU *psProcessor, uint8_t *pu8Data
       diag_var_set_session(DIAG_SESSION_EXTENDED);
       diag_security_lock();
       diag_timer_refresh_s3();
-      lin_app_on_session_extended();
+      lin_app_on_10_03_extended_session();
       if (u8Suppress == 0u)
         diag_send_session_positive(psProcessor, BL_DIAG_SUBFUNC_EXT_SESSION);
       break;
@@ -116,13 +119,13 @@ void diag_session_control(LIN_S_TL_PROCESSOR_STRU *psProcessor, uint8_t *pu8Data
       break;
   }
 #else
-  /* App: session switch only; enter Boot solely via 11 01 + DFU magic */
+  /* App: 10 02 → DFU magic + reset into Boot Programming (Wuling); 11 01 also enters Boot */
   switch (u8Target)
   {
     case BL_DIAG_SUBFUNC_DEFAULT_SESSION:
       diag_security_lock();
       diag_var_set_session(DIAG_SESSION_DEFAULT);
-      lin_app_on_session_default();
+      lin_app_on_10_01_default_session();
       if (u8Suppress == 0u)
         diag_send_session_positive(psProcessor, BL_DIAG_SUBFUNC_DEFAULT_SESSION);
       break;
@@ -141,16 +144,18 @@ void diag_session_control(LIN_S_TL_PROCESSOR_STRU *psProcessor, uint8_t *pu8Data
       diag_security_lock();
       diag_var_set_session(DIAG_SESSION_PROGRAMMING);
       diag_timer_refresh_s3();
-      lin_app_on_session_programming();
+      /* Stop actuators; reply 7F 10 78; Boot queues final 50 02 after stay. */
+      lin_app_on_10_02_programming_session();
       if (u8Suppress == 0u)
-        diag_send_session_positive(psProcessor, BL_DIAG_SUBFUNC_PROG_SESSION);
+        diag_send_pending(psProcessor, BL_DIAG_SID_SESSION_CONTROL);
+      diag_dfu_schedule_programming();
       break;
 
     case BL_DIAG_SUBFUNC_EXT_SESSION:
       diag_security_lock();
       diag_var_set_session(DIAG_SESSION_EXTENDED);
       diag_timer_refresh_s3();
-      lin_app_on_session_extended();
+      lin_app_on_10_03_extended_session();
       if (u8Suppress == 0u)
         diag_send_session_positive(psProcessor, BL_DIAG_SUBFUNC_EXT_SESSION);
       break;

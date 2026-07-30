@@ -29,17 +29,19 @@ void diag_clear_dtc(LIN_S_TL_PROCESSOR_STRU *psProcessor, uint8_t *pu8Data, uint
   }
 
   (void)pu8Data;
-  lin_app_on_clear_dtc();
+  lin_app_on_14_clear_diagnostic_info();
   tp_response_process(psProcessor, BL_DIAG_RSID_CLEAR_DTC, 0, 0u);
 }
 
 /* ======================== 0x19 ReadDTCInformation ======================== */
 
+#define DIAG_RDTI_RESP_MAX  64u
+
 void diag_read_dtc_info(LIN_S_TL_PROCESSOR_STRU *psProcessor, uint8_t *pu8Data, uint32_t u32Length)
 {
-  uint8_t u8Sub;
-  uint8_t au8Resp[8];
-  uint8_t u8Len;
+  uint8_t  u8Sub;
+  uint8_t  au8Resp[DIAG_RDTI_RESP_MAX];
+  uint16_t u16Len;
 
   if ((psProcessor == 0) || (pu8Data == 0) || (u32Length < 1u))
   {
@@ -54,7 +56,8 @@ void diag_read_dtc_info(LIN_S_TL_PROCESSOR_STRU *psProcessor, uint8_t *pu8Data, 
     return;
   }
 
-  u8Sub = pu8Data[0];
+  u8Sub  = pu8Data[0];
+  u16Len = 0u;
 
   switch (u8Sub)
   {
@@ -64,13 +67,16 @@ void diag_read_dtc_info(LIN_S_TL_PROCESSOR_STRU *psProcessor, uint8_t *pu8Data, 
         diag_send_nrc(psProcessor, BL_DIAG_SID_READ_DTC_INFO, BL_DIAG_NRC_IMLOIF);
         return;
       }
-      lin_app_on_rdti_01(pu8Data[1]);
-      au8Resp[0] = 0x01u;
-      au8Resp[1] = DIAG_RDTI_STATUS_AVAIL_MASK;
-      au8Resp[2] = DIAG_RDTI_DTC_FORMAT_ISO14229;
-      au8Resp[3] = 0x00u;
-      au8Resp[4] = 0x00u;
-      u8Len = 5u;
+      u16Len = lin_app_on_19_01_number_of_dtc_by_status_mask(pu8Data[1], au8Resp, DIAG_RDTI_RESP_MAX);
+      if (u16Len == 0u)
+      {
+        au8Resp[0] = 0x01u;
+        au8Resp[1] = DIAG_RDTI_STATUS_AVAIL_MASK;
+        au8Resp[2] = DIAG_RDTI_DTC_FORMAT_ISO14229;
+        au8Resp[3] = 0x00u;
+        au8Resp[4] = 0x00u;
+        u16Len = 5u;
+      }
       break;
 
     case 0x02u:
@@ -79,10 +85,13 @@ void diag_read_dtc_info(LIN_S_TL_PROCESSOR_STRU *psProcessor, uint8_t *pu8Data, 
         diag_send_nrc(psProcessor, BL_DIAG_SID_READ_DTC_INFO, BL_DIAG_NRC_IMLOIF);
         return;
       }
-      lin_app_on_rdti_02(pu8Data[1]);
-      au8Resp[0] = 0x02u;
-      au8Resp[1] = DIAG_RDTI_STATUS_AVAIL_MASK;
-      u8Len = 2u;
+      u16Len = lin_app_on_19_02_dtc_by_status_mask(pu8Data[1], au8Resp, DIAG_RDTI_RESP_MAX);
+      if (u16Len == 0u)
+      {
+        au8Resp[0] = 0x02u;
+        au8Resp[1] = DIAG_RDTI_STATUS_AVAIL_MASK;
+        u16Len = 2u;
+      }
       break;
 
     case 0x04u:
@@ -91,13 +100,13 @@ void diag_read_dtc_info(LIN_S_TL_PROCESSOR_STRU *psProcessor, uint8_t *pu8Data, 
         diag_send_nrc(psProcessor, BL_DIAG_SID_READ_DTC_INFO, BL_DIAG_NRC_IMLOIF);
         return;
       }
-      lin_app_on_rdti_04(pu8Data[1], pu8Data[2], pu8Data[3], pu8Data[4]);
-      au8Resp[0] = 0x04u;
-      au8Resp[1] = pu8Data[1];
-      au8Resp[2] = pu8Data[2];
-      au8Resp[3] = pu8Data[3];
-      au8Resp[4] = pu8Data[4];
-      u8Len = 5u;
+      u16Len = lin_app_on_19_04_snapshot_record_by_dtc(pu8Data[1], pu8Data[2], pu8Data[3], pu8Data[4],
+                                 au8Resp, DIAG_RDTI_RESP_MAX);
+      if (u16Len == 0u)
+      {
+        diag_send_nrc(psProcessor, BL_DIAG_SID_READ_DTC_INFO, BL_DIAG_NRC_ROOR);
+        return;
+      }
       break;
 
     case 0x06u:
@@ -106,20 +115,27 @@ void diag_read_dtc_info(LIN_S_TL_PROCESSOR_STRU *psProcessor, uint8_t *pu8Data, 
         diag_send_nrc(psProcessor, BL_DIAG_SID_READ_DTC_INFO, BL_DIAG_NRC_IMLOIF);
         return;
       }
-      lin_app_on_rdti_06(pu8Data[1], pu8Data[2], pu8Data[3], pu8Data[4]);
-      au8Resp[0] = 0x06u;
-      au8Resp[1] = pu8Data[1];
-      au8Resp[2] = pu8Data[2];
-      au8Resp[3] = pu8Data[3];
-      au8Resp[4] = pu8Data[4];
-      u8Len = 5u;
+      u16Len = lin_app_on_19_06_extended_data_by_dtc(pu8Data[1], pu8Data[2], pu8Data[3], pu8Data[4],
+                                 au8Resp, DIAG_RDTI_RESP_MAX);
+      if (u16Len == 0u)
+      {
+        au8Resp[0] = 0x06u;
+        au8Resp[1] = pu8Data[1];
+        au8Resp[2] = pu8Data[2];
+        au8Resp[3] = pu8Data[3];
+        au8Resp[4] = pu8Data[4];
+        u16Len = 5u;
+      }
       break;
 
     case 0x0Au:
-      lin_app_on_rdti_0A();
-      au8Resp[0] = 0x0Au;
-      au8Resp[1] = DIAG_RDTI_STATUS_AVAIL_MASK;
-      u8Len = 2u;
+      u16Len = lin_app_on_19_0A_supported_dtc(au8Resp, DIAG_RDTI_RESP_MAX);
+      if (u16Len == 0u)
+      {
+        au8Resp[0] = 0x0Au;
+        au8Resp[1] = DIAG_RDTI_STATUS_AVAIL_MASK;
+        u16Len = 2u;
+      }
       break;
 
     default:
@@ -127,7 +143,7 @@ void diag_read_dtc_info(LIN_S_TL_PROCESSOR_STRU *psProcessor, uint8_t *pu8Data, 
       return;
   }
 
-  tp_response_process(psProcessor, BL_DIAG_RSID_READ_DTC_INFO, au8Resp, u8Len);
+  tp_response_process(psProcessor, BL_DIAG_RSID_READ_DTC_INFO, au8Resp, (uint32_t)u16Len);
 }
 
 /* ======================== 0x28 CommunicationControl ======================== */
@@ -157,10 +173,10 @@ void diag_communication_control(LIN_S_TL_PROCESSOR_STRU *psProcessor, uint8_t *p
   switch (u8Sf)
   {
     case 0x00u:
-      lin_app_on_comm_enable();
+      lin_app_on_28_00_enable_rx_tx();
       break;
     case 0x03u:
-      lin_app_on_comm_disable();
+      lin_app_on_28_03_disable_rx_tx();
       break;
     default:
       diag_send_nrc(psProcessor, BL_DIAG_SID_COMM_CONTROL, BL_DIAG_NRC_SFNS);
@@ -235,7 +251,7 @@ void diag_control_dtc_setting(LIN_S_TL_PROCESSOR_STRU *psProcessor, uint8_t *pu8
     return;
   }
 
-  lin_app_on_dtc_setting(u8Sf);
+  lin_app_on_85_control_dtc_setting(u8Sf);
 
   if ((u8SubFunc & 0x80u) != 0u)
     return;

@@ -55,7 +55,7 @@
 #define BL_RAM_END              (BL_RAM_BASE + BL_RAM_SIZE)
 
 #define BL_DFU_MODE_REG_ADDR    (BL_RAM_END - 4u)
-/* App→Boot DFU handoff: single magic */
+/* App→Boot DFU handoff (10 02 / 11 01): one magic is enough */
 #define BL_DFU_MODE_MAGIC         0xFE32CABEu
 
 #define BL_RESET_DELAY_LOOPS      500000u

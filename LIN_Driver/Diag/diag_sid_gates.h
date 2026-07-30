@@ -13,22 +13,25 @@
  *   Sess = session required | Phys = physical addressing only
  *   Sec  = security level   | — = no extra gate at this layer
  *
+ * App Programming session: no UDS served (dispatch SNSIAS). 10 02 only sets
+ * Programming then DFU-resets into Boot; host must not stay in App Prog.
+ *
  * | SID  | Name              | App gates                         | Boot gates                        | Where              |
  * |------|-------------------|-----------------------------------|-----------------------------------|--------------------|
- * | 0x10 | SessionControl    | — (handler)                       | — (handler)                       | diag_session       |
- * | 0x11 | ECUReset          | — (handler; App 11 01)            | — (handler)                       | diag_reset         |
- * | 0x14 | ClearDTC          | — -> lin_app_on_14_*              | — -> callback/stub                | diag_services_app  |
- * | 0x19 | ReadDTCInfo       | App only; — -> lin_app_on_19_*    | SNS (not in Boot profile)         | diag_services_app  |
- * | 0x22 | ReadDataById      | all sess, no sec                  | all sess, no sec                  | diag_did_uds       |
- * | 0x27 | SecurityAccess    | Extended sess                     | Programming sess                  | dispatch app/boot  |
- * | 0x28 | CommControl       | Ext (in handler)                  | (handler)                         | diag_services_app  |
+ * | 0x10 | SessionControl    | Def/Ext (10 02 Ext+Phys→Boot)     | — (handler)                       | diag_session       |
+ * | 0x11 | ECUReset          | Def/Ext (handler)                 | — (handler)                       | diag_reset         |
+ * | 0x14 | ClearDTC          | Def/Ext                           | Def/Ext                           | diag_services_app  |
+ * | 0x19 | ReadDTCInfo       | Def/Ext; App only                 | SNS                               | diag_services_app  |
+ * | 0x22 | ReadDataById      | Def/Ext, no sec                   | all sess, no sec                  | diag_did_uds       |
+ * | 0x27 | SecurityAccess    | Extended                          | Programming                       | dispatch app/boot  |
+ * | 0x28 | CommControl       | Ext                               | Ext (handler)                     | diag_services_app  |
  * | 0x2E | WriteDataById     | Ext + Phys + Level1               | Prog + Phys + Level3              | did_uds / boot     |
- * | 0x31 | RoutineControl    | 0203 Ext/Prog (in handler)        | per-RID in diag_routine           | diag_routine       |
+ * | 0x31 | RoutineControl    | 0203 Ext only                     | 0203 Ext; flash RIDs Prog+L3      | diag_routine       |
  * | 0x34 | RequestDownload   | SNS                               | Prog + Phys + Level3              | boot only          |
  * | 0x36 | TransferData      | SNS                               | Prog + Phys                       | boot only          |
  * | 0x37 | TransferExit      | SNS                               | Prog + Phys                       | boot only          |
- * | 0x3E | TesterPresent     | —                                 | —                                 | diag_session       |
- * | 0x85 | ControlDTCSetting | — -> lin_app_on_85_*              | —                                 | diag_services_app  |
+ * | 0x3E | TesterPresent     | Def/Ext                           | —                                 | diag_services_app  |
+ * | 0x85 | ControlDTCSetting | Ext                               | Ext                               | diag_services_app  |
  *
  * DID F201 (App calib): Diag calls lin_app_on_22_f201_* / lin_app_on_2e_f201_*;
  * NVM on/off is App policy (APP_CALIB_USE_NVM), not in this table.

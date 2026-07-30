@@ -4,8 +4,8 @@
  *
  * Flash path (Programming + Level3):
  *   FF01 deps (stub OK) → FF00 erase → 34/36/37 → DFFF CRC → DD02 sign (stub OK)
- * Extended:
- *   0203 programming conditions (stub OK; App + Boot)
+ * Extended only:
+ *   0203 programming conditions (stub OK; App + Boot; before 10 02)
  */
 
 #include "diag_routine.h"
@@ -100,9 +100,8 @@ void diag_routine_control(LIN_S_TL_PROCESSOR_STRU *psProcessor, uint8_t *pu8Data
   switch (u16RoutineId)
   {
     case BL_DIAG_ROUTINE_PROG_COND:
-      /* Session 03 Extended (also accept Programming). Stub → success. */
-      if ((diag_var_is_extended_session() == 0u) &&
-          (diag_var_is_programming_session() == 0u))
+      /* OEM: Extended only (before 10 02); not allowed in Programming. */
+      if (diag_var_is_extended_session() == 0u)
       {
         diag_send_nrc(psProcessor, BL_DIAG_SID_ROUTINE_CONTROL, BL_DIAG_NRC_SNSIAS);
         return;

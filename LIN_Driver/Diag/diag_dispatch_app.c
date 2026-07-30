@@ -5,6 +5,9 @@
  * Boot builds use diag_dispatch_boot_process() instead.
  * Gate matrix: diag_sid_gates.h
  *
+ * App never stays in Programming for UDS: 10 02 sets Programming then DFU→Boot.
+ * Any request while already in Programming is rejected (SNSIAS).
+ *
  * Note: 0x2E Extended+Phys+Level1 is enforced in diag_write_data_by_id()
  * (diag_did_uds.c), not in this switch.
  *
@@ -30,6 +33,13 @@ void diag_dispatch_app_process(LIN_S_TL_PROCESSOR_STRU *psProcessor,
 {
   tp_var_flush_tx();
   diag_timer_refresh_s3();
+
+  /* Programming is only a handoff flag before reset; no App UDS in that session. */
+  if (diag_var_is_programming_session() != 0u)
+  {
+    diag_send_nrc(psProcessor, u8Sid, BL_DIAG_NRC_SNSIAS);
+    return;
+  }
 
   switch (u8Sid)
   {

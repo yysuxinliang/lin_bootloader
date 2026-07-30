@@ -1,6 +1,6 @@
 /**
  * @file diag_reset.c
- * @brief UDS 0x11 — Boot: all sessions; App: Default/Extended + DFU magic
+ * @brief UDS 0x11 ECUReset + App DFU delayed reset (11 01 / 10 02 handoff)
  */
 
 #include "diag_reset.h"
@@ -14,7 +14,7 @@
 #include "lin_fifo.h"
 #include "lin_app_if.h"
 
-#define DIAG_RESET_MIN_WAIT_MS   10u
+#define DIAG_RESET_MIN_WAIT_MS   30u
 #define DIAG_RESET_MAX_WAIT_MS   200u
 
 #if !BL_STAY_IN_BOOT
@@ -41,7 +41,6 @@ static uint8_t diag_reset_tx_fifo_empty(void)
 void diag_ecu_reset(LIN_S_TL_PROCESSOR_STRU *psProcessor, uint8_t *pu8Data, uint32_t u32Length)
 {
   uint8_t u8SubFunc;
-  uint8_t u8Resp;
 
   if ((psProcessor == 0) || (pu8Data == 0) || (u32Length < 1u))
   {
@@ -71,21 +70,20 @@ void diag_ecu_reset(LIN_S_TL_PROCESSOR_STRU *psProcessor, uint8_t *pu8Data, uint
 #if BL_IS_APP()
   /*
    * Enter Boot via DFU magic: reply 7F 11 78 here;
-   * Boot finishes the pending UDS response in bl_boot_on_stay()
-   * (DFU from App 10 02 → Boot queues 50 02).
+   * Boot queues final 51 01 in bl_boot_on_stay().
    */
   if ((u8SubFunc & 0x80u) == 0u)
     diag_send_pending(psProcessor, BL_DIAG_SID_ECU_RESET);
 
-  lin_app_on_ecu_reset();
+  lin_app_on_11_01_hard_reset();
 #else
   if ((u8SubFunc & 0x80u) == 0u)
   {
-    u8Resp = BL_DIAG_SUBFUNC_HARD_RESET;
+    uint8_t u8Resp = BL_DIAG_SUBFUNC_HARD_RESET;
     tp_response_process(psProcessor, 0x51u, &u8Resp, 1u);
   }
 
-  lin_app_on_ecu_reset();
+  lin_app_on_11_01_hard_reset();
 
 #if !BL_STAY_IN_BOOT
   s_u8ResetPending  = 1u;
@@ -94,7 +92,7 @@ void diag_ecu_reset(LIN_S_TL_PROCESSOR_STRU *psProcessor, uint8_t *pu8Data, uint
 #endif
 }
 
-void diag_reset_schedule(void)
+static void diag_dfu_arm_reset(void)
 {
 #if BL_IS_APP()
   *(volatile uint32_t *)BL_DFU_MODE_REG_ADDR = BL_DFU_MODE_MAGIC;
@@ -104,6 +102,17 @@ void diag_reset_schedule(void)
   s_u8ResetPending  = 1u;
   s_u32ResetStartMs = bl_timer_get_ms();
 #endif
+}
+
+void diag_reset_schedule(void)
+{
+  diag_dfu_arm_reset();
+}
+
+void diag_dfu_schedule_programming(void)
+{
+  /* Same magic as 11 01; Boot on_stay always finishes as Programming + 50 02. */
+  diag_dfu_arm_reset();
 }
 
 uint8_t diag_reset_is_pending(void)
