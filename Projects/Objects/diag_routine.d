@@ -9,3 +9,4 @@
 .\objects\diag_routine.o: ..\LIN_Driver\Iap\iap_core.h
 .\objects\diag_routine.o: ..\LIN_Driver\Platform\bl_flash.h
 .\objects\diag_routine.o: ..\LIN_Driver\Config\diag_cfg.h
+.\objects\diag_routine.o: ..\LIN_Driver\AppIf\lin_app_if.h

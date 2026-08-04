@@ -23,8 +23,6 @@
 
 /* ---- Build ---- */
 #define BL_STAY_IN_BOOT         0
-/* 1 = UART1(PA2/PA3@256000) print DFU magic on Boot entry; set 0 when done */
-#define BL_DEBUG_DFU_MAGIC      0
 /* LCM32F039 measured HSI/RCH; SysTick uses RCC_GetClockFreq() at runtime */
 #define BL_CPU_CLK_HZ           16000000u
 

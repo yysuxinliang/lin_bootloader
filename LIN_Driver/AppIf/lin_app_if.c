@@ -67,6 +67,13 @@ LIN_APP_WEAK uint16_t lin_app_on_19_0A_supported_dtc(uint8_t *pu8Out, uint16_t u
 
 LIN_APP_WEAK void lin_app_on_28_00_enable_rx_tx(void) { }
 LIN_APP_WEAK void lin_app_on_28_03_disable_rx_tx(void) { }
+
+/* Boot / no-actuator: programming conditions always pass. */
+LIN_APP_WEAK uint8_t lin_app_on_31_0203_prog_cond_check(void)
+{
+  return 0u; /* ACK */
+}
+
 LIN_APP_WEAK void lin_app_on_85_control_dtc_setting(uint8_t u8Enable) { (void)u8Enable; }
 
 LIN_APP_WEAK uint8_t lin_app_on_22_f201_read(uint8_t *pu8Buf, uint8_t *pu8Len)

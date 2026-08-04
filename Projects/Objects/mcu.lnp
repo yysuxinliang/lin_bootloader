@@ -7,7 +7,6 @@
 ".\objects\bl_flash.o"
 ".\objects\bl_crc.o"
 ".\objects\bl_boot.o"
-".\objects\bl_system.o"
 ".\objects\lin_phy.o"
 ".\objects\lin_driver.o"
 ".\objects\lin_var.o"

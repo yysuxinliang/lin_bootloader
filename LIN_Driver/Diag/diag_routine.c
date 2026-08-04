@@ -5,7 +5,7 @@
  * Flash path (Programming + Level3):
  *   FF01 deps (stub OK) → FF00 erase → 34/36/37 → DFFF CRC → DD02 sign (stub OK)
  * Extended only:
- *   0203 programming conditions (stub OK; App + Boot; before 10 02)
+ *   0203 programming conditions (App checks via lin_app_if; before 10 02)
  */
 
 #include "diag_routine.h"
@@ -16,6 +16,7 @@
 #include "bl_flash.h"
 #include "diag_cfg.h"
 #include "tp_core.h"
+#include "lin_app_if.h"
 
 static uint16_t diag_routine_get_id(const uint8_t *pu8Data)
 {
@@ -35,10 +36,14 @@ static void diag_routine_pos(LIN_S_TL_PROCESSOR_STRU *psProcessor,
   tp_response_process(psProcessor, 0x71u, au8Resp, 4u);
 }
 
-/** Placeholder: OEM programming-condition checks (voltage/speed/...). Always OK for now. */
+/** RID 0203: App implements real gates; Boot weak stub returns ACK. */
 static uint8_t diag_routine_prog_cond_check(void)
 {
-  return BL_DIAG_ROUTINE_ACK;
+  uint8_t u8Status = lin_app_on_31_0203_prog_cond_check();
+
+  if (u8Status == BL_DIAG_ROUTINE_ACK)
+    return BL_DIAG_ROUTINE_ACK;
+  return BL_DIAG_ROUTINE_NACK;
 }
 
 /** Placeholder: OEM compatibility / dependency check. Always OK for now. */

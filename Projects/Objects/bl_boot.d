@@ -5,11 +5,11 @@
 .\objects\bl_boot.o: ..\LIN_Driver\Config\ecu_memory.h
 .\objects\bl_boot.o: ..\LIN_Driver\Platform\bl_flash.h
 .\objects\bl_boot.o: ..\LIN_Driver\Config\diag_cfg.h
-.\objects\bl_boot.o: ..\LIN_Driver\Platform\bl_system.h
 .\objects\bl_boot.o: ..\LIN_Driver\Diag\diag_runtime.h
 .\objects\bl_boot.o: ..\LIN_Driver\Tp\tp_core.h
 .\objects\bl_boot.o: ..\LIN_Driver\Lin\lin_fifo.h
 .\objects\bl_boot.o: ..\LIN_Driver\Diag\diag_security.h
+.\objects\bl_boot.o: ..\LIN_Driver\Diag\diag_did.h
 .\objects\bl_boot.o: ..\LIN_Driver\Tp\tp_var.h
 .\objects\bl_boot.o: ..\LIN_Driver\Lin\lin_var.h
 .\objects\bl_boot.o: ..\LIN_Driver\Lin\lin_driver.h

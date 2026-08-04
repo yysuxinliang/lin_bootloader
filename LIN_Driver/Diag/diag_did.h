@@ -60,4 +60,11 @@ uint8_t  diag_did_read(uint16_t u16Did, uint8_t *pu8Buf, uint8_t *pu8Len);
 uint8_t  diag_did_is_writable(uint16_t u16Did);
 uint8_t  diag_did_write(uint16_t u16Did, const uint8_t *pu8Buf, uint8_t u8Len);
 
+#if BL_IS_BOOT()
+/** F0F1 programming-attempt +1 in RAM; mark NVM save pending (no Flash erase here). */
+void     diag_did_inc_prog_attempt(void);
+/** Main-loop: when Flash idle, persist pending DID NVM (e.g. F0F1). */
+void     diag_did_nvm_task(void);
+#endif
+
 #endif /* DIAG_DID_H */

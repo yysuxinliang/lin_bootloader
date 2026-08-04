@@ -56,7 +56,7 @@
 #define BL_DIAG_ROUTINE_CHECK_DEP        0xFF01u  /* checkProgrammingDependencies */
 #define BL_DIAG_ROUTINE_CRC_CHECK        0xDFFFu  /* checkProgrammingIntegrity */
 #define BL_DIAG_ROUTINE_SEC_SIGN         0xDD02u  /* security signature check (stub) */
-#define BL_DIAG_ROUTINE_PROG_COND        0x0203u  /* programming condition check (stub) */
+#define BL_DIAG_ROUTINE_PROG_COND        0x0203u  /* programming condition check (App) */
 
 /* ISO 14229: P2=50ms (1ms/LSB), P2*=5000ms (10ms/LSB => 500) */
 #define BL_DIAG_P2_ENCODE_HI          0x00u

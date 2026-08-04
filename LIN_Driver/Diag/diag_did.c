@@ -54,6 +54,9 @@ typedef struct DIAG_S_DID_NVM_IMAGE_STRU_
 } DIAG_S_DID_NVM_IMAGE_STRU;
 
 static DIAG_S_DID_NVM_IMAGE_STRU s_sNvmImage;
+#if BL_IS_BOOT()
+static uint8_t s_u8NvmSavePending;
+#endif
 
 /* -------------------------------------------------------------------------- */
 /* RAM mirror + DID table                                                     */
@@ -262,6 +265,12 @@ static uint8_t diag_did_persist_did(uint16_t u16Did)
     case DIAG_DID_ID_F1B2:
       memcpy(psPay->au8F1B2, pu8Field, DIAG_DID_F1B2_LEN);
       break;
+    case DIAG_DID_ID_F0F1:
+      memcpy(psPay->au8F0F1, pu8Field, DIAG_DID_F0F1_LEN);
+      break;
+    case DIAG_DID_ID_F0F3:
+      memcpy(psPay->au8F0F3, pu8Field, DIAG_DID_F0F3_LEN);
+      break;
     default:
       return 2u;
   }
@@ -374,3 +383,37 @@ uint8_t diag_did_write(uint16_t u16Did, const uint8_t *pu8Buf, uint8_t u8Len)
 
   return 0u;
 }
+
+#if BL_IS_BOOT()
+void diag_did_inc_prog_attempt(void)
+{
+  uint32_t u32Cnt;
+
+  u32Cnt = ((uint32_t)s_sDid.au8F0F1[0] << 24) |
+           ((uint32_t)s_sDid.au8F0F1[1] << 16) |
+           ((uint32_t)s_sDid.au8F0F1[2] << 8) |
+           (uint32_t)s_sDid.au8F0F1[3];
+
+  if (u32Cnt < 0xFFFFFFFFu)
+    u32Cnt++;
+
+  s_sDid.au8F0F1[0] = (uint8_t)((u32Cnt >> 24) & 0xFFu);
+  s_sDid.au8F0F1[1] = (uint8_t)((u32Cnt >> 16) & 0xFFu);
+  s_sDid.au8F0F1[2] = (uint8_t)((u32Cnt >> 8) & 0xFFu);
+  s_sDid.au8F0F1[3] = (uint8_t)(u32Cnt & 0xFFu);
+  memcpy(s_sNvmImage.sPay.au8F0F1, s_sDid.au8F0F1, DIAG_DID_F0F1_LEN);
+
+  s_u8NvmSavePending = 1u;
+}
+
+void diag_did_nvm_task(void)
+{
+  if (s_u8NvmSavePending == 0u)
+    return;
+  if (bl_flash_is_busy() != 0u)
+    return;
+
+  if (diag_did_flash_save() == 0u)
+    s_u8NvmSavePending = 0u;
+}
+#endif

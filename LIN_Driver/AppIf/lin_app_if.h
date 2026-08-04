@@ -95,6 +95,16 @@ void lin_app_on_28_00_enable_rx_tx(void);
 void lin_app_on_28_03_disable_rx_tx(void);
 
 /* ==================================================================
+ * UDS 0x31  RoutineControl — RID 0x0203 programmingConditions
+ *
+ * Return BL_DIAG_ROUTINE_ACK (0x00) or BL_DIAG_ROUTINE_NACK (0x01).
+ * App: motor stopped + output zero + Standby + no OV/UV/OT.
+ * Boot weak stub: ACK (no actuator).
+ * ================================================================== */
+
+uint8_t lin_app_on_31_0203_prog_cond_check(void);
+
+/* ==================================================================
  * UDS 0x85  ControlDTCSetting
  * @param u8Enable   0x01 = ON, 0x02 = OFF
  * ================================================================== */

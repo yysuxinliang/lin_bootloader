@@ -34,7 +34,7 @@
 ;һ����Ա�ǩ����һ����ַ�������ĵ�ַ�������ĵ�ַ�����ߴ����(section)�ĵ�ַ������ĵ�ַһ��Ϊ��ʼ��ַ,
 
 
-Stack_Size      EQU     0x00001000                        ; Bootloader ISR defer: 4KB stack (was 1KB)
+Stack_Size      EQU     0x00000800                        ; 2KB stack (static max ~664B + ISR/AES margin)
                                                                                                                                              ; (R13)SP=0x20000800 + Stack_Size; ����������ջ
                 AREA    STACK, NOINIT, READWRITE, ALIGN=3 ;�����������ԣ����뷽ʽ
 Stack_Mem       SPACE   Stack_Size                        ;space ָ�����ڷ�������ֽڵĿռ䣬����ʼ��Ϊ0���������ã������仰��ʾ��stace_mem��ʾ����ʼ��ַ���������Ĵ�СΪ1KB�ռ䱸�ò���ʼ��Ϊ0

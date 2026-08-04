@@ -424,11 +424,6 @@
               <FilePath>..\LIN_Driver\Platform\bl_boot.c</FilePath>
             </File>
             <File>
-              <FileName>bl_system.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>..\LIN_Driver\Platform\bl_system.c</FilePath>
-            </File>
-            <File>
               <FileName>lin_phy.c</FileName>
               <FileType>1</FileType>
               <FilePath>..\LIN_Driver\Lin\lin_phy.c</FilePath>
