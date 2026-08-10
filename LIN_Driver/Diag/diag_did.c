@@ -406,6 +406,27 @@ void diag_did_inc_prog_attempt(void)
   s_u8NvmSavePending = 1u;
 }
 
+void diag_did_inc_dep_check_ok(void)
+{
+  uint32_t u32Cnt;
+
+  u32Cnt = ((uint32_t)s_sDid.au8F0F3[0] << 24) |
+           ((uint32_t)s_sDid.au8F0F3[1] << 16) |
+           ((uint32_t)s_sDid.au8F0F3[2] << 8) |
+           (uint32_t)s_sDid.au8F0F3[3];
+
+  if (u32Cnt < 0xFFFFFFFFu)
+    u32Cnt++;
+
+  s_sDid.au8F0F3[0] = (uint8_t)((u32Cnt >> 24) & 0xFFu);
+  s_sDid.au8F0F3[1] = (uint8_t)((u32Cnt >> 16) & 0xFFu);
+  s_sDid.au8F0F3[2] = (uint8_t)((u32Cnt >> 8) & 0xFFu);
+  s_sDid.au8F0F3[3] = (uint8_t)(u32Cnt & 0xFFu);
+  memcpy(s_sNvmImage.sPay.au8F0F3, s_sDid.au8F0F3, DIAG_DID_F0F3_LEN);
+
+  s_u8NvmSavePending = 1u;
+}
+
 void diag_did_nvm_task(void)
 {
   if (s_u8NvmSavePending == 0u)

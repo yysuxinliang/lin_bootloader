@@ -12,6 +12,7 @@
 #include "diag_runtime.h"
 #include "diag_download.h"
 #include "diag_security.h"
+#include "diag_did.h"
 #include "iap_core.h"
 #include "bl_flash.h"
 #include "diag_cfg.h"
@@ -58,9 +59,23 @@ static uint8_t diag_routine_sec_sign_check(void)
   return BL_DIAG_ROUTINE_ACK;
 }
 
+/**
+ * Flash RIDs (FF00/FF01/DFFF/DD02): Programming + Phys + Level3 to execute.
+ * NRC order for OEM tests (e.g. Ext + locked → 33, not 7F):
+ *   Default        → 7F
+ *   Func addr      → 7E
+ *   Ext/Prog locked→ 33
+ *   Ext unlocked   → 7F (erase/download RIDs only in Programming)
+ *   Prog unlocked  → OK
+ */
 static uint8_t diag_routine_require_prog_l3_phys(LIN_S_TL_PROCESSOR_STRU *psProcessor)
 {
-  if (diag_var_is_programming_session() == 0u)
+  uint8_t u8ExtOrProg;
+
+  u8ExtOrProg = (uint8_t)((diag_var_is_extended_session() != 0u) ||
+                          (diag_var_is_programming_session() != 0u));
+
+  if (u8ExtOrProg == 0u)
   {
     diag_send_nrc(psProcessor, BL_DIAG_SID_ROUTINE_CONTROL, BL_DIAG_NRC_SNSIAS);
     return 0u;
@@ -73,6 +88,11 @@ static uint8_t diag_routine_require_prog_l3_phys(LIN_S_TL_PROCESSOR_STRU *psProc
   if (diag_security_is_level_unlocked(BL_DIAG_SEC_LEVEL_3) == 0u)
   {
     diag_send_nrc(psProcessor, BL_DIAG_SID_ROUTINE_CONTROL, BL_DIAG_NRC_SAD);
+    return 0u;
+  }
+  if (diag_var_is_programming_session() == 0u)
+  {
+    diag_send_nrc(psProcessor, BL_DIAG_SID_ROUTINE_CONTROL, BL_DIAG_NRC_SNSIAS);
     return 0u;
   }
   return 1u;
@@ -127,7 +147,18 @@ void diag_routine_control(LIN_S_TL_PROCESSOR_STRU *psProcessor, uint8_t *pu8Data
         diag_send_nrc(psProcessor, BL_DIAG_SID_ROUTINE_CONTROL, BL_DIAG_NRC_IMLOIF);
         return;
       }
-      diag_routine_pos(psProcessor, u16RoutineId, diag_routine_check_dependencies());
+      {
+        uint8_t u8Status = diag_routine_check_dependencies();
+
+        if (u8Status == BL_DIAG_ROUTINE_ACK)
+        {
+#if BL_IS_BOOT()
+          /* F0F3 success count: RAM +1; Flash via diag_did_nvm_task(). */
+          diag_did_inc_dep_check_ok();
+#endif
+        }
+        diag_routine_pos(psProcessor, u16RoutineId, u8Status);
+      }
       break;
 
     case BL_DIAG_ROUTINE_ERASE:

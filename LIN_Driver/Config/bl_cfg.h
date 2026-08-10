@@ -28,6 +28,6 @@
 
 /* ---- LIN protocol ---- */
 #define BL_LIN_BAUDRATE         19200u
-#define BL_NAD                  0x02u
+#define BL_NAD                  0x59u
 
 #endif /* BL_CFG_H */
