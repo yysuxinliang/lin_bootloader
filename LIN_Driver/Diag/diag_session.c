@@ -7,6 +7,7 @@
 #include "diag_runtime.h"
 #include "diag_security.h"
 #include "diag_download.h"
+#include "diag_did.h"
 #include "diag_cfg.h"
 #include "bl_cfg.h"
 #include "iap_core.h"
@@ -96,6 +97,8 @@ void diag_session_control(LIN_S_TL_PROCESSOR_STRU *psProcessor, uint8_t *pu8Data
 
     case BL_DIAG_SUBFUNC_PROG_SESSION:
       diag_session_boot_prep_clear();
+      /* F0F1: Boot-side 10 02 (virgin / bad App stay) — DFU stay also +1 in bl_boot_on_stay. */
+      diag_did_inc_prog_attempt();
       diag_var_set_session(DIAG_SESSION_PROGRAMMING);
       diag_security_lock();
       diag_timer_refresh_s3();
