@@ -24,9 +24,10 @@
  * | 0x19 | ReadDTCInfo       | Def/Ext; App only                 | SNS                               | diag_services_app  |
  * | 0x22 | ReadDataById      | Def/Ext, no sec                   | all sess, no sec                  | diag_did_uds       |
  * | 0x27 | SecurityAccess    | Extended                          | Programming                       | dispatch app/boot  |
- * | 0x28 | CommControl       | Ext                               | Ext (handler)                     | diag_services_app  |
- * | 0x2E | WriteDataById     | Ext + Phys + Level1               | Prog + Phys + Level3              | did_uds / boot     |
- * | 0x31 | RoutineControl    | 0203 Ext only                     | 0203 Ext; flash RIDs Prog+L3      | diag_routine       |
+ * | 0x28 | CommControl       | Ext                               | Ext|Prog (00/03)                      | diag_services_app  |
+ * | 0x2E | WriteDataById     | Ext + Phys + Level1               | Phys+L3; F184 Ext|Prog, else Prog | did_uds / boot     |
+ * | 0x2F | IOControlById     | Ext + Phys, DID 0200/03, no sec  | SNS                               | diag_services_app  |
+ * | 0x31 | RoutineControl    | 0203 Ext only                     | 0203 Ext; flash RIDs Ext|Prog+L3  | diag_routine       |
  * | 0x34 | RequestDownload   | SNS                               | Prog + Phys + Level3              | boot only          |
  * | 0x36 | TransferData      | SNS                               | Prog + Phys                       | boot only          |
  * | 0x37 | TransferExit      | SNS                               | Prog + Phys                       | boot only          |

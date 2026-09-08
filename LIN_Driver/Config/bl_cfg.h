@@ -23,8 +23,14 @@
 
 /* ---- Build ---- */
 #define BL_STAY_IN_BOOT         0
-/* LCM32F039 measured HSI/RCH; SysTick uses RCC_GetClockFreq() at runtime */
-#define BL_CPU_CLK_HZ           16000000u
+/* After App Valid: wait this long for 31 01 DD 01 before jump App */
+#define BL_STAY_IN_BOOT_WINDOW_MS  20u
+/* Boot: 48 MHz via HSI_SetSysClockTo48(); fixed BL_CPU_CLK_HZ for SysTick/UART */
+#if BL_IS_BOOT()
+#define BL_CPU_CLK_HZ           48000000u
+#else
+#define BL_CPU_CLK_HZ           48000000u  /* App fallback if RCC read fails */
+#endif
 
 /* ---- LIN protocol ---- */
 #define BL_LIN_BAUDRATE         19200u

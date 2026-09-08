@@ -21,6 +21,9 @@
 #define TP_REQ_ERR_LENGTH   3u
 #define TP_REQ_PENDING      4u
 
+/* LIN N_Cr: max wait for next CF after FF/CF. Timeout → drop PDU, no response. */
+#define TP_N_CR_TIMEOUT_MS  250u
+
 typedef enum LIN_E_TL_PCI_TYPE_ENUM_
 {
   LIN_TL_PCI_SF = 0,
@@ -102,6 +105,7 @@ typedef struct LIN_S_TL_PROCESSOR_STRU_
   uint8_t               u8PDUFrameIndex;
   uint16_t              u16PDUDataLength;
   uint16_t              u16PDUDataIndex;
+  uint32_t              u32NcrStartMs;
   uint32_t              u32ErrorCount;
 } LIN_S_TL_PROCESSOR_STRU;
 
@@ -110,6 +114,7 @@ void     tp_transport_reset(LIN_S_TL_PROCESSOR_STRU *psProcessor);
 void     tp_recv_rx_data(LIN_S_TL_PROCESSOR_STRU *psProcessor, const void *pvData, uint32_t u32Size);
 uint32_t tp_xmit_tx_data(LIN_S_TL_PROCESSOR_STRU *psProcessor, void *pvData, uint32_t u32Size);
 uint8_t  tp_request_process(LIN_S_TL_PROCESSOR_STRU *psProcessor);
+void     tp_ncr_task(LIN_S_TL_PROCESSOR_STRU *psProcessor);
 void     tp_response_process(LIN_S_TL_PROCESSOR_STRU *psProcessor, uint8_t u8RSid, void *pvData, uint32_t u32Length);
 void     tp_service_id_process(LIN_S_TL_PROCESSOR_STRU *psProcessor, uint8_t u8Sid, void *pvData, uint32_t u32Length);
 uint8_t  tp_nad_is_valid(LIN_S_TL_PROCESSOR_STRU *psProcessor, uint8_t u8Nad);

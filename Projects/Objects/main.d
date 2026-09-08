@@ -3,8 +3,12 @@
 .\objects\main.o: ..\App\inc\bl_scheduler.h
 .\objects\main.o: ..\LIN_Driver\Platform\bl_boot.h
 .\objects\main.o: D:\Keil_MDK535\ARM\ARMCC\Bin\..\include\stdint.h
-.\objects\main.o: ..\LIN_Driver\Lin\lin_var.h
 .\objects\main.o: ..\LIN_Driver\Config\bl_cfg.h
+.\objects\main.o: ..\LIN_Driver\Platform\bl_timer.h
+.\objects\main.o: ..\LIN_Driver\Diag\diag_routine.h
+.\objects\main.o: ..\LIN_Driver\Tp\tp_core.h
+.\objects\main.o: ..\LIN_Driver\Lin\lin_fifo.h
+.\objects\main.o: ..\LIN_Driver\Lin\lin_var.h
 .\objects\main.o: ..\LIN_Driver\Lin\lin_driver.h
 .\objects\main.o: ..\LIN_Driver\Lin\lin_phy.h
 .\objects\main.o: ..\Device\Include\lcm32f039.h

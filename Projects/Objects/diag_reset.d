@@ -4,6 +4,7 @@
 .\objects\diag_reset.o: D:\Keil_MDK535\ARM\ARMCC\Bin\..\include\stdint.h
 .\objects\diag_reset.o: ..\LIN_Driver\Lin\lin_fifo.h
 .\objects\diag_reset.o: ..\LIN_Driver\Diag\diag_runtime.h
+.\objects\diag_reset.o: ..\LIN_Driver\Diag\diag_security.h
 .\objects\diag_reset.o: ..\LIN_Driver\Config\diag_cfg.h
 .\objects\diag_reset.o: ..\LIN_Driver\Config\bl_cfg.h
 .\objects\diag_reset.o: ..\LIN_Driver\Config\ecu_memory.h
@@ -11,3 +12,18 @@
 .\objects\diag_reset.o: ..\LIN_Driver\Platform\bl_timer.h
 .\objects\diag_reset.o: ..\LIN_Driver\Tp\tp_var.h
 .\objects\diag_reset.o: ..\LIN_Driver\AppIf\lin_app_if.h
+.\objects\diag_reset.o: ..\LIN_Driver\Lin\lin_var.h
+.\objects\diag_reset.o: ..\LIN_Driver\Lin\lin_driver.h
+.\objects\diag_reset.o: ..\LIN_Driver\Lin\lin_phy.h
+.\objects\diag_reset.o: ..\Device\Include\lcm32f039.h
+.\objects\diag_reset.o: ..\Device\Include\core_cm0.h
+.\objects\diag_reset.o: ..\Device\Include\core_cmInstr.h
+.\objects\diag_reset.o: ..\Device\Include\cmsis_armcc.h
+.\objects\diag_reset.o: ..\Device\Include\core_cmFunc.h
+.\objects\diag_reset.o: ..\Device\Include\lcm32f039_conf.h
+.\objects\diag_reset.o: ..\Driver\inc\lcm32f039_rcc.h
+.\objects\diag_reset.o: ..\Device\Include\lcm32f039.h
+.\objects\diag_reset.o: ..\Device\Include\lcm32f039_conf.h
+.\objects\diag_reset.o: ..\Driver\inc\lcm32f039_uart.h
+.\objects\diag_reset.o: ..\Driver\inc\lcm32f039_gpio.h
+.\objects\diag_reset.o: ..\Driver\inc\lcm32f039_adc.h

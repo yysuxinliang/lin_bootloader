@@ -6,8 +6,10 @@
 .\objects\diag_session.o: ..\LIN_Driver\Diag\diag_runtime.h
 .\objects\diag_session.o: ..\LIN_Driver\Diag\diag_security.h
 .\objects\diag_session.o: ..\LIN_Driver\Diag\diag_download.h
-.\objects\diag_session.o: ..\LIN_Driver\Config\diag_cfg.h
+.\objects\diag_session.o: ..\LIN_Driver\Diag\diag_did.h
 .\objects\diag_session.o: ..\LIN_Driver\Config\bl_cfg.h
+.\objects\diag_session.o: ..\LIN_Driver\Config\diag_cfg.h
+.\objects\diag_session.o: ..\LIN_Driver\Platform\bl_boot.h
 .\objects\diag_session.o: ..\LIN_Driver\Iap\iap_core.h
 .\objects\diag_session.o: ..\LIN_Driver\Tp\tp_var.h
 .\objects\diag_session.o: ..\LIN_Driver\Lin\lin_var.h

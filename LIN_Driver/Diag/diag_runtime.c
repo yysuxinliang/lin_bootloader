@@ -15,6 +15,7 @@
 #include "iap_core.h"
 #include "tp_var.h"
 #include "lin_var.h"
+#include "bl_boot.h"
 #endif
 
 static uint8_t  s_u8DiagSession = DIAG_SESSION_DEFAULT;
@@ -58,11 +59,14 @@ uint8_t diag_var_is_extended_session(void)
 #if BL_IS_BOOT()
 static void diag_runtime_on_s3_timeout(void)
 {
+  /* Stop LIN before flush so 3D ISR cannot race on TX FIFO. */
+  (void)LIN_u8SlaveStop(lin_var_get_slave_handle());
   tp_var_flush_tx();
-  tp_transport_reset(tp_var_get_processor());
   diag_download_reset();
   iap_reset_if_idle();
   lin_var_on_s3_timeout();
+  /* Spec: S3 → default; if App valid, Boot→App jump. */
+  bl_boot_try_jump_if_app_valid();
 }
 #endif
 

@@ -22,5 +22,7 @@
 .\objects\bl_scheduler.o: ..\LIN_Driver\Lin\lin_fifo.h
 .\objects\bl_scheduler.o: ..\LIN_Driver\Diag\diag_reset.h
 .\objects\bl_scheduler.o: ..\LIN_Driver\Diag\diag_did.h
-.\objects\bl_scheduler.o: ..\LIN_Driver\Platform\bl_flash.h
+.\objects\bl_scheduler.o: ..\LIN_Driver\Diag\diag_security.h
+.\objects\bl_scheduler.o: ..\LIN_Driver\Platform\bl_boot.h
 .\objects\bl_scheduler.o: ..\LIN_Driver\Iap\iap_core.h
+.\objects\bl_scheduler.o: ..\LIN_Driver\Diag\diag_did_uds.h

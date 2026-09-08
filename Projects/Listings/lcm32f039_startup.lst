@@ -598,11 +598,11 @@ ARM Macro Assembler    Page 10
               00000000 
               00000000 
 Command Line: --debug --xref --diag_suppress=9931 --cpu=Cortex-M0 --apcs=interw
-ork --depend=..\..\hex_storage\lcm32f039_startup.d -o..\..\hex_storage\lcm32f03
-9_startup.o -ID:\Keil_MDK535\ARM\packs\Keil\LCM32F0xx_DFP\0.4.62\Device\Include
- --predefine="__MICROLIB SETA 1" --predefine="__UVISION_VERSION SETA 535" --pre
-define="LCM32F039 SETA 1" --list=.\listings\lcm32f039_startup.lst ..\Device\Sou
-rce\ARM\lcm32f039_startup.s
+ork --depend=.\objects\lcm32f039_startup.d -o.\objects\lcm32f039_startup.o -ID:
+\Keil_MDK535\ARM\packs\Keil\LCM32F0xx_DFP\0.4.62\Device\Include --predefine="__
+MICROLIB SETA 1" --predefine="__UVISION_VERSION SETA 535" --predefine="LCM32F03
+9 SETA 1" --list=.\listings\lcm32f039_startup.lst ..\Device\Source\ARM\lcm32f03
+9_startup.s
 
 
 

@@ -75,6 +75,10 @@ void diag_dispatch_app_process(LIN_S_TL_PROCESSOR_STRU *psProcessor,
       diag_write_data_by_id(psProcessor, (uint8_t *)pvData, u32Length);
       break;
 
+    case BL_DIAG_SID_IO_CONTROL:
+      diag_io_control(psProcessor, (uint8_t *)pvData, u32Length);
+      break;
+
     case BL_DIAG_SID_SECURITY_ACCESS:
       if (!diag_var_is_extended_session())
       {

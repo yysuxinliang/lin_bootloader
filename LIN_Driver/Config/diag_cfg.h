@@ -25,6 +25,7 @@
 #define BL_DIAG_SID_SECURITY_ACCESS   0x27u
 #define BL_DIAG_SID_READ_DATA_BY_ID   0x22u
 #define BL_DIAG_SID_WRITE_DATA_BY_ID  0x2Eu
+#define BL_DIAG_SID_IO_CONTROL        0x2Fu
 
 /* Host prepends control byte before DID: 0x00=respond, 0x80=suppress positive */
 #define BL_DIAG_DID_CTRL_RESPOND      0x00u
@@ -40,6 +41,10 @@
 #define BL_DIAG_SEC_LEVEL_1               1u
 #define BL_DIAG_SEC_LEVEL_3               3u
 
+#define BL_DIAG_SEC_MAX_FAIL_COUNT        3u
+#define BL_DIAG_SEC_LOCKOUT_MS            180000u  /* 3 min */
+#define BL_DIAG_SEC_LOCKOUT_SEC           180u
+
 #define BL_DIAG_SUBFUNC_DEFAULT_SESSION  0x01u
 #define BL_DIAG_SUBFUNC_PROG_SESSION     0x02u
 #define BL_DIAG_SUBFUNC_EXT_SESSION      0x03u
@@ -50,19 +55,28 @@
 #define BL_DIAG_RSID_COMM_CONTROL        0x68u
 #define BL_DIAG_RSID_TESTER_PRESENT      0x7Eu
 #define BL_DIAG_RSID_CONTROL_DTC         0xC5u
+#define BL_DIAG_RSID_IO_CONTROL          0x6Fu
 #define BL_DIAG_SUBFUNC_HARD_RESET       0x01u
 
 #define BL_DIAG_ROUTINE_ERASE            0xFF00u  /* eraseMemory */
 #define BL_DIAG_ROUTINE_CHECK_DEP        0xFF01u  /* checkProgrammingDependencies */
 #define BL_DIAG_ROUTINE_CRC_CHECK        0xDFFFu  /* checkProgrammingIntegrity */
 #define BL_DIAG_ROUTINE_SEC_SIGN         0xDD02u  /* security signature check (stub) */
+#define BL_DIAG_ROUTINE_STAY_IN_BOOT     0xDD01u  /* stayInBoot (Boot only; App ROOR) */
 #define BL_DIAG_ROUTINE_PROG_COND        0x0203u  /* programming condition check (App) */
+
+#define BL_DIAG_IO_DID_FAN_RUN           0x0200u  /* FANrun — ShortTermAdjustment (App) */
+#define BL_DIAG_IO_SUBFUNC_SHORT_TERM    0x03u
+#define BL_DIAG_IO_0200_03_REQ_LEN       4u       /* after SID: DID(2)+subFunc(1)+state(1) */
 
 /* ISO 14229: P2=50ms (1ms/LSB), P2*=5000ms (10ms/LSB => 500) */
 #define BL_DIAG_P2_ENCODE_HI          0x00u
 #define BL_DIAG_P2_ENCODE_LO          0x32u
 #define BL_DIAG_P2_STAR_ENCODE_HI     0x01u
 #define BL_DIAG_P2_STAR_ENCODE_LO     0xF4u
+
+/* LIN: discard pending diag TX if first 3D arrives after this (P2_ECU_max). */
+#define BL_DIAG_P2_ECU_MAX_MS         500u
 
 #define BL_DIAG_S3_TIMEOUT_MS         5000u
 
@@ -80,6 +94,8 @@
 #define BL_DIAG_NRC_CNC               0x22u
 #define BL_DIAG_NRC_RSE               0x24u
 #define BL_DIAG_NRC_IK                0x35u
+#define BL_DIAG_NRC_ENOA              0x36u  /* exceededNumberOfAttempts */
+#define BL_DIAG_NRC_RTDNE             0x37u  /* requiredTimeDelayNotExpired */
 #define BL_DIAG_NRC_SAD                0x33u
 #define BL_DIAG_NRC_ROOR              0x31u
 #define BL_DIAG_NRC_RCRRP             0x78u

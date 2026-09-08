@@ -86,12 +86,15 @@ void diag_dispatch_boot_process(LIN_S_TL_PROCESSOR_STRU *psProcessor,
       break;
 
     case BL_DIAG_SID_SECURITY_ACCESS:
-      if (diag_dispatch_boot_require_programming(psProcessor, u8Sid))
+      /* Ext or Programming; Default → 7F. */
+      if (diag_var_is_extended_session() || diag_var_is_programming_session())
         diag_security_access(psProcessor, (uint8_t *)pvData, u32Length);
+      else
+        diag_send_nrc(psProcessor, u8Sid, BL_DIAG_NRC_SNSIAS);
       break;
 
     case BL_DIAG_SID_ROUTINE_CONTROL:
-      /* Per-RID session/security inside diag_routine (0203 Ext; flash RIDs Prog+L3). */
+      /* Per-RID session/security inside diag_routine (0203 Ext; flash RIDs Ext|Prog+L3). */
       diag_routine_control(psProcessor, (uint8_t *)pvData, u32Length);
       break;
 
@@ -127,10 +130,9 @@ void diag_dispatch_boot_process(LIN_S_TL_PROCESSOR_STRU *psProcessor,
       break;
 
     case BL_DIAG_SID_WRITE_DATA_BY_ID:
-      /* OEM: Programming + Physical only, Security Level3 (27 11/12). */
-      if (diag_dispatch_boot_require_programming(psProcessor, u8Sid) &&
-          diag_dispatch_boot_require_physical(psProcessor, u8Sid) &&
-          diag_dispatch_boot_require_security_level(psProcessor, u8Sid, BL_DIAG_SEC_LEVEL_3))
+      /* Physical only here; session/L3 per-DID in diag_write_data_by_id
+       * (F184: Ext|Prog + L3; other writable: Prog + L3). */
+      if (diag_dispatch_boot_require_physical(psProcessor, u8Sid))
         diag_write_data_by_id(psProcessor, (uint8_t *)pvData, u32Length);
       break;
 

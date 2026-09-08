@@ -2,8 +2,9 @@
  * @file diag_routine.c
  * @brief UDS 0x31 RoutineControl (startRoutine only)
  *
- * Flash path (Programming + Level3):
- *   FF01 deps (stub OK) → FF00 erase → 34/36/37 → DFFF CRC → DD02 sign (stub OK)
+ * Flash path (Ext|Prog + Level3):
+ *   FF00 erase → 34/36/37 → DFFF CRC → DD02 sign → FF01 deps → App Valid
+ *   (34/36/37 remain Programming-only at dispatch)
  * Extended only:
  *   0203 programming conditions (App checks via lin_app_if; before 10 02)
  */
@@ -18,6 +19,17 @@
 #include "diag_cfg.h"
 #include "tp_core.h"
 #include "lin_app_if.h"
+#include "bl_cfg.h"
+
+#if BL_IS_BOOT()
+static uint8_t s_u8StayInBoot;
+#endif
+static uint8_t s_u8SignOk;
+
+void diag_routine_prog_flags_reset(void)
+{
+  s_u8SignOk = 0u;
+}
 
 static uint16_t diag_routine_get_id(const uint8_t *pu8Data)
 {
@@ -59,14 +71,20 @@ static uint8_t diag_routine_sec_sign_check(void)
   return BL_DIAG_ROUTINE_ACK;
 }
 
+#if BL_IS_BOOT()
+uint8_t diag_routine_stay_in_boot(void)
+{
+  return s_u8StayInBoot;
+}
+#endif
+
 /**
- * Flash RIDs (FF00/FF01/DFFF/DD02): Programming + Phys + Level3 to execute.
+ * Flash RIDs (FF00/FF01/DFFF/DD02): Ext|Prog + Phys + Level3 to execute.
  * NRC order for OEM tests (e.g. Ext + locked → 33, not 7F):
  *   Default        → 7F
  *   Func addr      → 7E
  *   Ext/Prog locked→ 33
- *   Ext unlocked   → 7F (erase/download RIDs only in Programming)
- *   Prog unlocked  → OK
+ *   Ext/Prog + L3  → OK
  */
 static uint8_t diag_routine_require_prog_l3_phys(LIN_S_TL_PROCESSOR_STRU *psProcessor)
 {
@@ -88,11 +106,6 @@ static uint8_t diag_routine_require_prog_l3_phys(LIN_S_TL_PROCESSOR_STRU *psProc
   if (diag_security_is_level_unlocked(BL_DIAG_SEC_LEVEL_3) == 0u)
   {
     diag_send_nrc(psProcessor, BL_DIAG_SID_ROUTINE_CONTROL, BL_DIAG_NRC_SAD);
-    return 0u;
-  }
-  if (diag_var_is_programming_session() == 0u)
-  {
-    diag_send_nrc(psProcessor, BL_DIAG_SID_ROUTINE_CONTROL, BL_DIAG_NRC_SNSIAS);
     return 0u;
   }
   return 1u;
@@ -139,12 +152,32 @@ void diag_routine_control(LIN_S_TL_PROCESSOR_STRU *psProcessor, uint8_t *pu8Data
       diag_routine_pos(psProcessor, u16RoutineId, diag_routine_prog_cond_check());
       break;
 
+#if BL_IS_BOOT()
+    case BL_DIAG_ROUTINE_STAY_IN_BOOT:
+      /* Default session, no security. Host uses this in the post-reset window. */
+      if (u32Length != 3u)
+      {
+        diag_send_nrc(psProcessor, BL_DIAG_SID_ROUTINE_CONTROL, BL_DIAG_NRC_IMLOIF);
+        return;
+      }
+      s_u8StayInBoot = 1u;
+      diag_routine_pos(psProcessor, u16RoutineId, BL_DIAG_ROUTINE_ACK);
+      break;
+#endif
+
     case BL_DIAG_ROUTINE_CHECK_DEP:
       if (diag_routine_require_prog_l3_phys(psProcessor) == 0u)
         return;
       if (u32Length != 3u)
       {
         diag_send_nrc(psProcessor, BL_DIAG_SID_ROUTINE_CONTROL, BL_DIAG_NRC_IMLOIF);
+        return;
+      }
+      /* Post-download deps: require DD02 sign_ok; pre-erase FF01 (no image/crc) unchanged. */
+      if ((s_u8SignOk == 0u) &&
+          ((diag_download_has_image() != 0u) || (diag_download_is_crc_ok() != 0u)))
+      {
+        diag_send_nrc(psProcessor, BL_DIAG_SID_ROUTINE_CONTROL, BL_DIAG_NRC_RSE);
         return;
       }
       {
@@ -155,6 +188,12 @@ void diag_routine_control(LIN_S_TL_PROCESSOR_STRU *psProcessor, uint8_t *pu8Data
 #if BL_IS_BOOT()
           /* F0F3 success count: RAM +1; Flash via diag_did_nvm_task(). */
           diag_did_inc_dep_check_ok();
+          /* App Valid: only after sign (DD02) and deps (FF01) both OK. */
+          if (s_u8SignOk != 0u)
+          {
+            if (bl_flash_set_app_valid(1u) != 0u)
+              u8Status = BL_DIAG_ROUTINE_NACK;
+          }
 #endif
         }
         diag_routine_pos(psProcessor, u16RoutineId, u8Status);
@@ -243,7 +282,26 @@ void diag_routine_control(LIN_S_TL_PROCESSOR_STRU *psProcessor, uint8_t *pu8Data
         diag_send_nrc(psProcessor, BL_DIAG_SID_ROUTINE_CONTROL, BL_DIAG_NRC_IMLOIF);
         return;
       }
-      diag_routine_pos(psProcessor, u16RoutineId, diag_routine_sec_sign_check());
+      /* Must have completed 37 this cycle (flag sticky across DFFF). */
+      if (diag_download_has_image() == 0u)
+      {
+        diag_send_nrc(psProcessor, BL_DIAG_SID_ROUTINE_CONTROL, BL_DIAG_NRC_RSE);
+        return;
+      }
+      if (diag_download_is_crc_ok() == 0u)
+      {
+        diag_send_nrc(psProcessor, BL_DIAG_SID_ROUTINE_CONTROL, BL_DIAG_NRC_RSE);
+        return;
+      }
+      {
+        uint8_t u8Status = diag_routine_sec_sign_check();
+
+        if (u8Status == BL_DIAG_ROUTINE_ACK)
+          s_u8SignOk = 1u;
+        else
+          s_u8SignOk = 0u;
+        diag_routine_pos(psProcessor, u16RoutineId, u8Status);
+      }
       break;
 
     default:

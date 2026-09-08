@@ -2,6 +2,8 @@
 #include "lcm32f039_uart.h"
 #include "lcm32f039_dma.h"
 
+static inline void LIN_vSlaveDmaRxTeardown(LIN_S_SLAVE_HANDLE_STRU *psHandle);
+
 /// 帧槽查找表
 static LIN_S_FRAME_SLOT_STRU LIN_sFrameSlotsLut[LIN_SLAVE_FRAME_SLOTS_NUMBER];
 
@@ -74,6 +76,8 @@ void LIN_vSlaveInit(LIN_S_SLAVE_HANDLE_STRU *psHandle, LIN_S_SLAVE_CONFIG_STRU *
   psHandle->eState         = LIN_SLAVE_STOP;
   psHandle->eError         = LIN_ERROR_NONE;
   psHandle->u8Count        = 0;
+  psHandle->u8DmaRxPending = 0u;
+  psHandle->u8TxInFlight   = 0u;
 
   if (psHandle->psInterface->LIN_vGpioInit)
     psHandle->psInterface->LIN_vGpioInit();
@@ -89,11 +93,14 @@ void LIN_vSlaveInit(LIN_S_SLAVE_HANDLE_STRU *psHandle, LIN_S_SLAVE_CONFIG_STRU *
  */
 void LIN_vSlaveDeinit(LIN_S_SLAVE_HANDLE_STRU *psHandle)
 {
-  if (psHandle->psConfig->psDmaTx)
+  if (psHandle->psConfig != 0)
+    LIN_vSlaveDmaRxTeardown(psHandle);
+
+  if (psHandle->psConfig != 0 && psHandle->psConfig->psDmaTx)
     DMA_DeInit(psHandle->psConfig->psDmaTx);
-  if (psHandle->psConfig->psDmaRx)
+  if (psHandle->psConfig != 0 && psHandle->psConfig->psDmaRx)
     DMA_DeInit(psHandle->psConfig->psDmaRx);
-  if (psHandle->psConfig->psUart)
+  if (psHandle->psConfig != 0 && psHandle->psConfig->psUart)
     UART_DeInit(psHandle->psConfig->psUart);
 
   psHandle->psConfig       = 0;
@@ -104,6 +111,8 @@ void LIN_vSlaveDeinit(LIN_S_SLAVE_HANDLE_STRU *psHandle)
   psHandle->eState         = LIN_SLAVE_STOP;
   psHandle->eError         = LIN_ERROR_NONE;
   psHandle->u8Count        = 0;
+  psHandle->u8DmaRxPending = 0u;
+  psHandle->u8TxInFlight   = 0u;
 }
 
 /**
@@ -150,12 +159,15 @@ uint8_t LIN_u8SlaveStop(LIN_S_SLAVE_HANDLE_STRU *psHandle)
     return 0;
   }
 
+  LIN_vSlaveDmaRxTeardown(psHandle);
+
   if (psHandle->psInterface->LIN_vIrqCmd)
     psHandle->psInterface->LIN_vIrqCmd(0);
   if (psHandle->psInterface->LIN_vClkCmd)
     psHandle->psInterface->LIN_vClkCmd(0);
 
-  psHandle->eState = LIN_SLAVE_STOP;
+  psHandle->u8TxInFlight = 0u;
+  psHandle->eState       = LIN_SLAVE_STOP;
   return 1;
 }
 
@@ -169,14 +181,29 @@ void LIN_vSlaveSetBaudrate(LIN_S_SLAVE_HANDLE_STRU *psHandle, uint32_t u32Baudra
   psHandle->psConfig->u32Baudrate = u32Baudrate;
 }
 
+/** Disable UART RX DMA only; does not touch LIN state machine. */
+static inline void LIN_vSlaveDmaRxTeardown(LIN_S_SLAVE_HANDLE_STRU *psHandle)
+{
+  if ((psHandle->psConfig == 0) || (psHandle->psConfig->psDmaRx == 0))
+    return;
+  if (psHandle->u8DmaRxPending == 0u)
+    return;
+
+  DMA_Cmd(psHandle->psConfig->psDmaRx, DISABLE);
+  psHandle->psConfig->psUart->DMACR &= ~UART_DMAReq_Rx;
+  psHandle->u8DmaRxPending = 0u;
+}
+
 /**
  * @brief lin 从机状态机复位
  * @param[in] psHandle lin从机处理实例
  */
 static inline void LIN_vSlaveReset(LIN_S_SLAVE_HANDLE_STRU *psHandle)
 {
-  psHandle->u8Count = 0;
-  psHandle->eState  = LIN_SLAVE_IDLE;
+  LIN_vSlaveDmaRxTeardown(psHandle);
+  psHandle->u8Count        = 0;
+  psHandle->u8TxInFlight   = 0u;
+  psHandle->eState         = LIN_SLAVE_IDLE;
   psHandle->psConfig->psUart->IMSC &= ~UART_IT_RX;
 }
 
@@ -186,12 +213,12 @@ static inline void LIN_vSlaveReset(LIN_S_SLAVE_HANDLE_STRU *psHandle)
  */
 static inline void LIN_vSlaveRecvData(LIN_S_SLAVE_HANDLE_STRU *psHandle, uint32_t u32Address)
 {
-  DMA_Cmd(psHandle->psConfig->psDmaRx, DISABLE);
-  psHandle->psConfig->psUart->DMACR &= ~UART_DMAReq_Rx;
-  psHandle->psConfig->psDmaRx->DAR   = u32Address ? u32Address : (uint32_t)psHandle->psCurrentFrame->pu8Data;
-  psHandle->psConfig->psDmaRx->CTL_H = psHandle->psCurrentFrame->u8Length + 1;
+  LIN_vSlaveDmaRxTeardown(psHandle);
+  psHandle->psConfig->psDmaRx->DAR    = u32Address ? u32Address : (uint32_t)psHandle->psCurrentFrame->pu8Data;
+  psHandle->psConfig->psDmaRx->CTL_H  = psHandle->psCurrentFrame->u8Length + 1;
   DMA_Cmd(psHandle->psConfig->psDmaRx, ENABLE);
-  psHandle->psConfig->psUart->DMACR |= UART_DMAReq_Rx;
+  psHandle->psConfig->psUart->DMACR  |= UART_DMAReq_Rx;
+  psHandle->u8DmaRxPending            = 1u;
 }
 
 /**
@@ -265,19 +292,42 @@ void LIN_vSlaveFrameProcessor(LIN_S_SLAVE_HANDLE_STRU *psHandle)
 {
   UART_TypeDef          *psUartInst = psHandle->psConfig->psUart;
   uint32_t               u32Mis     = psUartInst->MIS;
-  uint8_t                u8Data     = (psUartInst->DR & 0xFF);
+  uint8_t                u8Data     = 0;
+  uint8_t                u8HasData  = 0;
   LIN_E_SLAVE_STATE_ENUM eState     = psHandle->eState;
+
+  /* UART_IT_RT is enabled at init. Clear it or the UART ISR re-enters. */
+  if (u32Mis & UART_IT_RT)
+    psUartInst->ICR |= UART_IT_RT;
+
+  /*
+   * Same order as the original driver: consume one RX byte BEFORE LINE.
+   * LIN BREAK deposits a dummy (often 0x00) in the FIFO. If that byte is
+   * left until after we enter SYNC, it is treated as a failed 0x55 and
+   * the real SYNC is lost. Empty FIFO: do not read DR.
+   */
+  if ((psUartInst->FR & UARTFR_RXFE) == 0u)
+  {
+    u8Data    = (uint8_t)(psUartInst->DR & 0xFFu);
+    u8HasData = 1u;
+  }
 
   if (u32Mis & UART_IT_LINE)
   {
     psUartInst->ICR |= UART_IT_LINE;
-    psHandle->eState = LIN_SLAVE_SYNC;
+    if (psHandle->u8DmaRxPending != 0u)
+      LIN_vSlaveDmaRxTeardown(psHandle);
+    psHandle->u8TxInFlight = 0u;
+    psHandle->eState       = LIN_SLAVE_SYNC;
     psUartInst->IMSC |= UART_IT_RX;
   }
 
   if (u32Mis & UART_IT_RX)
   {
     psUartInst->ICR |= UART_IT_RX;
+    if (u8HasData == 0u)
+      return;
+
     switch (eState)
     {
       case LIN_SLAVE_SYNC:
@@ -307,6 +357,7 @@ void LIN_vSlaveFrameProcessor(LIN_S_SLAVE_HANDLE_STRU *psHandle)
           }
           if (psHandle->psCurrentFrame->uInfo.sBit.eDir == LIN_FRAME_DIR_TRANSMIT)
           {
+            psHandle->u8TxInFlight = 1u;
             psHandle->psCurrentFrame->pu8Data[psHandle->psCurrentFrame->u8Length] = LIN_u8DataChecksumCalc(psHandle->psCurrentFrame->uPid.u8Byte, psHandle->psCurrentFrame->pu8Data, psHandle->psCurrentFrame->u8Length, psHandle->psCurrentFrame->uInfo.sBit.eCheck);
             LIN_vSlaveSendData(psHandle);
 #ifdef LIN_TX_NO_READ_BACK
@@ -368,6 +419,20 @@ void LIN_vSlaveFrameProcessor(LIN_S_SLAVE_HANDLE_STRU *psHandle)
  */
 void LIN_vSlaveDmaRxIrq(LIN_S_SLAVE_HANDLE_STRU *psHandle)
 {
+  if (psHandle->u8DmaRxPending != 0u)
+  {
+    LIN_vSlaveDmaRxTeardown(psHandle);
+    if (psHandle->eState != LIN_SLAVE_RESPONSE)
+      return;
+  }
+  else if (psHandle->eState != LIN_SLAVE_RESPONSE)
+  {
+    return;
+  }
+
+  if (psHandle->psCurrentFrame == 0)
+    return;
+
   if (psHandle->psCurrentFrame->uInfo.sBit.eDir)
   {
     LIN_vSlaveRxDataCheck(psHandle);

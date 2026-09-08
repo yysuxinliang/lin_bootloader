@@ -15,4 +15,3 @@
 .\objects\bl_flash.o: ..\Driver\inc\lcm32f039_uart.h
 .\objects\bl_flash.o: ..\Driver\inc\lcm32f039_gpio.h
 .\objects\bl_flash.o: ..\Driver\inc\lcm32f039_adc.h
-.\objects\bl_flash.o: D:\Keil_MDK535\ARM\ARMCC\Bin\..\include\string.h

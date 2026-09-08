@@ -9,4 +9,5 @@
 .\objects\diag_did.o: ..\LIN_Driver\Diag\diag_runtime.h
 .\objects\diag_did.o: ..\LIN_Driver\Tp\tp_core.h
 .\objects\diag_did.o: ..\LIN_Driver\Lin\lin_fifo.h
+.\objects\diag_did.o: ..\LIN_Driver\Iap\iap_core.h
 .\objects\diag_did.o: D:\Keil_MDK535\ARM\ARMCC\Bin\..\include\string.h

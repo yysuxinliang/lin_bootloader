@@ -76,6 +76,11 @@ LIN_APP_WEAK uint8_t lin_app_on_31_0203_prog_cond_check(void)
 
 LIN_APP_WEAK void lin_app_on_85_control_dtc_setting(uint8_t u8Enable) { (void)u8Enable; }
 
+LIN_APP_WEAK void lin_app_on_2f_0200_short_term_adjust(uint8_t u8DutyPct)
+{
+  (void)u8DutyPct;
+}
+
 LIN_APP_WEAK uint8_t lin_app_on_22_f201_read(uint8_t *pu8Buf, uint8_t *pu8Len)
 {
   (void)pu8Buf;

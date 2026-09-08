@@ -5,6 +5,7 @@
  * Image: Header(8) + Payload + CRC32(4).
  * Boot: first-boot factory write + 2E persist (L3).
  * App:  load NVM for 0x22; 0x2E persist when Level1 unlocked (see diag_wdbi).
+ *        F1C1/F195 synced from build macros after OTA (diag_did_migrate_sw_version).
  */
 
 #include "diag_did.h"
@@ -13,6 +14,7 @@
 #include "bl_crc.h"
 #include "bl_flash.h"
 #include "diag_runtime.h"
+#include "iap_core.h"
 #if BL_IS_APP()
 #include "lin_app_if.h"
 #endif
@@ -111,7 +113,6 @@ static const DIAG_S_DID_DESC_STRU s_astDidTable[] =
 #define DIAG_DID_TABLE_COUNT  ((uint8_t)(sizeof(s_astDidTable) / sizeof(s_astDidTable[0])))
 
 static const uint8_t s_au8FactoryF180[DIAG_DID_F180_LEN] = BL_DID_FACTORY_F180;
-static const uint8_t s_au8FactoryF193[DIAG_DID_F193_LEN] = BL_DID_FACTORY_F193;
 static const uint8_t s_au8BuildF195[DIAG_DID_F195_LEN]   = BL_DID_BUILD_F195;
 
 /* -------------------------------------------------------------------------- */
@@ -136,6 +137,23 @@ static void diag_did_fill_pad(uint8_t *pu8Buf, uint8_t u8Len, uint8_t u8Pad)
 
   for (u8I = 0u; u8I < u8Len; u8I++)
     pu8Buf[u8I] = u8Pad;
+}
+
+static void diag_did_copy_ascii(uint8_t *pu8Dst, uint8_t u8Len, const char *pszSrc, uint8_t u8Pad)
+{
+  uint8_t u8I;
+  uint8_t u8Copy = 0u;
+
+  if (pszSrc != 0)
+  {
+    while ((pszSrc[u8Copy] != '\0') && (u8Copy < u8Len))
+    {
+      pu8Dst[u8Copy] = (uint8_t)pszSrc[u8Copy];
+      u8Copy++;
+    }
+  }
+  for (u8I = u8Copy; u8I < u8Len; u8I++)
+    pu8Dst[u8I] = u8Pad;
 }
 
 static uint32_t diag_did_crc_calc(const DIAG_S_DID_NVM_IMAGE_STRU *psImg)
@@ -165,21 +183,23 @@ static void diag_did_factory_defaults(DIAG_S_DID_NVM_PAYLOAD_STRU *psPay)
   /* HEX */
   memcpy(psPay->au8F180, s_au8FactoryF180, DIAG_DID_F180_LEN);
 
-  /* ASCII (pad unused with 0x20) */
-  memcpy(psPay->au8F18A, BL_DID_FACTORY_F18A, DIAG_DID_F18A_LEN);
-  memcpy(psPay->au8F17A, BL_DID_FACTORY_F17A, DIAG_DID_F17A_LEN);
-  diag_did_fill_pad(psPay->au8F190, DIAG_DID_F190_LEN, 0x20u);
-  memcpy(psPay->au8F1C1, BL_DID_FACTORY_F1C1, DIAG_DID_F1C1_LEN);
-  diag_did_fill_pad(psPay->au8F189, DIAG_DID_F189_LEN, BL_DID_DEFAULT_F189_PAD);
-  memcpy(psPay->au8F0FA, BL_DID_DEFAULT_F0FA, DIAG_DID_F0FA_LEN);
+  /* ASCII (pad unused with 0x30; F184 tail keeps 0x20) */
+  diag_did_copy_ascii(psPay->au8F18A, DIAG_DID_F18A_LEN, BL_DID_FACTORY_F18A, BL_DID_ASCII_PAD_BYTE);
+  diag_did_copy_ascii(psPay->au8F17A, DIAG_DID_F17A_LEN, BL_DID_FACTORY_F17A, BL_DID_ASCII_PAD_BYTE);
+  diag_did_fill_pad(psPay->au8F190, DIAG_DID_F190_LEN, BL_DID_ASCII_PAD_BYTE);
+  diag_did_copy_ascii(psPay->au8F1C1, DIAG_DID_F1C1_LEN, BL_DID_FACTORY_F1C1, BL_DID_ASCII_PAD_BYTE);
+  diag_did_copy_ascii(psPay->au8F189, DIAG_DID_F189_LEN, BL_DID_DEFAULT_F189, BL_DID_ASCII_PAD_BYTE);
+  diag_did_copy_ascii(psPay->au8F0FA, DIAG_DID_F0FA_LEN, BL_DID_DEFAULT_F0FA, BL_DID_ASCII_PAD_BYTE);
   psPay->au8F184[0] = BL_DID_DEFAULT_F184_YEAR;
   psPay->au8F184[1] = BL_DID_DEFAULT_F184_MONTH;
   psPay->au8F184[2] = BL_DID_DEFAULT_F184_DAY;
-  diag_did_fill_pad(&psPay->au8F184[3], (uint8_t)(DIAG_DID_F184_LEN - 3u), 0x20u);
+  diag_did_fill_pad(&psPay->au8F184[3], (uint8_t)(DIAG_DID_F184_LEN - 3u), BL_DID_F184_PAD_BYTE);
+
+  /* ASCII version IDs */
+  diag_did_copy_ascii(psPay->au8F193, DIAG_DID_F193_LEN, BL_DID_FACTORY_F193, BL_DID_ASCII_PAD_BYTE);
+  diag_did_copy_ascii(psPay->au8F195, DIAG_DID_F195_LEN, BL_DID_BUILD_F195, BL_DID_ASCII_PAD_BYTE);
 
   /* BCD */
-  memcpy(psPay->au8F193, s_au8FactoryF193, DIAG_DID_F193_LEN);
-  memcpy(psPay->au8F195, s_au8BuildF195, DIAG_DID_F195_LEN);
   memcpy(psPay->au8F1B2, s_au8DefaultF1B2, DIAG_DID_F1B2_LEN);
 
   /* USN */
@@ -218,7 +238,7 @@ static uint8_t diag_did_flash_save(void)
 {
   uint8_t u8Err;
 
-  if (bl_flash_is_busy())
+  if (iap_is_busy() != 0u)
     return 1u;
 
   diag_did_prepare_hdr();
@@ -231,6 +251,53 @@ static uint8_t diag_did_flash_save(void)
   return bl_flash_program(BL_DID_NVM_PAGE_ADDR,
                           (const uint8_t *)&s_sNvmImage,
                           (uint32_t)sizeof(s_sNvmImage));
+}
+
+/**
+ * After OTA / new App boot: if NVM F1C1 or F195 differs from this build, update page 117.
+ * Does not touch F184/F190/F1B2 or other persisted fields.
+ */
+static void diag_did_migrate_sw_version(void)
+{
+  DIAG_S_DID_NVM_PAYLOAD_STRU *psPay = &s_sNvmImage.sPay;
+  uint8_t u8Changed = 0u;
+
+  if (memcmp(psPay->au8F1C1, BL_DID_FACTORY_F1C1, DIAG_DID_F1C1_LEN) != 0)
+  {
+    memcpy(psPay->au8F1C1, BL_DID_FACTORY_F1C1, DIAG_DID_F1C1_LEN);
+    u8Changed = 1u;
+  }
+  if (memcmp(psPay->au8F195, s_au8BuildF195, DIAG_DID_F195_LEN) != 0)
+  {
+    memcpy(psPay->au8F195, s_au8BuildF195, DIAG_DID_F195_LEN);
+    u8Changed = 1u;
+  }
+
+  if (u8Changed != 0u)
+    (void)diag_did_flash_save();
+}
+
+/** Legacy NVM: factory F190 was all 0x20; migrate to 0x30 without touching written VINs. */
+static void diag_did_migrate_f190_pad(void)
+{
+  DIAG_S_DID_NVM_PAYLOAD_STRU *psPay = &s_sNvmImage.sPay;
+  uint8_t u8I;
+  uint8_t u8AllSpace = 1u;
+
+  for (u8I = 0u; u8I < DIAG_DID_F190_LEN; u8I++)
+  {
+    if (psPay->au8F190[u8I] != BL_DID_F184_PAD_BYTE)
+    {
+      u8AllSpace = 0u;
+      break;
+    }
+  }
+
+  if (u8AllSpace != 0u)
+  {
+    diag_did_fill_pad(psPay->au8F190, DIAG_DID_F190_LEN, BL_DID_ASCII_PAD_BYTE);
+    (void)diag_did_flash_save();
+  }
 }
 
 static uint8_t *diag_did_get_field_ptr(uint16_t u16Did)
@@ -302,6 +369,8 @@ void diag_did_init(void)
 #endif
   }
 
+  diag_did_migrate_sw_version();
+  diag_did_migrate_f190_pad();
   diag_did_apply_to_ram();
 }
 
@@ -381,6 +450,15 @@ uint8_t diag_did_write(uint16_t u16Did, const uint8_t *pu8Buf, uint8_t u8Len)
   if (u8Err != 0u)
     return 4u;
 
+#if BL_IS_BOOT()
+  /* F0F1: count one programming attempt when fingerprint is written in Prog session. */
+  if ((u16Did == DIAG_DID_ID_F184) &&
+      (diag_var_is_programming_session() != 0u))
+  {
+    diag_did_inc_prog_attempt();
+  }
+#endif
+
   return 0u;
 }
 
@@ -431,7 +509,7 @@ void diag_did_nvm_task(void)
 {
   if (s_u8NvmSavePending == 0u)
     return;
-  if (bl_flash_is_busy() != 0u)
+  if (iap_is_busy() != 0u)
     return;
 
   if (diag_did_flash_save() == 0u)

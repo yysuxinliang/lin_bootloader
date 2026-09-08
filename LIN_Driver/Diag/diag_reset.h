@@ -13,7 +13,7 @@ void diag_reset_schedule(void);
 /** App 10 02: same DFU magic + delayed reset (enter Boot Programming). */
 void diag_dfu_schedule_programming(void);
 
-/** 1 while delayed reset is armed (App: replay 7F xx 78 on empty 3D). */
+/** 1 while delayed reset is armed (App: after one-shot 78/51 until reboot). */
 uint8_t diag_reset_is_pending(void);
 
 #endif /* DIAG_RESET_H */

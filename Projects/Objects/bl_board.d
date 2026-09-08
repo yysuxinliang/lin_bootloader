@@ -1,6 +1,7 @@
 .\objects\bl_board.o: ..\LIN_Driver\Platform\bl_board.c
 .\objects\bl_board.o: ..\LIN_Driver\Platform\bl_board.h
 .\objects\bl_board.o: D:\Keil_MDK535\ARM\ARMCC\Bin\..\include\stdint.h
+.\objects\bl_board.o: ..\LIN_Driver\Config\bl_cfg.h
 .\objects\bl_board.o: ..\Device\Include\lcm32f039.h
 .\objects\bl_board.o: ..\Device\Include\core_cm0.h
 .\objects\bl_board.o: ..\Device\Include\core_cmInstr.h

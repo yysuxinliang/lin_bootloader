@@ -1,0 +1,30 @@
+; Boot scatter — RW ends at 0x20001FEF; retain 0x1FF0..0x1FFF not zero-init
+
+;   0x20001FF0..0x20001FF7  SecAccess fail counters (8 B)
+
+;   0x20001FFC..0x20001FFF  DFU handoff magic (4 B)
+
+
+
+LR_IROM1 0x08000000 0x00004800  {
+
+  ER_IROM1 0x08000000 0x00004800  {
+
+   *.o (RESET, +First)
+
+   *(InRoot$$Sections)
+
+   .ANY (+RO)
+
+   .ANY (+XO)
+
+  }
+
+  RW_IRAM1 0x20000000 0x00001FF0  {
+
+   .ANY (+RW +ZI)
+
+  }
+
+}
+

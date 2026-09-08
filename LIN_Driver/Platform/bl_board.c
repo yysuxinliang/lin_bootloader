@@ -1,4 +1,5 @@
 #include "bl_board.h"
+#include "bl_cfg.h"
 #include "lcm32f039.h"
 #include "lcm32f039_gpio.h"
 #include "lcm32f039_rcc.h"
@@ -28,11 +29,29 @@ void bl_board_lin_gpio_init(void)
   GPIO_SetBits(GPIOA, GPIO_Pin_11);
 }
 
+#if BL_IS_BOOT()
+/** PL011-style baud @ fixed BL_CPU_CLK_HZ — avoids UART_BaudRateConfig/RCC_GetClockFreq. */
+static void bl_board_uart_baud_fixed(UART_TypeDef *UARTx, uint32_t u32Baud)
+{
+  uint32_t u32Div;
+
+  u32Div = (BL_CPU_CLK_HZ * 4u + (u32Baud / 2u)) / u32Baud;
+  UARTx->IBRD = (uint16_t)(u32Div >> 6);
+  UARTx->FBRD = (uint8_t)(u32Div & 0x3Fu);
+}
+#endif
+
 void bl_board_lin_uart_init(uint32_t baud)
 {
+#if !BL_IS_BOOT()
   UART_InitTypeDef uart;
+#endif
 
   UART_DeInit(UART0);
+#if BL_IS_BOOT()
+  bl_board_uart_baud_fixed(UART0, baud);
+  UART0->LCR = UART_WordLength_8b | UART_StopBits_1 | UART_Parity_No;
+#else
   UART_StructInit(&uart);
   uart.UART_BaudRate            = baud;
   uart.UART_WordLength          = UART_WordLength_8b;
@@ -41,6 +60,7 @@ void bl_board_lin_uart_init(uint32_t baud)
   uart.UART_HardwareFlowControl = UART_HardwareFlowControl_None;
   uart.UART_Mode                = UART_Mode_Rx | UART_Mode_Tx;
   UART_Init(UART0, &uart);
+#endif
   UART_FIFOLevelConfig(UART0, UART_RXIFLSEL_LEAVEL_1_8, UART_TXIFLSEL_LEAVEL_1_8);
   UART_FIFOEnable(UART0, ENABLE);
   UART_ITConfig(UART0, UART_IT_LINE | UART_IT_RT, ENABLE);
@@ -89,12 +109,13 @@ void bl_board_lin_nvic_init(void)
 {
   NVIC_InitTypeDef nvic;
 
-  nvic.NVIC_IRQChannel         = DMAC_CH0_IRQn;
+  /* UART above DMA: frame parser must not be preempted by DMA teardown/reset. */
+  nvic.NVIC_IRQChannel         = UART0_IRQn;
   nvic.NVIC_IRQChannelPriority = 0;
   nvic.NVIC_IRQChannelCmd      = ENABLE;
   NVIC_Init(&nvic);
 
-  nvic.NVIC_IRQChannel         = UART0_IRQn;
+  nvic.NVIC_IRQChannel         = DMAC_CH0_IRQn;
   nvic.NVIC_IRQChannelPriority = 1;
   nvic.NVIC_IRQChannelCmd      = ENABLE;
   NVIC_Init(&nvic);

@@ -5,44 +5,31 @@
 
 #include "diag_reset.h"
 #include "diag_runtime.h"
+#include "diag_security.h"
 #include "diag_cfg.h"
 #include "bl_cfg.h"
 #include "ecu_memory.h"
 #include "bl_boot.h"
 #include "bl_timer.h"
 #include "tp_var.h"
-#include "lin_fifo.h"
 #include "lin_app_if.h"
+#include "lin_var.h"
+#include "lcm32f039.h"
 
 #define DIAG_RESET_MIN_WAIT_MS   30u
 #define DIAG_RESET_MAX_WAIT_MS   200u
 
 #if !BL_STAY_IN_BOOT
-static uint8_t  s_u8ResetPending;
+static volatile uint8_t  s_u8ResetPending;
 static uint32_t s_u32ResetStartMs;
 #endif
-
-static uint8_t diag_reset_tx_fifo_empty(void)
-{
-  RB_S_RING_BUFFER_STRU *psFifo;
-  LIN_S_TL_PROCESSOR_STRU *psTp;
-
-  psTp = tp_var_get_processor();
-  if ((psTp == 0) || (psTp->psBuffer == 0))
-    return 1u;
-
-  psFifo = psTp->psBuffer->psTLTxFifo;
-  if (psFifo == 0)
-    return 1u;
-
-  return (psFifo->u32Read == psFifo->u32Write) ? 1u : 0u;
-}
 
 void diag_ecu_reset(LIN_S_TL_PROCESSOR_STRU *psProcessor, uint8_t *pu8Data, uint32_t u32Length)
 {
   uint8_t u8SubFunc;
 
-  if ((psProcessor == 0) || (pu8Data == 0) || (u32Length < 1u))
+  /* 0x11: exactly 1 byte after SID (sub-function only) */
+  if ((psProcessor == 0) || (pu8Data == 0) || (u32Length != 1u))
   {
     if (psProcessor != 0)
       diag_send_nrc(psProcessor, BL_DIAG_SID_ECU_RESET, BL_DIAG_NRC_IMLOIF);
@@ -86,8 +73,10 @@ void diag_ecu_reset(LIN_S_TL_PROCESSOR_STRU *psProcessor, uint8_t *pu8Data, uint
   lin_app_on_11_01_hard_reset();
 
 #if !BL_STAY_IN_BOOT
+  __disable_irq();
   s_u8ResetPending  = 1u;
   s_u32ResetStartMs = bl_timer_get_ms();
+  __enable_irq();
 #endif
 #endif
 }
@@ -99,8 +88,10 @@ static void diag_dfu_arm_reset(void)
 #endif
 
 #if !BL_STAY_IN_BOOT
+  __disable_irq();
   s_u8ResetPending  = 1u;
   s_u32ResetStartMs = bl_timer_get_ms();
+  __enable_irq();
 #endif
 }
 
@@ -142,12 +133,16 @@ void diag_reset_task(void)
 
   if (u32Elapsed >= DIAG_RESET_MAX_WAIT_MS)
   {
+    (void)LIN_u8SlaveStop(lin_var_get_slave_handle());
+    diag_security_prepare_reset();
     bl_boot_reset_system();
     return;
   }
 
-  if (diag_reset_tx_fifo_empty() == 0u)
+  if (lin_var_tx_bus_idle() == 0u)
     return;
 
+  (void)LIN_u8SlaveStop(lin_var_get_slave_handle());
+  diag_security_prepare_reset();
   bl_boot_reset_system();
 }

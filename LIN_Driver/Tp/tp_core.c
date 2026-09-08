@@ -1,17 +1,34 @@
 #include "tp_core.h"
+#include "tp_var.h"
+#include "bl_timer.h"
 #include <string.h>
 
 static void tp_pdu_reset(LIN_S_TL_PROCESSOR_STRU *psProcessor)
 {
-  psProcessor->u8IsPDUPacket   = 0u;
-  psProcessor->u8PDUFrameIndex = 0u;
+  psProcessor->u8IsPDUPacket    = 0u;
+  psProcessor->u8PDUFrameIndex  = 0u;
   psProcessor->u16PDUDataLength = 0u;
   psProcessor->u16PDUDataIndex  = 0u;
+  psProcessor->u32NcrStartMs    = 0u;
+}
+
+static void tp_ncr_arm(LIN_S_TL_PROCESSOR_STRU *psProcessor)
+{
+  psProcessor->u32NcrStartMs = bl_timer_get_ms();
+}
+
+static uint8_t tp_ncr_expired(const LIN_S_TL_PROCESSOR_STRU *psProcessor)
+{
+  if (psProcessor->u8IsPDUPacket == 0u)
+    return 0u;
+
+  return ((bl_timer_get_ms() - psProcessor->u32NcrStartMs) >= TP_N_CR_TIMEOUT_MS) ? 1u : 0u;
 }
 
 static void tp_queue_tx_frame(LIN_S_TL_PROCESSOR_STRU *psProcessor, const uint8_t *pu8Frame)
 {
-  RB_u32Write(psProcessor->psBuffer->psTLTxFifo, pu8Frame, LIN_TL_FRAME_DATA_LENGTH, 1u);
+  (void)psProcessor;
+  (void)tp_var_tx_write(pu8Frame, LIN_TL_FRAME_DATA_LENGTH, 1u);
 }
 
 uint8_t tp_nad_is_valid(LIN_S_TL_PROCESSOR_STRU *psProcessor, uint8_t u8Nad)
@@ -63,7 +80,8 @@ void tp_recv_rx_data(LIN_S_TL_PROCESSOR_STRU *psProcessor, const void *pvData, u
 
 uint32_t tp_xmit_tx_data(LIN_S_TL_PROCESSOR_STRU *psProcessor, void *pvData, uint32_t u32Size)
 {
-  return RB_u32Read(psProcessor->psBuffer->psTLTxFifo, pvData, u32Size, 0u);
+  (void)psProcessor;
+  return tp_var_tx_read(pvData, u32Size);
 }
 
 void tp_response_process(LIN_S_TL_PROCESSOR_STRU *psProcessor, uint8_t u8RSid, void *pvData, uint32_t u32Length)
@@ -72,6 +90,9 @@ void tp_response_process(LIN_S_TL_PROCESSOR_STRU *psProcessor, uint8_t u8RSid, v
 
   if (psProcessor == 0)
     return;
+
+  /* Arm P2_ECU_max from first frame of this response. */
+  tp_var_on_response_queued();
 
   memset(u8FrameBuffer, 0xFF, LIN_TL_FRAME_DATA_LENGTH);
   u8FrameBuffer[0] = psProcessor->u8Nad;
@@ -174,6 +195,7 @@ static uint8_t tp_request_ff(LIN_S_TL_PROCESSOR_STRU *psProcessor, const uint8_t
   psProcessor->u16PDUDataIndex = (uint16_t)(LIN_TL_FF_DATA_LENGTH_MAX + 1u);
   psProcessor->u8PDUFrameIndex = 1u;
   psProcessor->u8IsPDUPacket   = 1u;
+  tp_ncr_arm(psProcessor);
   return TP_REQ_PENDING;
 }
 
@@ -185,6 +207,13 @@ static uint8_t tp_request_cf(LIN_S_TL_PROCESSOR_STRU *psProcessor, const uint8_t
   if (psProcessor->u8IsPDUPacket == 0u)
   {
     psProcessor->u32ErrorCount++;
+    return TP_REQ_ERR_PCI;
+  }
+
+  if (tp_ncr_expired(psProcessor) != 0u)
+  {
+    psProcessor->u32ErrorCount++;
+    tp_pdu_reset(psProcessor);
     return TP_REQ_ERR_PCI;
   }
 
@@ -211,7 +240,10 @@ static uint8_t tp_request_cf(LIN_S_TL_PROCESSOR_STRU *psProcessor, const uint8_t
   psProcessor->u16PDUDataIndex = (uint16_t)(psProcessor->u16PDUDataIndex + LIN_TL_CF_DATA_LENGTH_MAX);
 
   if (psProcessor->u16PDUDataIndex <= psProcessor->u16PDUDataLength)
+  {
+    tp_ncr_arm(psProcessor);
     return TP_REQ_PENDING;
+  }
 
   tp_service_id_process(psProcessor,
                         psProcessor->psBuffer->pu8PDUDataBuffer[0],
@@ -257,4 +289,13 @@ uint8_t tp_request_process(LIN_S_TL_PROCESSOR_STRU *psProcessor)
       tp_pdu_reset(psProcessor);
       return TP_REQ_ERR_PCI;
   }
+}
+
+void tp_ncr_task(LIN_S_TL_PROCESSOR_STRU *psProcessor)
+{
+  if ((psProcessor == 0) || (tp_ncr_expired(psProcessor) == 0u))
+    return;
+
+  psProcessor->u32ErrorCount++;
+  tp_pdu_reset(psProcessor);
 }

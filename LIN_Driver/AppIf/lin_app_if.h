@@ -112,6 +112,13 @@ uint8_t lin_app_on_31_0203_prog_cond_check(void);
 void lin_app_on_85_control_dtc_setting(uint8_t u8Enable);
 
 /* ==================================================================
+ * UDS 0x2F  InputOutputControlByIdentifier — DID 0x0200 FANrun
+ * ShortTermAdjustment (03): u8DutyPct 0..100 (%), no security.
+ * ================================================================== */
+
+void lin_app_on_2f_0200_short_term_adjust(uint8_t u8DutyPct);
+
+/* ==================================================================
  * UDS 0x22 / 0x2E — DID F201 (App OV/UV/OT calib)
  * Return codes align with diag_did_read/write (0=ok, 1=arg, 2=ROOR, 4=GPF)
  * ================================================================== */

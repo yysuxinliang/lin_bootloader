@@ -2,18 +2,22 @@
 #include "bl_cfg.h"
 #include "ecu_memory.h"
 #include "bl_flash.h"
+#include "bl_timer.h"
 #include "diag_cfg.h"
 #include "diag_runtime.h"
 #include "diag_security.h"
-#include "diag_did.h"
 #include "tp_var.h"
 #include "lin_var.h"
 #include "lcm32f039.h"
 #include <string.h>
 
 #define BL_BOOT_VECTOR_COPY_SIZE  0xC0u
+#define BL_BOOT_JUMP_MIN_WAIT_MS  30u
+#define BL_BOOT_JUMP_MAX_WAIT_MS  200u
 
 static uint8_t s_u8DfuEntryFromApp;
+static uint8_t s_u8JumpAppPending;
+static uint32_t s_u32JumpAppStartMs;
 
 /* Last DFU magic word seen in bl_boot_should_jump (watch in debugger). */
 volatile uint32_t g_u32DfuMagicSeen;
@@ -26,6 +30,16 @@ static volatile uint32_t *bl_boot_dfu_reg(void)
 static void bl_boot_clear_dfu_magic(void)
 {
   *bl_boot_dfu_reg() = 0u;
+}
+
+void bl_boot_capture_dfu(void)
+{
+  uint32_t u32Magic;
+
+  u32Magic = *bl_boot_dfu_reg();
+  g_u32DfuMagicSeen = u32Magic;
+  if (u32Magic == BL_DFU_MODE_MAGIC)
+    s_u8DfuEntryFromApp = 1u;
 }
 
 uint8_t bl_boot_check_app_valid(void)
@@ -111,6 +125,44 @@ uint8_t bl_boot_try_run_app(void)
   return 1u;
 }
 
+void bl_boot_try_jump_if_app_valid(void)
+{
+  if (bl_boot_check_app_valid() != 0u)
+    bl_boot_jump_app();
+}
+
+void bl_boot_schedule_jump_after_tx(void)
+{
+  s_u8JumpAppPending  = 1u;
+  s_u32JumpAppStartMs = bl_timer_get_ms();
+}
+
+void bl_boot_jump_task(void)
+{
+  uint32_t u32Elapsed;
+
+  if (s_u8JumpAppPending == 0u)
+    return;
+
+  u32Elapsed = bl_timer_get_ms() - s_u32JumpAppStartMs;
+
+  if (u32Elapsed < BL_BOOT_JUMP_MIN_WAIT_MS)
+    return;
+
+  if (u32Elapsed >= BL_BOOT_JUMP_MAX_WAIT_MS)
+  {
+    s_u8JumpAppPending = 0u;
+    bl_boot_try_jump_if_app_valid();
+    return;
+  }
+
+  if (lin_var_tx_bus_idle() == 0u)
+    return;
+
+  s_u8JumpAppPending = 0u;
+  bl_boot_try_jump_if_app_valid();
+}
+
 uint8_t bl_boot_came_from_app(void)
 {
   return s_u8DfuEntryFromApp;
@@ -132,9 +184,8 @@ void bl_boot_on_stay(void)
   /*
    * App saw 10 02, sent 7F 10 78, set DFU magic and reset.
    * Boot must finish that request: Programming session + 50 02 on first 3D.
-   * F0F1 attempt count: RAM +1 here; Flash save deferred to diag_did_nvm_task().
+   * F0F1: +1 only after 2E F184 in Programming (diag_did_write), not on 10 02.
    */
-  diag_did_inc_prog_attempt();
   diag_var_set_session(DIAG_SESSION_PROGRAMMING);
   diag_security_lock();
   diag_timer_refresh_s3();

@@ -70,6 +70,8 @@ typedef struct LIN_S_SLAVE_HANDLE_STRU_
   LIN_E_SLAVE_STATE_ENUM      eState;                /*!< 从机状态机     */
   LIN_E_ERROR_ENUM            eError;                /*!< 错误信息       */
   uint8_t                     u8Count;               /*!< 中断接收计数器  */
+  uint8_t                     u8DmaRxPending;        /*!< DMA RX armed (3C/3D readback) */
+  volatile uint8_t            u8TxInFlight;          /*!< 3D on wire (FIFO drained, TX slot open) */
 #ifndef LIN_TX_NO_READ_BACK
   uint8_t u8ReadBackBuffer[LIN_MAX_DATA_LENGTH + 1]; /*!< 发送反读缓冲区  */
 #endif

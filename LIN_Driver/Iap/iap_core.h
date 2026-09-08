@@ -7,9 +7,8 @@
 typedef enum IAP_E_PENDING_ENUM_
 {
   IAP_PENDING_NONE = 0,
-  IAP_ERASE_WAIT_78,
-  IAP_PENDING_ERASE,
-  IAP_PENDING_PROGRAM
+  IAP_ERASE_WAIT_78,    /* 7F 31 78 queued; wait 3D, then sync erase + 71 */
+  IAP_PROGRAM_WAIT_78   /* 7F 36 78 queued; wait 3D, then sync program + 76 */
 } IAP_E_PENDING_ENUM;
 
 void     iap_init(void);
